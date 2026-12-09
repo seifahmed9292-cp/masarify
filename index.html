@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#10b981" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مصاريفي" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>مصاريفي | إدارة المصاريف والالتزامات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.12);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --info: #3b82f6;
+      --info-soft: rgba(59, 130, 246, 0.12);
+      --purple: #8b5cf6;
+      --purple-soft: rgba(139, 92, 246, 0.12);
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-2: #0f172a;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary-soft: rgba(16, 185, 129, 0.18);
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --warning-soft: rgba(245, 158, 11, 0.18);
+      --info-soft: rgba(59, 130, 246, 0.18);
+      --purple-soft: rgba(139, 92, 246, 0.18);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: calc(92px + var(--safe-bottom));
+      min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px 14px 24px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 2px 14px;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 30;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff; display: grid; place-items: center;
+      font-size: 20px; font-weight: 800; box-shadow: 0 4px 12px rgba(16,185,129,0.3);
+    }
+    .brand-title { font-size: 18px; font-weight: 800; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); }
+    .topbar-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); display: grid; place-items: center;
+      font-size: 17px; cursor: pointer; transition: transform 0.12s;
+    }
+    .icon-btn:active { transform: scale(0.93); }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .card-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 9px;
+      border-radius: 99px; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .badge-green { background: var(--primary-soft); color: var(--primary-dark); }
+    body.dark .badge-green { color: #34d399; }
+    .badge-red { background: var(--danger-soft); color: var(--danger); }
+    .badge-amber { background: var(--warning-soft); color: #b45309; }
+    body.dark .badge-amber { color: #fbbf24; }
+    .badge-blue { background: var(--info-soft); color: var(--info); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+
+    /* Hero Card */
+    .hero-card {
+      background: linear-gradient(135deg, #059669 0%, #0f766e 100%);
+      color: #fff;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: ''; position: absolute; width: 160px; height: 160px;
+      border-radius: 50%; background: rgba(255,255,255,0.08);
+      top: -50px; left: -40px; pointer-events: none;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .hero-label { font-size: 12px; opacity: 0.9; font-weight: 600; }
+    .hero-amount { font-size: 32px; font-weight: 800; line-height: 1.2; margin: 2px 0; letter-spacing: -0.5px; }
+    .hero-streak {
+      background: rgba(255,255,255,0.18); backdrop-filter: blur(6px);
+      padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700;
+      white-space: nowrap;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 14px; padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+    }
+    .hero-stat-label { font-size: 11px; opacity: 0.85; }
+    .hero-stat-val { font-size: 14px; font-weight: 800; }
+
+    /* Progress Bars */
+    .progress-wrap { margin-top: 10px; }
+    .progress-labels { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; font-weight: 600; }
+    .progress-track {
+      height: 9px; background: var(--surface-2); border-radius: 99px;
+      overflow: hidden; border: 1px solid var(--border); position: relative;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 99px; transition: width 0.4s ease;
+      background: var(--primary);
+    }
+    .progress-fill.warn { background: var(--warning); }
+    .progress-fill.danger { background: var(--danger); }
+    .progress-marker {
+      position: absolute; top: 0; bottom: 0; width: 2.5px;
+      background: var(--text); z-index: 2;
+    }
+
+    /* Alert Banner */
+    .alert-strip {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 14px; margin-bottom: 12px;
+      font-size: 12.5px; font-weight: 600;
+    }
+    .alert-warn { background: var(--warning-soft); color: #92400e; border: 1px solid rgba(245,158,11,0.3); }
+    body.dark .alert-warn { color: #fde68a; }
+    .alert-info { background: var(--info-soft); color: #1e40af; border: 1px solid rgba(59,130,246,0.3); }
+    body.dark .alert-info { color: #bfdbfe; }
+
+    /* Quick Smart Input Bar */
+    .smart-bar {
+      display: flex; gap: 6px; align-items: center;
+      background: var(--surface-2); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 6px;
+    }
+    .smart-bar:focus-within { border-color: var(--primary); }
+    .smart-bar input {
+      flex: 1; border: none; background: transparent; color: var(--text);
+      font-family: inherit; font-size: 13.5px; padding: 6px 8px; outline: none;
+      min-width: 0;
+    }
+    .smart-btn {
+      width: 36px; height: 36px; border-radius: 10px; border: none;
+      display: grid; place-items: center; font-size: 16px; cursor: pointer;
+      flex-shrink: 0; transition: transform 0.12s;
+    }
+    .smart-btn:active { transform: scale(0.92); }
+    .smart-btn.mic { background: var(--danger-soft); color: var(--danger); }
+    .smart-btn.mic.recording { background: var(--danger); color: #fff; animation: pulse 1s infinite; }
+    .smart-btn.sms { background: var(--info-soft); color: var(--info); }
+    .smart-btn.send { background: var(--primary); color: #fff; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+    /* Shortcut Chips */
+    .chips-row {
+      display: flex; gap: 7px; overflow-x: auto; padding: 10px 0 2px;
+      scrollbar-width: none;
+    }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-family: inherit;
+      font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .chip:active { background: var(--primary-soft); border-color: var(--primary); }
+
+    /* Lists */
+    .list-item {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--border);
+    }
+    .list-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .list-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .item-ico {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
+    }
+    .item-info { min-width: 0; }
+    .item-title { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-sub { font-size: 11.5px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .item-right { text-align: left; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .item-amount { font-size: 14px; font-weight: 800; }
+    .amt-neg { color: var(--danger); }
+    .amt-pos { color: var(--primary); }
+    .mini-btn {
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text-muted); cursor: pointer;
+      display: grid; place-items: center; font-size: 13px;
+    }
+    .mini-btn:active { transform: scale(0.9); }
+
+    /* Buttons */
+    .btn {
+      border: none; border-radius: 12px; padding: 10px 14px;
+      font-family: inherit; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; gap: 6px; transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    /* Forms */
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--text-muted); }
+    .form-control {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-family: inherit; font-size: 14px; outline: none;
+    }
+    .form-control:focus { border-color: var(--primary); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Wallets Grid */
+    .wallets-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .wallet-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .wallet-top { display: flex; justify-content: space-between; align-items: center; }
+    .wallet-name { font-size: 13px; font-weight: 700; }
+    .wallet-bal { font-size: 17px; font-weight: 800; color: var(--primary); }
+    .wallet-actions { display: flex; gap: 6px; margin-top: 2px; }
+
+    /* Sub-tabs inside views */
+    .seg-tabs {
+      display: flex; background: var(--surface-2); padding: 4px;
+      border-radius: 12px; border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .seg-tab {
+      flex: 1; padding: 8px 6px; border: none; background: transparent;
+      color: var(--text-muted); font-family: inherit; font-size: 12.5px; font-weight: 700;
+      border-radius: 9px; cursor: pointer;
+    }
+    .seg-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+    /* Bottom Navigation (Thumb-Zone) */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 6px 8px calc(8px + var(--safe-bottom));
+      z-index: 40; display: flex; justify-content: center;
+    }
+    .bottom-nav-inner {
+      width: 100%; max-width: 520px;
+      display: grid; grid-template-columns: 1fr 1fr auto 1fr 1fr;
+      align-items: center; gap: 2px;
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      font-family: inherit; font-size: 11px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 4px; cursor: pointer;
+    }
+    .nav-btn .nav-ico { font-size: 20px; line-height: 1.1; }
+    .nav-btn.active { color: var(--primary); }
+    .fab-btn {
+      width: 54px; height: 54px; border-radius: 18px; border: none;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff; font-size: 28px; font-weight: 700;
+      display: grid; place-items: center; cursor: pointer;
+      margin-top: -22px; box-shadow: 0 8px 20px rgba(16,185,129,0.4);
+      transition: transform 0.15s;
+    }
+    .fab-btn:active { transform: scale(0.92); }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px); z-index: 60;
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border-radius: 24px 24px 0 0;
+      padding: 18px 16px calc(22px + var(--safe-bottom));
+      animation: slideUp 0.22s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-title { font-size: 16px; font-weight: 800; }
+    .close-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: var(--surface-2); color: var(--text); font-size: 18px; cursor: pointer;
+    }
+
+    /* Toast with Undo */
+    .toast {
+      position: fixed; bottom: calc(84px + var(--safe-bottom)); left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a; color: #fff; padding: 10px 14px;
+      border-radius: 14px; font-size: 13px; font-weight: 600;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 80;
+      max-width: 92vw;
+    }
+    body.dark .toast { background: #334155; }
+    .toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .toast-undo {
+      background: var(--primary); color: #fff; border: none;
+      padding: 4px 10px; border-radius: 8px; font-family: inherit;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Snapshot Grid */
+    .snap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .snap-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px;
+    }
+    .snap-label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+    .snap-val { font-size: 16px; font-weight: 800; margin-top: 3px; }
+
+    .empty-state { text-align: center; padding: 20px 10px; color: var(--text-muted); font-size: 13px; }
+    .checkbox-btn {
+      width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--border);
+      background: transparent; display: grid; place-items: center; cursor: pointer;
+      color: #fff; font-size: 14px; flex-shrink: 0;
+    }
+    .checkbox-btn.checked { background: var(--primary); border-color: var(--primary); }
+    .envelope-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+    .calc-preview { font-size: 12px; color: var(--primary); font-weight: 700; margin-top: 4px; min-height: 18px; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">م</div>
+        <div>
+          <div class="brand-title">مصاريفي</div>
+          <div class="brand-sub" id="cycleLabel">الدورة الحالية</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="privacyBtn" title="وضع الخصوصية" onclick="togglePrivacy()">👁️</button>
+        <button class="icon-btn" id="themeBtn" title="الوضع الليلي" onclick="toggleTheme()">🌙</button>
+        <button class="icon-btn" title="الإعدادات" onclick="openSettingsModal()">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Reminders Banner -->
+    <div id="remindersArea"></div>
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="view active">
+      <!-- Hero Safe-to-Spend Card -->
+      <div class="card hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="hero-label">متاح تصرف النهاردة</div>
+            <div class="hero-amount" id="safeTodayVal">0 ج.م</div>
+            <div class="hero-label" id="daysLeftText">باقي 30 يوم في الشهر</div>
+          </div>
+          <div class="hero-streak" id="streakBadge">🔥 التزام 0 يوم</div>
+        </div>
+        <div class="hero-grid">
+          <div>
+            <div class="hero-stat-label">باقي للشهر</div>
+            <div class="hero-stat-val" id="monthRemainVal">0 ج.م</div>
+          </div>
+          <div>
+            <div class="hero-stat-label">باقي الأسبوع</div>
+            <div class="hero-stat-val" id="weekRemainVal">0 ج.م</div>
+          </div>
+          <div>
+            <div class="hero-stat-label">مصروف الشهر</div>
+            <div class="hero-stat-val" id="monthSpentVal">0 ج.م</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Burn Rate Card -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom:6px">
+          <div class="card-title">⏱️ الوقت مقابل الفلوس</div>
+          <span class="badge badge-green" id="burnBadge">في الأمان</span>
+        </div>
+        <div class="progress-labels">
+          <span id="burnSpentPct">صرفت 0%</span>
+          <span id="burnTimePct">عدّى 0% من الشهر</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="burnBar" style="width:0%"></div>
+          <div class="progress-marker" id="burnMarker" style="right:0%"></div>
+        </div>
+        <div style="font-size:12px; color:var(--text-muted); margin-top:8px" id="smartInsight">
+          أضف مرتبك والتزاماتك من الإعدادات أو حمّل بيانات تجريبية للبدء.
+        </div>
+      </div>
+
+      <!-- Quick Smart Bar + Voice + SMS -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom:8px">
+          <div class="card-title">⚡ تسجيل سريع</div>
+          <span style="font-size:11px; color:var(--text-muted)">كتابة أو صوت أو رسالة بنك</span>
+        </div>
+        <div class="smart-bar">
+          <input type="text" id="quickInput" placeholder="مثلاً: 150 مواصلات كاش" onkeydown="if(event.key==='Enter') handleQuickText()" />
+          <button class="smart-btn mic" id="voiceBtn" title="تسجيل صوتي" onclick="startVoiceInput()">🎤</button>
+          <button class="smart-btn sms" title="لصق رسالة بنك" onclick="openSmsModal()">📋</button>
+          <button class="smart-btn send" title="حفظ" onclick="handleQuickText()">✓</button>
+        </div>
+        <div class="chips-row" id="shortcutChips"></div>
+      </div>
+
+      <!-- Recent 5 Expenses -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🧾 آخر المصاريف</div>
+          <button class="btn btn-outline btn-sm" onclick="switchTab('reports')">عرض الكل</button>
+        </div>
+        <div id="recentExpensesList"></div>
+      </div>
+
+      <!-- Demo Banner if empty -->
+      <div id="demoBanner" class="card" style="display:none; text-align:center;">
+        <div style="font-weight:700; margin-bottom:6px">أهلاً بيك في مصاريفي! 👋</div>
+        <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px">تقدر تجرب التطبيق فوراً ببيانات واقعية أو تبدأ بإدخال مرتبك من الإعدادات.</div>
+        <button class="btn btn-primary btn-block" onclick="loadDemoData()">✨ تحميل بيانات تجريبية</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PLANS (3 LAYERS) ==================== -->
+    <section id="view-plans" class="view">
+      <!-- 3-Layer Summary -->
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px">📊 تقسيمة المرتب (3 طبقات)</div>
+        <div class="snap-grid">
+          <div class="snap-box">
+            <div class="snap-label">الدخل (مرتب + إضافي)</div>
+            <div class="snap-val" id="planIncome">0 ج.م</div>
+          </div>
+          <div class="snap-box">
+            <div class="snap-label">1. التزامات ثابتة</div>
+            <div class="snap-val" style="color:var(--danger)" id="planFixed">0 ج.م</div>
+          </div>
+          <div class="snap-box">
+            <div class="snap-label">2. أظرف الشهر ده</div>
+            <div class="snap-val" style="color:var(--purple)" id="planEnvelopes">0 ج.م</div>
+          </div>
+          <div class="snap-box">
+            <div class="snap-label">3. صافي الصرف اليومي</div>
+            <div class="snap-val" style="color:var(--primary)" id="planDaily">0 ج.م</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="seg-tabs">
+        <button class="seg-tab active" onclick="switchPlanSub('fixed', this)">📌 الثوابت</button>
+        <button class="seg-tab" onclick="switchPlanSub('envelopes', this)">✉️ أظرف الشهر</button>
+        <button class="seg-tab" onclick="switchPlanSub('savings', this)">🐷 الحصالة</button>
+      </div>
+
+      <!-- Fixed Obligations -->
+      <div id="plan-sub-fixed" class="plan-sub">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">الالتزامات الثابتة كل شهر</div>
+            <button class="btn btn-primary btn-sm" onclick="openFixedModal()">+ إضافة</button>
+          </div>
+          <div id="fixedList"></div>
+        </div>
+      </div>
+
+      <!-- Monthly Envelopes -->
+      <div id="plan-sub-envelopes" class="plan-sub" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">أظرف وخطط الشهر الحالي</div>
+            <button class="btn btn-primary btn-sm" onclick="openEnvelopeModal()">+ ظرف جديد</button>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px">
+            تتحجز فوراً من ميزانيتك ومتتكررش الشهر الجاي (زي سفر، لبس، مناسبة).
+          </div>
+          <div id="envelopesList"></div>
+        </div>
+      </div>
+
+      <!-- Savings Goals -->
+      <div id="plan-sub-savings" class="plan-sub" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">أهداف التحويش (الحصالة)</div>
+            <button class="btn btn-primary btn-sm" onclick="openSavingModal()">+ هدف جديد</button>
+          </div>
+          <div id="savingsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: WALLETS, INSTALLMENTS, DEBTS ==================== -->
+    <section id="view-wallets" class="view">
+      <!-- Wallets -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">💳 المحافظ وأماكن الفلوس</div>
+          <span class="badge badge-green" id="totalWalletsVal">0 ج.م</span>
+        </div>
+        <div class="wallets-grid" id="walletsGrid"></div>
+        <div class="grid-2" style="margin-top:12px">
+          <button class="btn btn-outline btn-sm" onclick="openTransferModal()">🔄 تحويل بين المحافظ</button>
+          <button class="btn btn-primary btn-sm" onclick="openIncomeModal()">💰 دخل إضافي</button>
+        </div>
+      </div>
+
+      <div class="seg-tabs">
+        <button class="seg-tab active" onclick="switchWalletSub('installments', this)">📅 الأقساط والجمعيات</button>
+        <button class="seg-tab" onclick="switchWalletSub('debts', this)">🤝 ليا / عليا</button>
+      </div>
+
+      <!-- Installments -->
+      <div id="wallet-sub-installments" class="wallet-sub">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">متابعة الأقساط والجمعيات</div>
+            <button class="btn btn-primary btn-sm" onclick="openInstallmentModal()">+ قسط</button>
+          </div>
+          <div id="installmentsList"></div>
+        </div>
+      </div>
+
+      <!-- Debts -->
+      <div id="wallet-sub-debts" class="wallet-sub" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">الديون (ليا / عليا)</div>
+            <button class="btn btn-primary btn-sm" onclick="openDebtModal()">+ تسجيل</button>
+          </div>
+          <div id="debtsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: REPORTS & ARCHIVE ==================== -->
+    <section id="view-reports" class="view">
+      <!-- Monthly Snapshot -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📈 ملخص الشهر</div>
+          <button class="btn btn-danger btn-sm" onclick="confirmCloseMonth()">📦 تقفيل الشهر</button>
+        </div>
+        <div class="snap-grid" id="snapshotGrid"></div>
+      </div>
+
+      <!-- Category Breakdown -->
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px">🎯 توزيع المصاريف حسب البند</div>
+        <div id="categoryBars"></div>
+      </div>
+
+      <!-- Search & Filter Log -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔍 سجل المصاريف والبحث</div>
+          <span class="badge badge-blue" id="filteredTotalBadge">0 ج.م</span>
+        </div>
+        <div class="form-group" style="margin-bottom:8px">
+          <input type="text" class="form-control" id="searchQuery" placeholder="ابحث بالملاحظة أو البند..." oninput="renderFilteredExpenses()" />
+        </div>
+        <div class="grid-2" style="margin-bottom:10px">
+          <select class="form-control" id="filterCat" onchange="renderFilteredExpenses()"></select>
+          <select class="form-control" id="filterWallet" onchange="renderFilteredExpenses()"></select>
+        </div>
+        <div id="allExpensesList"></div>
+      </div>
+
+      <!-- Archive -->
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px">🗂️ أرشيف الشهور السابقة</div>
+        <div id="archiveList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+        <span class="nav-ico">🏠</span><span>الرئيسية</span>
+      </button>
+      <button class="nav-btn" id="nav-plans" onclick="switchTab('plans')">
+        <span class="nav-ico">🎯</span><span>الخطط</span>
+      </button>
+      <button class="fab-btn" title="سجّل مصروف" onclick="openExpenseModal()">+</button>
+      <button class="nav-btn" id="nav-wallets" onclick="switchTab('wallets')">
+        <span class="nav-ico">💳</span><span>المحافظ</span>
+      </button>
+      <button class="nav-btn" id="nav-reports" onclick="switchTab('reports')">
+        <span class="nav-ico">📊</span><span>التقارير</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <span id="toastMsg">تم الحفظ</span>
+    <button class="toast-undo" id="toastUndoBtn" style="display:none" onclick="undoLastDelete()">تراجع</button>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Add Expense Modal -->
+  <div class="modal-backdrop" id="expenseModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">💸 تسجيل مصروف جديد</div>
+        <button class="close-btn" onclick="closeModal('expenseModal')">×</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">المبلغ (يدعم الحساب المباشر مثل 140+65)</label>
+        <input type="text" inputmode="decimal" class="form-control" id="expAmount" placeholder="مثلاً 150 أو 140+65" oninput="updateCalcPreview()" />
+        <div class="calc-preview" id="calcPreview"></div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">البند أو ظرف الشهر</label>
+          <select class="form-control" id="expTarget"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">المحفظة</label>
+          <select class="form-control" id="expWallet"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ملاحظة (اختياري)</label>
+        <input type="text" class="form-control" id="expNote" placeholder="مثلاً: أوبر للمكتب / سوبر ماركت" />
+      </div>
+      <div class="toggle-row" style="border-top:1px solid var(--border); margin-top:6px;">
+        <span style="font-size:13px; font-weight:700">🤝 تقسيم الفاتورة (دفعت لحد معاك؟)</span>
+        <input type="checkbox" id="expSplitToggle" onchange="toggleSplitFields()" style="width:18px;height:18px;accent-color:var(--primary)" />
+      </div>
+      <div id="splitFields" style="display:none; background:var(--surface-2); padding:10px; border-radius:12px; margin-bottom:12px;">
+        <div class="grid-2">
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">نصيبك أنت فقط</label>
+            <input type="number" class="form-control" id="expMyShare" placeholder="مثلاً 200" />
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">الباقي عند مين؟</label>
+            <input type="text" class="form-control" id="expSplitPerson" placeholder="اسم الشخص" />
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveExpenseFromModal()">حفظ المصروف</button>
+    </div>
+  </div>
+
+  <!-- SMS Paste Modal -->
+  <div class="modal-backdrop" id="smsModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">📋 لصق رسالة البنك / الفيزا</div>
+        <button class="close-btn" onclick="closeModal('smsModal')">×</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">انسخ رسالة الخصم والصقها هنا (عربي أو إنجليزي)</label>
+        <textarea class="form-control" id="smsText" rows="3" placeholder="مثال: تم خصم مبلغ 450.00 EGP من بطاقتك لدى Carrefour"></textarea>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="parseSmsText()">تحليل الرسالة وتعبئة المصروف</button>
+    </div>
+  </div>
+
+  <!-- Voice Confirm Modal -->
+  <div class="modal-backdrop" id="voiceConfirmModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">🎤 تأكيد التسجيل الصوتي</div>
+        <button class="close-btn" onclick="closeModal('voiceConfirmModal')">×</button>
+      </div>
+      <div style="background:var(--surface-2); padding:10px; border-radius:12px; margin-bottom:12px; font-size:13px;" id="voiceRawText"></div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">المبلغ</label>
+          <input type="number" class="form-control" id="vcAmount" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">المحفظة</label>
+          <select class="form-control" id="vcWallet"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">البند أو الظرف</label>
+        <select class="form-control" id="vcTarget"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ملاحظة</label>
+        <input type="text" class="form-control" id="vcNote" />
+      </div>
+      <button class="btn btn-primary btn-block" onclick="confirmVoiceSave()">✓ تأكيد وحفظ</button>
+    </div>
+  </div>
+
+  <!-- Fixed Obligation Modal -->
+  <div class="modal-backdrop" id="fixedModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">📌 إضافة التزام ثابت شهري</div>
+        <button class="close-btn" onclick="closeModal('fixedModal')">×</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">اسم الالتزام</label>
+        <input type="text" class="form-control" id="fixName" placeholder="مثلاً: إيجار، نت البيت، كهرباء" />
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">المبلغ (ج.م)</label>
+          <input type="number" class="form-control" id="fixAmount" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">يوم الاستحقاق في الشهر</label>
+          <input type="number" min="1" max="31" class="form-control" id="fixDue" value="1" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">يُخصم من محفظة</label>
+        <select class="form-control" id="fixWallet"></select>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveFixed()">حفظ الالتزام</button>
+    </div>
+  </div>
+
+  <!-- Monthly Envelope Modal -->
+  <div class="modal-backdrop" id="envelopeModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">✉️ ظرف جديد للشهر الحالي</div>
+        <button class="close-btn" onclick="closeModal('envelopeModal')">×</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">اسم الظرف</label>
+        <input type="text" class="form-control" id="envName" placeholder="مثلاً: سفرية إسكندرية، لبس شتوي" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">الميزانية الإجمالية للظرف (ج.م)</label>
+        <input type="number" class="form-control" id="envBudget" placeholder="مثلاً 3000" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">تفاصيل داخلية (اختياري، سطر لكل بند)</label>
+        <textarea class="form-control" id="envDetails" rows="3" placeholder="مواصلات رايح جاي: 800&#10;مصاريف هناك: 1700&#10;احتياطي: 500"></textarea>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveEnvelope()">إنشاء الظرف وحجز المبلغ</button>
+    </div>
+  </div>
+
+  <!-- Close Envelope Modal -->
+  <div class="modal-backdrop" id="closeEnvModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">🎉 إنهاء الظرف</div>
+        <button class="close-btn" onclick="closeModal('closeEnvModal')">×</button>
+      </div>
+      <div id="closeEnvInfo" style="margin-bottom:14px; font-size:14px; font-weight:600;"></div>
+      <div class="form-group" id="closeEnvGoalGroup">
+        <label class="form-label">اختر هدف الحصالة لو هتحوّل الفائض:</label>
+        <select class="form-control" id="closeEnvGoal"></select>
+      </div>
+      <div class="grid-2">
+        <button class="btn btn-primary" onclick="finalizeEnvelope('saving')">🐷 تحويل للحصالة</button>
+        <button class="btn btn-outline" onclick="finalizeEnvelope('budget')">↩️ رجّعه للميزانية</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Savings Goal Modal -->
+  <div class="modal-backdrop" id="savingModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">🐷 هدف تحويش جديد</div>
+        <button class="close-btn" onclick="closeModal('savingModal')">×</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">اسم الهدف</label>
+        <input type="text" class="form-control" id="savName" placeholder="مثلاً: صندوق طوارئ، سفرية" />
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">المبلغ المستهدف</label>
+          <input type="number" class="form-control" id="savTarget" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">الموجود حالياً</label>
+          <input type="number" class="form-control" id="savCurrent" value="0" />
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveSavingGoal()">حفظ الهدف</button>
+    </div>
+  </div>
+
+  <!-- Transfer Modal -->
+  <div class="modal-backdrop" id="transferModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">🔄 تحويل بين المحافظ</div>
+        <button class="close-btn" onclick="closeModal('transferModal')">×</button>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">من محفظة</label>
+          <select class="form-control" id="trFrom"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">إلى محفظة</label>
+          <select class="form-control" id="trTo"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">المبلغ (ج.م)</label>
+        <input type="number" class="form-control" id="trAmount" />
+      </div>
+      <button class="btn btn-primary btn-block" onclick="executeTransfer()">تنفيذ التحويل</button>
+    </div>
+  </div>
+
+  <!-- Extra Income Modal -->
+  <div class="modal-backdrop" id="incomeModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">💰 إضافة دخل إضافي</div>
+        <button class="close-btn" onclick="closeModal('incomeModal')">×</button>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">المبلغ (ج.م)</label>
+          <input type="number" class="form-control" id="incAmount" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">دخل على محفظة</label>
+          <select class="form-control" id="incWallet"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">توجيه المبلغ</label>
+        <select class="form-control" id="incDest">
+          <option value="daily">تزويد ميزانية الصرف اليومي</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">المصدر / ملاحظة</label>
+        <input type="text" class="form-control" id="incNote" placeholder="مثلاً: بونص / شغل إضافي" />
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveExtraIncome()">إضافة الدخل</button>
+    </div>
+  </div>
+
+  <!-- Reconcile Wallet Modal -->
+  <div class="modal-backdrop" id="reconcileModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">⚖️ مطابقة الرصيد الفعلي</div>
+        <button class="close-btn" onclick="closeModal('reconcileModal')">×</button>
+      </div>
+      <div id="recInfo" style="font-size:13px; color:var(--text-muted); margin-bottom:12px;"></div>
+      <div class="form-group">
+        <label class="form-label">الرصيد الفعلي اللي معاك دلوقتي (ج.م)</label>
+        <input type="number" class="form-control" id="recActual" />
+      </div>
+      <button class="btn btn-primary btn-block" onclick="applyReconcile()">مطابقة وتعديل الرصيد</button>
+    </div>
+  </div>
+
+  <!-- Installment Modal -->
+  <div class="modal-backdrop" id="installmentModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">📅 إضافة قسط أو جمعية</div>
+        <button class="close-btn" onclick="closeModal('installmentModal')">×</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">الاسم</label>
+        <input type="text" class="form-control" id="instName" placeholder="مثلاً: قسط موبايل، جمعية المكتب" />
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">القسط الشهري</label>
+          <input type="number" class="form-control" id="instAmount" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">يوم الدفع</label>
+          <input type="number" min="1" max="31" class="form-control" id="instDue" value="5" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">المدفوع حتى الآن</label>
+          <input type="number" min="0" class="form-control" id="instPaid" value="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">إجمالي الأقساط</label>
+          <input type="number" min="1" class="form-control" id="instTotal" value="12" />
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveInstallment()">حفظ القسط</button>
+    </div>
+  </div>
+
+  <!-- Debt Modal -->
+  <div class="modal-backdrop" id="debtModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">🤝 تسجيل دين (ليا / عليا)</div>
+        <button class="close-btn" onclick="closeModal('debtModal')">×</button>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">النوع</label>
+          <select class="form-control" id="debtType">
+            <option value="owed_to_me">ليا عند حد</option>
+            <option value="i_owe">عليا لحد</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">المبلغ (ج.م)</label>
+          <input type="number" class="form-control" id="debtAmount" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">اسم الشخص</label>
+        <input type="text" class="form-control" id="debtPerson" placeholder="مثلاً: أحمد" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">ملاحظة</label>
+        <input type="text" class="form-control" id="debtNote" placeholder="اختياري" />
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveDebt()">حفظ</button>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">⚙️ الإعدادات والنسخ الاحتياطي</div>
+        <button class="close-btn" onclick="closeModal('settingsModal')">×</button>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">المرتب الشهري (ج.م)</label>
+          <input type="number" class="form-control" id="setSalary" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">يوم بداية الشهر (القبض)</label>
+          <input type="number" min="1" max="28" class="form-control" id="setStartDay" />
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" style="margin-bottom:14px" onclick="saveSettings()">حفظ إعدادات الشهر</button>
+
+      <div class="form-group">
+        <label class="form-label">إضافة بند مصاريف جديد</label>
+        <div style="display:flex; gap:6px">
+          <input type="text" class="form-control" id="newCatIcon" value="🏷️" style="width:54px; text-align:center" />
+          <input type="text" class="form-control" id="newCatName" placeholder="اسم البند (مثلاً: جيم، صيانة)" />
+          <button class="btn btn-outline" onclick="addCustomCategory()">+</button>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
+        <div class="grid-2">
+          <button class="btn btn-outline btn-sm" onclick="exportBackup()">💾 حفظ نسخة احتياطية</button>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('restoreFile').click()">📥 استرجاع نسخة</button>
+          <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="importBackup(event)" />
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="exportCSV()">📄 تصدير مصاريف الشهر (Excel CSV)</button>
+        <div class="grid-2">
+          <button class="btn btn-outline btn-sm" onclick="loadDemoData(); closeModal('settingsModal')">✨ بيانات تجريبية</button>
+          <button class="btn btn-danger btn-sm" onclick="resetAllData()">🗑️ مسح كل البيانات</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_KEY = 'masarify_pwa_v1';
+    let lastDeletedExpense = null;
+    let activeReconcileWalletId = null;
+    let activeCloseEnvId = null;
+
+    const defaultState = () => ({
+      settings: {
+        salary: 0,
+        startDay: 1,
+        dark: false,
+        privacy: false,
+        streak: 0,
+        lastLogDate: null
+      },
+      categories: [
+        { id: 'groceries', name: 'بيت وسوبر ماركت', icon: '🛒' },
+        { id: 'transport', name: 'مواصلات وأوبر', icon: '🚗' },
+        { id: 'food', name: 'أكل وقهوة', icon: '☕' },
+        { id: 'personal', name: 'شخصي وخروجات', icon: '🎉' },
+        { id: 'bills', name: 'فواتير واتصالات', icon: '📱' },
+        { id: 'health', name: 'صحة وصيدلية', icon: '💊' },
+        { id: 'misc', name: 'نثريات وفروق', icon: '📌' }
+      ],
+      wallets: [
+        { id: 'cash', name: 'كاش', icon: '💵', balance: 0 },
+        { id: 'visa', name: 'فيزا / بنك', icon: '💳', balance: 0 },
+        { id: 'instapay', name: 'إنستاباي', icon: '⚡', balance: 0 },
+        { id: 'vfcash', name: 'فودافون كاش', icon: '📲', balance: 0 }
+      ],
+      fixed: [],       // { id, name, amount, dueDay, walletId, paid }
+      envelopes: [],   // { id, name, budget, spent, details, closed }
+      savings: [],     // { id, name, target, current }
+      installments: [],// { id, name, amount, paidCount, totalCount, dueDay }
+      debts: [],       // { id, type: 'owed_to_me'|'i_owe', person, amount, note }
+      expenses: [],    // { id, amount, categoryId, envelopeId, walletId, note, date }
+      extraIncome: [], // { id, amount, walletId, dest, note, date }
+      archive: []      // { id, label, income, fixedTotal, spentTotal, savedTotal, topCat, date }
+    });
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(defaultState(), parsed);
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+    // ==================== FORMATTING & PRIVACY ====================
+    function fmt(num) {
+      if (state.settings.privacy) return '****';
+      const n = Math.round(Number(num) || 0);
+      return n.toLocaleString('ar-EG') + ' ج.م';
+    }
+
+    function togglePrivacy() {
+      state.settings.privacy = !state.settings.privacy;
+      saveState();
+      showToast(state.settings.privacy ? 'تم إخفاء الأرقام 👁️' : 'تم إظهار الأرقام');
+    }
+
+    function toggleTheme() {
+      state.settings.dark = !state.settings.dark;
+      applyTheme();
+      saveState();
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle('dark', !!state.settings.dark);
+      document.getElementById('themeBtn').textContent = state.settings.dark ? '☀️' : '🌙';
+      document.getElementById('privacyBtn').textContent = state.settings.privacy ? '🙈' : '👁️';
+    }
+
+    // ==================== FINANCIAL CYCLE MATH ====================
+    function getCycleInfo() {
+      const now = new Date();
+      const startDay = Math.min(28, Math.max(1, Number(state.settings.startDay) || 1));
+      let start = new Date(now.getFullYear(), now.getMonth(), startDay);
+      if (now.getDate() < startDay) {
+        start = new Date(now.getFullYear(), now.getMonth() - 1, startDay);
+      }
+      const end = new Date(start.getFullYear(), start.getMonth() + 1, startDay);
+      const totalDays = Math.max(1, Math.round((end - start) / 86400000));
+      const elapsedDays = Math.min(totalDays, Math.max(1, Math.floor((now - start) / 86400000) + 1));
+      const remainingDays = Math.max(1, totalDays - elapsedDays + 1);
+      const monthsAr = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+      const label = `دورة ${monthsAr[start.getMonth()]} ${start.getFullYear()}`;
+      return { start, end, totalDays, elapsedDays, remainingDays, label };
+    }
+
+    function getMetrics() {
+      const extraDaily = state.extraIncome.filter(i => i.dest === 'daily').reduce((s, i) => s + i.amount, 0);
+      const totalIncome = (Number(state.settings.salary) || 0) + extraDaily;
+      const fixedTotal = state.fixed.reduce((s, f) => s + f.amount, 0);
+      const envelopesReserved = state.envelopes.filter(e => !e.closed).reduce((s, e) => s + e.budget, 0);
+      const dailyBudgetTotal = Math.max(0, totalIncome - fixedTotal - envelopesReserved);
+
+      const dailyExpenses = state.expenses.filter(e => !e.envelopeId);
+      const dailySpent = dailyExpenses.reduce((s, e) => s + e.amount, 0);
+      const allSpent = state.expenses.reduce((s, e) => s + e.amount, 0);
+
+      const monthRemain = dailyBudgetTotal - dailySpent;
+      const cycle = getCycleInfo();
+
+      // Today's spending
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const spentToday = dailyExpenses.filter(e => e.date.slice(0, 10) === todayStr).reduce((s, e) => s + e.amount, 0);
+      // Safe to spend today = (remaining budget BEFORE today's spend) / remainingDays - spentToday
+      const remainBeforeToday = monthRemain + spentToday;
+      const dailyAllowance = remainBeforeToday / cycle.remainingDays;
+      const safeToday = Math.max(0, dailyAllowance - spentToday);
+
+      // Weekly remaining (current 7-day bucket)
+      const weekBudget = dailyBudgetTotal / 4;
+      const weekIndex = Math.min(3, Math.floor((cycle.elapsedDays - 1) / 7));
+      const weekStartMs = cycle.start.getTime() + weekIndex * 7 * 86400000;
+      const weekSpent = dailyExpenses.filter(e => new Date(e.date).getTime() >= weekStartMs).reduce((s, e) => s + e.amount, 0);
+      const weekRemain = weekBudget - weekSpent;
+
+      const timePct = Math.min(100, Math.round((cycle.elapsedDays / cycle.totalDays) * 100));
+      const spentPct = dailyBudgetTotal > 0 ? Math.min(100, Math.round((dailySpent / dailyBudgetTotal) * 100)) : 0;
+
+      return {
+        totalIncome, fixedTotal, envelopesReserved, dailyBudgetTotal,
+        dailySpent, allSpent, monthRemain, safeToday, weekRemain,
+        timePct, spentPct, cycle
+      };
+    }
+
+    // ==================== RENDERING ====================
+    function renderAll() {
+      applyTheme();
+      const m = getMetrics();
+      document.getElementById('cycleLabel').textContent = m.cycle.label;
+
+      // Demo banner visibility
+      const isEmpty = state.settings.salary === 0 && state.expenses.length === 0 && state.fixed.length === 0;
+      document.getElementById('demoBanner').style.display = isEmpty ? 'block' : 'none';
+
+      renderReminders();
+      renderHome(m);
+      renderPlans(m);
+      renderWallets();
+      renderReports(m);
+    }
+
+    function renderReminders() {
+      const today = new Date().getDate();
+      const alerts = [];
+      state.fixed.filter(f => !f.paid).forEach(f => {
+        const diff = f.dueDay - today;
+        if (diff >= 0 && diff <= 3) {
+          alerts.push(`📌 التزام "${f.name}" (${fmt(f.amount)}) مستحق ${diff === 0 ? 'النهاردة' : 'خلال ' + diff + ' أيام'}`);
+        }
+      });
+      state.installments.filter(i => i.paidCount < i.totalCount).forEach(i => {
+        const diff = i.dueDay - today;
+        if (diff >= 0 && diff <= 3) {
+          alerts.push(`📅 قسط "${i.name}" (${fmt(i.amount)}) ميعاده ${diff === 0 ? 'النهاردة' : 'خلال ' + diff + ' أيام'}`);
+        }
+      });
+      const area = document.getElementById('remindersArea');
+      area.innerHTML = alerts.slice(0, 2).map(a => `<div class="alert-strip alert-warn">${a}</div>`).join('');
+    }
+
+    function renderHome(m) {
+      document.getElementById('safeTodayVal').textContent = fmt(m.safeToday);
+      document.getElementById('daysLeftText').textContent = `باقي ${m.cycle.remainingDays} يوم في الشهر`;
+      document.getElementById('streakBadge').textContent = `🔥 التزام ${state.settings.streak || 0} يوم`;
+      document.getElementById('monthRemainVal').textContent = fmt(m.monthRemain);
+      document.getElementById('weekRemainVal').textContent = fmt(m.weekRemain);
+      document.getElementById('monthSpentVal').textContent = fmt(m.allSpent);
+
+      // Burn rate
+      document.getElementById('burnSpentPct').textContent = `صرفت ${m.spentPct}%`;
+      document.getElementById('burnTimePct').textContent = `عدّى ${m.timePct}% من الشهر`;
+      const bar = document.getElementById('burnBar');
+      bar.style.width = m.spentPct + '%';
+      bar.className = 'progress-fill';
+      document.getElementById('burnMarker').style.right = m.timePct + '%';
+
+      const badge = document.getElementById('burnBadge');
+      const insight = document.getElementById('smartInsight');
+      if (m.dailyBudgetTotal <= 0) {
+        badge.className = 'badge badge-blue'; badge.textContent = 'ابدأ الإعداد';
+        insight.textContent = 'اضغط على ⚙️ فوق لإضافة مرتبك، أو حمّل بيانات تجريبية تحت.';
+      } else if (m.spentPct <= m.timePct) {
+        badge.className = 'badge badge-green'; badge.textContent = 'أنت في الأمان ✓';
+        insight.textContent = `ممتاز! صرفك أهدى من سرعة الشهر بـ ${m.timePct - m.spentPct}% — كمل بنفس الرتم.`;
+      } else if (m.spentPct - m.timePct <= 15) {
+        bar.classList.add('warn');
+        badge.className = 'badge badge-amber'; badge.textContent = 'خلي بالك';
+        insight.textContent = `صرفك سابق الشهر بـ ${m.spentPct - m.timePct}% — حاول تهدّي الصرف يومين.`;
+      } else {
+        bar.classList.add('danger');
+        badge.className = 'badge badge-red'; badge.textContent = 'صرف سريع ⚠️';
+        insight.textContent = `انتبه: صرفت ${m.spentPct}% وعدّى ${m.timePct}% بس من الشهر! التزم بـ ${fmt(m.safeToday)} يومياً.`;
+      }
+
+      // Shortcuts
+      const shortcuts = [
+        { label: '🚗 مواصلات 50', text: '50 مواصلات كاش' },
+        { label: '☕ قهوة 60', text: '60 قهوة كاش' },
+        { label: '🛒 سوبر ماركت 200', text: '200 سوبر ماركت فيزا' },
+        { label: '🍔 أكل 150', text: '150 أكل كاش' }
+      ];
+      document.getElementById('shortcutChips').innerHTML = shortcuts.map(s =>
+        `<button class="chip" onclick="quickChip('${s.text}')">${s.label}</button>`
+      ).join('');
+
+      // Recent 5 expenses
+      const recent = [...state.expenses].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+      document.getElementById('recentExpensesList').innerHTML = recent.length
+        ? recent.map(renderExpenseRow).join('')
+        : '<div class="empty-state">مفيش مصاريف متسجلة لسه.. جرب تسجل أول مصروف فوق!</div>';
+    }
+
+    function renderExpenseRow(exp) {
+      const cat = state.categories.find(c => c.id === exp.categoryId);
+      const env = exp.envelopeId ? state.envelopes.find(e => e.id === exp.envelopeId) : null;
+      const wal = state.wallets.find(w => w.id === exp.walletId);
+      const icon = env ? '✉️' : (cat ? cat.icon : '💸');
+      const title = exp.note || (env ? `ظرف: ${env.name}` : (cat ? cat.name : 'مصروف'));
+      const tag = env ? `<span class="badge badge-purple">ظرف ${env.name}</span>` : (cat ? cat.name : '');
+      const d = new Date(exp.date);
+      const dateStr = `${d.getDate()}/${d.getMonth()+1}`;
+      return `
+        <div class="list-item">
+          <div class="list-left">
+            <div class="item-ico">${icon}</div>
+            <div class="item-info">
+              <div class="item-title">${escapeHtml(title)}</div>
+              <div class="item-sub">${tag} • ${wal ? wal.name : ''} • ${dateStr}</div>
+            </div>
+          </div>
+          <div class="item-right">
+            <div class="item-amount amt-neg">-${fmt(exp.amount)}</div>
+            <button class="mini-btn" title="تكرار" onclick="repeatExpense('${exp.id}')">🔁</button>
+            <button class="mini-btn" title="حذف" onclick="deleteExpense('${exp.id}')">🗑️</button>
+          </div>
+        </div>`;
+    }
+
+    function renderPlans(m) {
+      document.getElementById('planIncome').textContent = fmt(m.totalIncome);
+      document.getElementById('planFixed').textContent = fmt(m.fixedTotal);
+      document.getElementById('planEnvelopes').textContent = fmt(m.envelopesReserved);
+      document.getElementById('planDaily').textContent = fmt(m.dailyBudgetTotal);
+
+      // Fixed
+      document.getElementById('fixedList').innerHTML = state.fixed.length
+        ? state.fixed.map(f => {
+            const wal = state.wallets.find(w => w.id === f.walletId);
+            return `
+              <div class="list-item">
+                <div class="list-left">
+                  <button class="checkbox-btn ${f.paid ? 'checked' : ''}" onclick="toggleFixedPaid('${f.id}')">${f.paid ? '✓' : ''}</button>
+                  <div class="item-info">
+                    <div class="item-title" style="${f.paid ? 'text-decoration:line-through;opacity:0.6' : ''}">${escapeHtml(f.name)}</div>
+                    <div class="item-sub">يوم ${f.dueDay} • ${wal ? wal.name : ''}</div>
+                  </div>
+                </div>
+                <div class="item-right">
+                  <div class="item-amount">${fmt(f.amount)}</div>
+                  <button class="mini-btn" onclick="deleteFixed('${f.id}')">🗑️</button>
+                </div>
+              </div>`;
+          }).join('')
+        : '<div class="empty-state">أضف التزاماتك الثابتة (إيجار، فواتير، نت) عشان تتخصم أول الشهر.</div>';
+
+      // Envelopes
+      document.getElementById('envelopesList').innerHTML = state.envelopes.length
+        ? state.envelopes.map(env => {
+            const pct = env.budget > 0 ? Math.min(100, Math.round((env.spent / env.budget) * 100)) : 0;
+            const remain = env.budget - env.spent;
+            return `
+              <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:10px; ${env.closed ? 'opacity:0.6' : ''}">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <div style="font-weight:800; font-size:14px;">✉️ ${escapeHtml(env.name)} ${env.closed ? '<span class="badge badge-green">مغلق</span>' : ''}</div>
+                  <div style="font-weight:800; font-size:13px; color:${remain < 0 ? 'var(--danger)' : 'var(--primary)'}">متبقي ${fmt(remain)}</div>
+                </div>
+                <div class="progress-wrap">
+                  <div class="progress-labels">
+                    <span>مصروف ${fmt(env.spent)}</span>
+                    <span>الميزانية ${fmt(env.budget)}</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill ${pct > 95 ? 'danger' : pct > 75 ? 'warn' : ''}" style="width:${pct}%"></div>
+                  </div>
+                </div>
+                ${env.details ? `<div class="envelope-sub">${escapeHtml(env.details).replace(/\n/g, ' • ')}</div>` : ''}
+                ${!env.closed ? `
+                  <div style="display:flex; gap:6px; margin-top:10px;">
+                    <button class="btn btn-primary btn-sm" style="flex:1" onclick="openExpenseModal('env:${env.id}')">- صرف من الظرف</button>
+                    <button class="btn btn-outline btn-sm" onclick="openCloseEnvelopeModal('${env.id}')">إنهاء الظرف</button>
+                    <button class="mini-btn" onclick="deleteEnvelope('${env.id}')">🗑️</button>
+                  </div>` : ''}
+              </div>`;
+          }).join('')
+        : '<div class="empty-state">مفيش أظرف للشهر ده.. لو مسافر أو هتشتري لبس اعمله ظرف هنا.</div>';
+
+      // Savings
+      document.getElementById('savingsList').innerHTML = state.savings.length
+        ? state.savings.map(s => {
+            const pct = s.target > 0 ? Math.min(100, Math.round((s.current / s.target) * 100)) : 0;
+            return `
+              <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div style="font-weight:800; font-size:14px;">🐷 ${escapeHtml(s.name)}</div>
+                  <span class="badge badge-green">${pct}%</span>
+                </div>
+                <div class="progress-wrap">
+                  <div class="progress-labels">
+                    <span>${fmt(s.current)}</span>
+                    <span>الهدف ${fmt(s.target)}</span>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                </div>
+                <div style="display:flex; gap:6px; margin-top:10px;">
+                  <button class="btn btn-primary btn-sm" style="flex:1" onclick="adjustSaving('${s.id}', 1)">+ إيداع</button>
+                  <button class="btn btn-outline btn-sm" onclick="adjustSaving('${s.id}', -1)">- سحب</button>
+                  <button class="mini-btn" onclick="deleteSaving('${s.id}')">🗑️</button>
+                </div>
+              </div>`;
+          }).join('')
+        : '<div class="empty-state">اعمل هدف تحويش وشوف الشريط بيتملي قدامك!</div>';
+    }
+
+    function renderWallets() {
+      const total = state.wallets.reduce((s, w) => s + w.balance, 0);
+      document.getElementById('totalWalletsVal').textContent = `الإجمالي: ${fmt(total)}`;
+      document.getElementById('walletsGrid').innerHTML = state.wallets.map(w => `
+        <div class="wallet-card">
+          <div class="wallet-top">
+            <span class="wallet-name">${w.icon} ${escapeHtml(w.name)}</span>
+          </div>
+          <div class="wallet-bal">${fmt(w.balance)}</div>
+          <div class="wallet-actions">
+            <button class="btn btn-outline btn-sm" style="flex:1; font-size:11px; padding:5px;" onclick="openReconcileModal('${w.id}')">⚖️ مطابقة الرصيد</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Installments
+      document.getElementById('installmentsList').innerHTML = state.installments.length
+        ? state.installments.map(inst => {
+            const done = inst.paidCount >= inst.totalCount;
+            const pct = Math.round((inst.paidCount / inst.totalCount) * 100);
+            return `
+              <div class="list-item" style="flex-direction:column; align-items:stretch;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <div class="item-title">${escapeHtml(inst.name)}</div>
+                    <div class="item-sub">${fmt(inst.amount)} / شهر • يوم ${inst.dueDay} • (${inst.paidCount} من ${inst.totalCount})</div>
+                  </div>
+                  <div style="display:flex; gap:6px; align-items:center;">
+                    ${done ? '<span class="badge badge-green">خالص ✓</span>' : `<button class="btn btn-primary btn-sm" onclick="payInstallment('${inst.id}')">دفع قسط</button>`}
+                    <button class="mini-btn" onclick="deleteInstallment('${inst.id}')">🗑️</button>
+                  </div>
+                </div>
+                <div class="progress-track" style="height:6px; margin-top:6px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+              </div>`;
+          }).join('')
+        : '<div class="empty-state">مفيش أقساط أو جمعيات مسجلة حالياً.</div>';
+
+      // Debts
+      document.getElementById('debtsList').innerHTML = state.debts.length
+        ? state.debts.map(d => `
+            <div class="list-item">
+              <div class="list-left">
+                <div class="item-ico">${d.type === 'owed_to_me' ? '🟢' : '🔴'}</div>
+                <div class="item-info">
+                  <div class="item-title">${escapeHtml(d.person)}</div>
+                  <div class="item-sub">${d.type === 'owed_to_me' ? 'ليا عنده' : 'عليا ليه'} ${d.note ? '• ' + escapeHtml(d.note) : ''}</div>
+                </div>
+              </div>
+              <div class="item-right">
+                <div class="item-amount ${d.type === 'owed_to_me' ? 'amt-pos' : 'amt-neg'}">${fmt(d.amount)}</div>
+                <button class="btn btn-outline btn-sm" onclick="settleDebt('${d.id}')">تسوية ✓</button>
+              </div>
+            </div>`).join('')
+        : '<div class="empty-state">الحمد لله مفيش ديون مسجلة (ليا / عليا).</div>';
+    }
+
+    function renderReports(m) {
+      // Category totals
+      const byCat = {};
+      state.expenses.forEach(e => {
+        const key = e.envelopeId ? ('env:' + e.envelopeId) : e.categoryId;
+        byCat[key] = (byCat[key] || 0) + e.amount;
+      });
+      const sortedCats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+      let topCatName = '—';
+      if (sortedCats.length) {
+        const k = sortedCats[0][0];
+        if (k.startsWith('env:')) {
+          const env = state.envelopes.find(e => e.id === k.slice(4));
+          topCatName = env ? `ظرف ${env.name}` : 'ظرف';
+        } else {
+          const c = state.categories.find(x => x.id === k);
+          topCatName = c ? `${c.icon} ${c.name}` : k;
+        }
+      }
+
+      // Top day
+      const byDay = {};
+      state.expenses.forEach(e => {
+        const day = e.date.slice(0, 10);
+        byDay[day] = (byDay[day] || 0) + e.amount;
+      });
+      const topDayEntry = Object.entries(byDay).sort((a, b) => b[1] - a[1])[0];
+      const topDayStr = topDayEntry ? `${topDayEntry[0].slice(5)} (${fmt(topDayEntry[1])})` : '—';
+
+      // Savings rate
+      const savedTotal = state.savings.reduce((s, g) => s + g.current, 0);
+      const lastArchive = state.archive[0];
+      const diffLast = lastArchive ? (m.allSpent - lastArchive.spentTotal) : null;
+
+      document.getElementById('snapshotGrid').innerHTML = `
+        <div class="snap-box">
+          <div class="snap-label">أكتر بند سحب فلوس</div>
+          <div class="snap-val" style="font-size:14px">${topCatName}</div>
+        </div>
+        <div class="snap-box">
+          <div class="snap-label">أكتر يوم صرفت فيه</div>
+          <div class="snap-val" style="font-size:14px">${topDayStr}</div>
+        </div>
+        <div class="snap-box">
+          <div class="snap-label">إجمالي الحصالة</div>
+          <div class="snap-val" style="color:var(--primary)">${fmt(savedTotal)}</div>
+        </div>
+        <div class="snap-box">
+          <div class="snap-label">مقارنة بالشهر اللي فات</div>
+          <div class="snap-val" style="font-size:14px">${diffLast === null ? 'أول شهر' : (diffLast <= 0 ? 'وفّرت ' + fmt(Math.abs(diffLast)) : 'زيادة ' + fmt(diffLast))}</div>
+        </div>
+      `;
+
+      // Category bars
+      const totalExp = m.allSpent || 1;
+      document.getElementById('categoryBars').innerHTML = sortedCats.length
+        ? sortedCats.map(([k, val]) => {
+            let label = k;
+            if (k.startsWith('env:')) {
+              const env = state.envelopes.find(e => e.id === k.slice(4));
+              label = env ? `✉️ ظرف: ${env.name}` : '✉️ ظرف';
+            } else {
+              const c = state.categories.find(x => x.id === k);
+              label = c ? `${c.icon} ${c.name}` : k;
+            }
+            const pct = Math.round((val / totalExp) * 100);
+            return `
+              <div style="margin-bottom:10px;">
+                <div class="progress-labels"><span>${label}</span><span>${fmt(val)} (${pct}%)</span></div>
+                <div class="progress-track" style="height:8px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+              </div>`;
+          }).join('')
+        : '<div class="empty-state">سجّل مصاريف عشان تشوف التوزيع هنا.</div>';
+
+      // Populate filters
+      const fCat = document.getElementById('filterCat');
+      const curCat = fCat.value;
+      fCat.innerHTML = `<option value="all">كل البنود</option>` +
+        state.categories.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('') +
+        state.envelopes.map(e => `<option value="env:${e.id}">✉️ ظرف: ${e.name}</option>`).join('');
+      if (curCat) fCat.value = curCat;
+
+      const fWal = document.getElementById('filterWallet');
+      const curWal = fWal.value;
+      fWal.innerHTML = `<option value="all">كل المحافظ</option>` +
+        state.wallets.map(w => `<option value="${w.id}">${w.icon} ${w.name}</option>`).join('');
+      if (curWal) fWal.value = curWal;
+
+      renderFilteredExpenses();
+
+      // Archive
+      document.getElementById('archiveList').innerHTML = state.archive.length
+        ? state.archive.map(a => `
+            <div class="list-item">
+              <div class="item-info">
+                <div class="item-title">📦 ${escapeHtml(a.label)}</div>
+                <div class="item-sub">الدخل: ${fmt(a.income)} • الثوابت: ${fmt(a.fixedTotal)} • أكتر بند: ${escapeHtml(a.topCat)}</div>
+              </div>
+              <div class="item-amount">${fmt(a.spentTotal)}</div>
+            </div>`).join('')
+        : '<div class="empty-state">لما تقفّل الشهر الحالي هيظهر هنا للمقارنة.</div>';
+    }
+
+    function renderFilteredExpenses() {
+      const q = (document.getElementById('searchQuery').value || '').trim().toLowerCase();
+      const fc = document.getElementById('filterCat').value;
+      const fw = document.getElementById('filterWallet').value;
+
+      const filtered = state.expenses.filter(e => {
+        if (fw && fw !== 'all' && e.walletId !== fw) return false;
+        if (fc && fc !== 'all') {
+          if (fc.startsWith('env:')) {
+            if (e.envelopeId !== fc.slice(4)) return false;
+          } else {
+            if (e.envelopeId || e.categoryId !== fc) return false;
+          }
+        }
+        if (q) {
+          const cat = state.categories.find(c => c.id === e.categoryId);
+          const env = state.envelopes.find(x => x.id === e.envelopeId);
+          const hay = `${e.note || ''} ${cat ? cat.name : ''} ${env ? env.name : ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      const sum = filtered.reduce((s, e) => s + e.amount, 0);
+      document.getElementById('filteredTotalBadge').textContent = fmt(sum);
+      document.getElementById('allExpensesList').innerHTML = filtered.length
+        ? filtered.map(renderExpenseRow).join('')
+        : '<div class="empty-state">مفيش نتائج مطابقة للبحث.</div>';
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('view-' + tab).classList.add('active');
+      document.getElementById('nav-' + tab).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchPlanSub(sub, btn) {
+      document.querySelectorAll('.plan-sub').forEach(el => el.style.display = 'none');
+      document.getElementById('plan-sub-' + sub).style.display = 'block';
+      btn.parentElement.querySelectorAll('.seg-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function switchWalletSub(sub, btn) {
+      document.querySelectorAll('.wallet-sub').forEach(el => el.style.display = 'none');
+      document.getElementById('wallet-sub-' + sub).style.display = 'block';
+      btn.parentElement.querySelectorAll('.seg-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // Close modal on backdrop click
+    document.querySelectorAll('.modal-backdrop').forEach(bd => {
+      bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); });
+    });
+
+    // ==================== EXPENSE & CALCULATOR & SPLIT ====================
+    function populateTargetAndWallet(targetSelectId, walletSelectId) {
+      const tSel = document.getElementById(targetSelectId);
+      const openEnvs = state.envelopes.filter(e => !e.closed);
+      tSel.innerHTML =
+        `<optgroup label="بنود الصرف اليومي">` +
+        state.categories.map(c => `<option value="cat:${c.id}">${c.icon} ${c.name}</option>`).join('') +
+        `</optgroup>` +
+        (openEnvs.length ? `<optgroup label="أظرف الشهر الحالي">` +
+          openEnvs.map(e => `<option value="env:${e.id}">✉️ ظرف: ${e.name}</option>`).join('') +
+          `</optgroup>` : '');
+
+      const wSel = document.getElementById(walletSelectId);
+      wSel.innerHTML = state.wallets.map(w => `<option value="${w.id}">${w.icon} ${w.name}</option>`).join('');
+    }
+
+    function openExpenseModal(preselectTarget, prefillAmount, prefillWallet, prefillNote) {
+      populateTargetAndWallet('expTarget', 'expWallet');
+      document.getElementById('expAmount').value = prefillAmount || '';
+      document.getElementById('expNote').value = prefillNote || '';
+      document.getElementById('calcPreview').textContent = '';
+      document.getElementById('expSplitToggle').checked = false;
+      document.getElementById('splitFields').style.display = 'none';
+      document.getElementById('expMyShare').value = '';
+      document.getElementById('expSplitPerson').value = '';
+      if (preselectTarget) document.getElementById('expTarget').value = preselectTarget;
+      if (prefillWallet) document.getElementById('expWallet').value = prefillWallet;
+      openModal('expenseModal');
+      setTimeout(() => document.getElementById('expAmount').focus(), 120);
+    }
+
+    function evalMathExpr(str) {
+      if (!str) return NaN;
+      // Convert Arabic-Indic digits to Western digits
+      const normalized = String(str).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/,/g, '').trim();
+      if (!/^[0-9+\-*/.()\s]+$/.test(normalized)) return NaN;
+      try {
+        const res = Function('"use strict"; return (' + normalized + ')')();
+        return (typeof res === 'number' && isFinite(res) && res > 0) ? Math.round(res * 100) / 100 : NaN;
+      } catch { return NaN; }
+    }
+
+    function updateCalcPreview() {
+      const val = document.getElementById('expAmount').value;
+      const preview = document.getElementById('calcPreview');
+      if (/[+\-*/]/.test(val)) {
+        const res = evalMathExpr(val);
+        preview.textContent = isNaN(res) ? '' : `= ${res.toLocaleString('ar-EG')} ج.م`;
+      } else {
+        preview.textContent = '';
+      }
+    }
+
+    function toggleSplitFields() {
+      document.getElementById('splitFields').style.display =
+        document.getElementById('expSplitToggle').checked ? 'block' : 'none';
+    }
+
+    function addExpenseCore({ amount, targetVal, walletId, note }) {
+      const isEnv = targetVal.startsWith('env:');
+      const categoryId = isEnv ? 'misc' : targetVal.replace('cat:', '');
+      const envelopeId = isEnv ? targetVal.slice(4) : null;
+
+      const exp = {
+        id: uid(),
+        amount: Number(amount),
+        categoryId,
+        envelopeId,
+        walletId,
+        note: note || '',
+        date: new Date().toISOString()
+      };
+      state.expenses.push(exp);
+
+      // Deduct wallet
+      const wal = state.wallets.find(w => w.id === walletId);
+      if (wal) wal.balance -= exp.amount;
+
+      // Update envelope spent
+      if (envelopeId) {
+        const env = state.envelopes.find(e => e.id === envelopeId);
+        if (env) env.spent += exp.amount;
+      }
+
+      // Update streak
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.settings.lastLogDate !== today) {
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        state.settings.streak = (state.settings.lastLogDate === yesterday) ? (state.settings.streak + 1) : 1;
+        state.settings.lastLogDate = today;
+      }
+
+      saveState();
+    }
+
+    function saveExpenseFromModal() {
+      const total = evalMathExpr(document.getElementById('expAmount').value);
+      if (isNaN(total) || total <= 0) return showToast('اكتب مبلغ صحيح');
+
+      const targetVal = document.getElementById('expTarget').value;
+      const walletId = document.getElementById('expWallet').value;
+      const note = document.getElementById('expNote').value.trim();
+      const isSplit = document.getElementById('expSplitToggle').checked;
+
+      if (isSplit) {
+        const myShare = Number(document.getElementById('expMyShare').value);
+        const person = document.getElementById('expSplitPerson').value.trim() || 'صاحبي';
+        if (!myShare || myShare <= 0 || myShare >= total) {
+          return showToast('اكتب نصيبك بشكل صحيح (أقل من الإجمالي)');
+        }
+        const owed = total - myShare;
+        addExpenseCore({ amount: myShare, targetVal, walletId, note: note || `حصة فاتورة مع ${person}` });
+        // Deduct remaining from wallet and add to debts
+        const wal = state.wallets.find(w => w.id === walletId);
+        if (wal) wal.balance -= owed;
+        state.debts.push({ id: uid(), type: 'owed_to_me', person, amount: owed, note: note || 'تقسيم فاتورة' });
+        saveState();
+        closeModal('expenseModal');
+        showToast(`تم تسجيل نصيبك (${fmt(myShare)}) وإضافة ${fmt(owed)} عند ${person}`);
+      } else {
+        addExpenseCore({ amount: total, targetVal, walletId, note });
+        closeModal('expenseModal');
+        showToast('تم تسجيل المصروف ✓');
+      }
+    }
+
+    function repeatExpense(id) {
+      const exp = state.expenses.find(e => e.id === id);
+      if (!exp) return;
+      const targetVal = exp.envelopeId ? ('env:' + exp.envelopeId) : ('cat:' + exp.categoryId);
+      addExpenseCore({ amount: exp.amount, targetVal, walletId: exp.walletId, note: exp.note });
+      showToast('تم تكرار المصروف ✓');
+    }
+
+    function deleteExpense(id) {
+      const idx = state.expenses.findIndex(e => e.id === id);
+      if (idx === -1) return;
+      const [exp] = state.expenses.splice(idx, 1);
+      lastDeletedExpense = exp;
+      const wal = state.wallets.find(w => w.id === exp.walletId);
+      if (wal) wal.balance += exp.amount;
+      if (exp.envelopeId) {
+        const env = state.envelopes.find(e => e.id === exp.envelopeId);
+        if (env) env.spent = Math.max(0, env.spent - exp.amount);
+      }
+      saveState();
+      showToast('تم حذف المصروف', true);
+    }
+
+    function undoLastDelete() {
+      if (!lastDeletedExpense) return;
+      const exp = lastDeletedExpense;
+      lastDeletedExpense = null;
+      state.expenses.push(exp);
+      const wal = state.wallets.find(w => w.id === exp.walletId);
+      if (wal) wal.balance -= exp.amount;
+      if (exp.envelopeId) {
+        const env = state.envelopes.find(e => e.id === exp.envelopeId);
+        if (env) env.spent += exp.amount;
+      }
+      saveState();
+      showToast('تم التراجع واسترجاع المصروف ↩️');
+    }
+
+    // ==================== SMART NLP PARSER (TEXT + VOICE) ====================
+    function parseNaturalExpense(rawText) {
+      const text = rawText.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+      const numMatch = text.match(/(\d+(?:\.\d+)?)/);
+      const amount = numMatch ? Number(numMatch[1]) : 0;
+
+      // Detect wallet
+      let walletId = state.wallets[0]?.id || 'cash';
+      if (/فيزا|بنك|كارت|بطاق|visa|card/i.test(text)) walletId = 'visa';
+      else if (/انستا|إنستا|instapay/i.test(text)) walletId = 'instapay';
+      else if (/فودافون|محفظة|vodafone/i.test(text)) walletId = 'vfcash';
+      else if (/كاش|نقد/i.test(text)) walletId = 'cash';
+
+      // Detect envelope first
+      let targetVal = null;
+      for (const env of state.envelopes.filter(e => !e.closed)) {
+        if (text.includes(env.name) || (text.includes('ظرف') && env.name.split(' ').some(w => w.length > 2 && text.includes(w)))) {
+          targetVal = 'env:' + env.id;
+          break;
+        }
+      }
+
+      // Detect category
+      if (!targetVal) {
+        const rules = [
+          { id: 'transport', rx: /مواصلات|أوبر|اوبر|ديدي|بنزين|تاكسي|مترو|أتوبيس|اتوبيس|تذكر|سفر/ },
+          { id: 'groceries', rx: /سوبر|ماركت|بيت|خضار|فاكه|لحم|فراخ|بقال|كارفور|كازيون|جبن|لبن/ },
+          { id: 'food', rx: /أكل|اكل|قهو|كافيه|مطعم|غدا|عشا|فطار|ساندوتش|شاي|دليفري/ },
+          { id: 'bills', rx: /نت|شحن|فاتور|كهرب|غاز|مياه|موبايل|فودافون|اتصالات/ },
+          { id: 'health', rx: /صيدل|دوا|دكتور|كشف|تحليل|علاج/ },
+          { id: 'personal', rx: /لبس|هدوم|خروج|حلاق|هدي|سينما|شخص/ }
+        ];
+        for (const r of rules) {
+          if (r.rx.test(text)) { targetVal = 'cat:' + r.id; break; }
+        }
+        if (!targetVal) {
+          const custom = state.categories.find(c => text.includes(c.name));
+          targetVal = 'cat:' + (custom ? custom.id : 'misc');
+        }
+      }
+
+      const cleanNote = text
+        .replace(/(\d+(?:\.\d+)?)/g, '')
+        .replace(/جنيه|ج\.م|مصري|كاش|فيزا|بنك|إنستاباي|انستاباي|فودافون كاش|من ظرف/g, '')
+        .trim();
+
+      return { amount, walletId, targetVal, note: cleanNote };
+    }
+
+    function handleQuickText() {
+      const inp = document.getElementById('quickInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      const parsed = parseNaturalExpense(val);
+      if (!parsed.amount) return showToast('اكتب المبلغ مع الوصف، مثلاً: 150 مواصلات كاش');
+      addExpenseCore(parsed);
+      inp.value = '';
+      showToast(`تم تسجيل ${fmt(parsed.amount)} ✓`);
+    }
+
+    function quickChip(text) {
+      const parsed = parseNaturalExpense(text);
+      addExpenseCore(parsed);
+      showToast(`تم تسجيل ${fmt(parsed.amount)} ✓`);
+    }
+
+    // ==================== VOICE INPUT (ar-EG) ====================
+    function startVoiceInput() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        return showToast('المتصفح لا يدعم التسجيل الصوتي — جرب Chrome');
+      }
+      const btn = document.getElementById('voiceBtn');
+      const rec = new SpeechRec();
+      rec.lang = 'ar-EG';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      btn.classList.add('recording');
+      showToast('اتكلم دلوقتي... مثلاً: 150 مواصلات كاش 🎤');
+
+      rec.onresult = (e) => {
+        btn.classList.remove('recording');
+        const transcript = e.results[0][0].transcript;
+        const parsed = parseNaturalExpense(transcript);
+        populateTargetAndWallet('vcTarget', 'vcWallet');
+        document.getElementById('voiceRawText').textContent = `سمعتك بتقول: "${transcript}"`;
+        document.getElementById('vcAmount').value = parsed.amount || '';
+        document.getElementById('vcWallet').value = parsed.walletId;
+        document.getElementById('vcTarget').value = parsed.targetVal;
+        document.getElementById('vcNote').value = parsed.note;
+        openModal('voiceConfirmModal');
+      };
+      rec.onerror = () => {
+        btn.classList.remove('recording');
+        showToast('مقدرتش أسمع كويس.. تأكد من إذن المايك والإنترنت');
+      };
+      rec.onend = () => btn.classList.remove('recording');
+      rec.start();
+    }
+
+    function confirmVoiceSave() {
+      const amount = Number(document.getElementById('vcAmount').value);
+      if (!amount || amount <= 0) return showToast('تأكد من المبلغ');
+      addExpenseCore({
+        amount,
+        targetVal: document.getElementById('vcTarget').value,
+        walletId: document.getElementById('vcWallet').value,
+        note: document.getElementById('vcNote').value.trim()
+      });
+      closeModal('voiceConfirmModal');
+      showToast('تم حفظ المصروف الصوتي ✓');
+    }
+
+    // ==================== BANK SMS PARSER & URL PARAMS ====================
+    function openSmsModal() {
+      document.getElementById('smsText').value = '';
+      openModal('smsModal');
+      setTimeout(() => document.getElementById('smsText').focus(), 100);
+    }
+
+    function extractFromSms(raw) {
+      const text = raw.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+      // Look for amount near EGP / جم / جنيه / خصم / Purchase
+      let amount = 0;
+      const m1 = text.match(/(?:EGP|LE|جنيه|ج\.م)\s*([0-9,]+(?:\.\d+)?)/i) ||
+                 text.match(/([0-9,]+(?:\.\d+)?)\s*(?:EGP|LE|جنيه|ج\.م)/i) ||
+                 text.match(/(?:مبلغ|خصم|purchase|amount|spent)[^\d]*([0-9,]+(?:\.\d+)?)/i);
+      if (m1) amount = Number(m1[1].replace(/,/g, ''));
+      else {
+        const anyNum = text.match(/([0-9,]+(?:\.\d+)?)/);
+        if (anyNum) amount = Number(anyNum[1].replace(/,/g, ''));
+      }
+
+      // Merchant extraction
+      let merchant = '';
+      const merchMatch = text.match(/(?:لدى|من|at|from)\s+([A-Za-z0-9\u0600-\u06FF\s\-\.]{2,28})/i);
+      if (merchMatch) merchant = merchMatch[1].trim();
+
+      let walletId = 'visa';
+      if (/انستا|instapay/i.test(text)) walletId = 'instapay';
+      else if (/فودافون|vodafone/i.test(text)) walletId = 'vfcash';
+
+      return { amount, merchant, walletId };
+    }
+
+    function parseSmsText() {
+      const txt = document.getElementById('smsText').value.trim();
+      if (!txt) return showToast('الصق رسالة البنك الأول');
+      const { amount, merchant, walletId } = extractFromSms(txt);
+      closeModal('smsModal');
+      openExpenseModal(null, amount || '', walletId, merchant || 'خصم بنك/فيزا');
+      showToast('تم سحب البيانات — اختار البند واضغط حفظ');
+    }
+
+    function checkUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('sms')) {
+        const { amount, merchant, walletId } = extractFromSms(params.get('sms'));
+        openExpenseModal(null, amount || '', walletId, merchant || 'رسالة بنك');
+        window.history.replaceState({}, '', window.location.pathname);
+      } else if (params.has('amount')) {
+        openExpenseModal(null, params.get('amount'), params.get('wallet') || 'visa', params.get('note') || '');
+        window.history.replaceState({}, '', window.location.pathname);
+      }
+    }
+
+    // ==================== FIXED, ENVELOPES, SAVINGS ====================
+    function openFixedModal() {
+      document.getElementById('fixWallet').innerHTML = state.wallets.map(w => `<option value="${w.id}">${w.icon} ${w.name}</option>`).join('');
+      document.getElementById('fixName').value = '';
+      document.getElementById('fixAmount').value = '';
+      openModal('fixedModal');
+    }
+
+    function saveFixed() {
+      const name = document.getElementById('fixName').value.trim();
+      const amount = Number(document.getElementById('fixAmount').value);
+      const dueDay = Number(document.getElementById('fixDue').value) || 1;
+      const walletId = document.getElementById('fixWallet').value;
+      if (!name || !amount) return showToast('اكتب الاسم والمبلغ');
+      state.fixed.push({ id: uid(), name, amount, dueDay, walletId, paid: false });
+      saveState();
+      closeModal('fixedModal');
+      showToast('تم إضافة الالتزام الثابت ✓');
+    }
+
+    function toggleFixedPaid(id) {
+      const f = state.fixed.find(x => x.id === id);
+      if (!f) return;
+      f.paid = !f.paid;
+      const wal = state.wallets.find(w => w.id === f.walletId);
+      if (wal) wal.balance += f.paid ? -f.amount : f.amount;
+      saveState();
+      showToast(f.paid ? `تم دفع ${f.name} وخصمه من المحفظة ✓` : 'تم إلغاء علامة الدفع');
+    }
+
+    function deleteFixed(id) {
+      state.fixed = state.fixed.filter(x => x.id !== id);
+      saveState();
+    }
+
+    function openEnvelopeModal() {
+      document.getElementById('envName').value = '';
+      document.getElementById('envBudget').value = '';
+      document.getElementById('envDetails').value = '';
+      openModal('envelopeModal');
+    }
+
+    function saveEnvelope() {
+      const name = document.getElementById('envName').value.trim();
+      const budget = Number(document.getElementById('envBudget').value);
+      const details = document.getElementById('envDetails').value.trim();
+      if (!name || !budget) return showToast('اكتب اسم الظرف والميزانية');
+      state.envelopes.push({ id: uid(), name, budget, spent: 0, details, closed: false });
+      saveState();
+      closeModal('envelopeModal');
+      showToast(`تم حجز ${fmt(budget)} لظرف "${name}" ✓`);
+    }
+
+    function openCloseEnvelopeModal(id) {
+      const env = state.envelopes.find(e => e.id === id);
+      if (!env) return;
+      activeCloseEnvId = id;
+      const leftover = Math.max(0, env.budget - env.spent);
+      document.getElementById('closeEnvInfo').textContent = leftover > 0
+        ? `ممتاز! وفّرت ${fmt(leftover)} من ظرف "${env.name}". تحب توديهم فين؟`
+        : `ظرف "${env.name}" استُهلك بالكامل. تأكيد إغلاقه؟`;
+      const gSel = document.getElementById('closeEnvGoal');
+      if (state.savings.length && leftover > 0) {
+        document.getElementById('closeEnvGoalGroup').style.display = 'block';
+        gSel.innerHTML = state.savings.map(s => `<option value="${s.id}">🐷 ${s.name}</option>`).join('');
+      } else {
+        document.getElementById('closeEnvGoalGroup').style.display = 'none';
+      }
+      openModal('closeEnvModal');
+    }
+
+    function finalizeEnvelope(action) {
+      const env = state.envelopes.find(e => e.id === activeCloseEnvId);
+      if (!env) return;
+      const leftover = Math.max(0, env.budget - env.spent);
+      env.closed = true;
+      if (action === 'saving' && leftover > 0) {
+        const goalId = document.getElementById('closeEnvGoal').value;
+        let goal = state.savings.find(s => s.id === goalId);
+        if (!goal) {
+          goal = { id: uid(), name: 'تحويش عام', target: 10000, current: 0 };
+          state.savings.push(goal);
+        }
+        goal.current += leftover;
+        showToast(`تم تحويل ${fmt(leftover)} للحصالة 🎉`);
+      } else {
+        env.budget = env.spent;
+        showToast('تم إنهاء الظرف وإرجاع الفائض للميزانية ✓');
+      }
+      saveState();
+      closeModal('closeEnvModal');
+    }
+
+    function deleteEnvelope(id) {
+      state.envelopes = state.envelopes.filter(e => e.id !== id);
+      saveState();
+    }
+
+    function openSavingModal() {
+      document.getElementById('savName').value = '';
+      document.getElementById('savTarget').value = '';
+      document.getElementById('savCurrent').value = '0';
+      openModal('savingModal');
+    }
+
+    function saveSavingGoal() {
+      const name = document.getElementById('savName').value.trim();
+      const target = Number(document.getElementById('savTarget').value);
+      const current = Number(document.getElementById('savCurrent').value) || 0;
+      if (!name || !target) return showToast('اكتب اسم الهدف والمبلغ المستهدف');
+      state.savings.push({ id: uid(), name, target, current });
+      saveState();
+      closeModal('savingModal');
+      showToast('تم إضافة هدف التحويش 🐷');
+    }
+
+    function adjustSaving(id, dir) {
+      const s = state.savings.find(x => x.id === id);
+      if (!s) return;
+      const val = Number(prompt(dir > 0 ? 'مبلغ الإيداع في الحصالة:' : 'مبلغ السحب من الحصالة:'));
+      if (!val || val <= 0) return;
+      s.current = Math.max(0, s.current + dir * val);
+      saveState();
+      showToast(dir > 0 ? `تم إيداع ${fmt(val)} في ${s.name} 🎉` : `تم سحب ${fmt(val)}`);
+    }
+
+    function deleteSaving(id) {
+      state.savings = state.savings.filter(x => x.id !== id);
+      saveState();
+    }
+
+    // ==================== WALLETS, TRANSFER, INCOME, RECONCILE ====================
+    function openReconcileModal(walletId) {
+      const w = state.wallets.find(x => x.id === walletId);
+      if (!w) return;
+      activeReconcileWalletId = walletId;
+      document.getElementById('recInfo').textContent = `الرصيد المسجل في "${w.name}" هو ${fmt(w.balance)}. لو الرصيد الحقيقي مختلف، اكتبه هنا وهنسجل الفرق أوتوماتيك.`;
+      document.getElementById('recActual').value = w.balance;
+      openModal('reconcileModal');
+    }
+
+    function applyReconcile() {
+      const w = state.wallets.find(x => x.id === activeReconcileWalletId);
+      if (!w) return;
+      const actual = Number(document.getElementById('recActual').value);
+      if (isNaN(actual)) return;
+      const diff = w.balance - actual;
+      if (diff > 0) {
+        // Missing cash -> record as misc expense
+        state.expenses.push({
+          id: uid(), amount: diff, categoryId: 'misc', envelopeId: null,
+          walletId: w.id, note: `فرق جرد (${w.name})`, date: new Date().toISOString()
+        });
+      }
+      w.balance = actual;
+      saveState();
+      closeModal('reconcileModal');
+      showToast('تمت مطابقة الرصيد بنجاح ⚖️');
+    }
+
+    function openTransferModal() {
+      const opts = state.wallets.map(w => `<option value="${w.id}">${w.icon} ${w.name}</option>`).join('');
+      document.getElementById('trFrom').innerHTML = opts;
+      document.getElementById('trTo').innerHTML = opts;
+      if (state.wallets.length > 1) document.getElementById('trTo').selectedIndex = 1;
+      document.getElementById('trAmount').value = '';
+      openModal('transferModal');
+    }
+
+    function executeTransfer() {
+      const fromId = document.getElementById('trFrom').value;
+      const toId = document.getElementById('trTo').value;
+      const amount = Number(document.getElementById('trAmount').value);
+      if (fromId === toId) return showToast('اختار محفظتين مختلفتين');
+      if (!amount || amount <= 0) return showToast('اكتب مبلغ صحيح');
+      const f = state.wallets.find(w => w.id === fromId);
+      const t = state.wallets.find(w => w.id === toId);
+      if (f && t) { f.balance -= amount; t.balance += amount; }
+      saveState();
+      closeModal('transferModal');
+      showToast(`تم تحويل ${fmt(amount)} بنجاح 🔄`);
+    }
+
+    function openIncomeModal() {
+      document.getElementById('incWallet').innerHTML = state.wallets.map(w => `<option value="${w.id}">${w.icon} ${w.name}</option>`).join('');
+      document.getElementById('incDest').innerHTML =
+        `<option value="daily">تزويد ميزانية الصرف اليومي</option>` +
+        state.envelopes.filter(e => !e.closed).map(e => `<option value="env:${e.id}">تزويد ظرف: ${e.name}</option>`).join('') +
+        state.savings.map(s => `<option value="sav:${s.id}">تحويل للحصالة: ${s.name}</option>`).join('');
+      document.getElementById('incAmount').value = '';
+      document.getElementById('incNote').value = '';
+      openModal('incomeModal');
+    }
+
+    function saveExtraIncome() {
+      const amount = Number(document.getElementById('incAmount').value);
+      const walletId = document.getElementById('incWallet').value;
+      const dest = document.getElementById('incDest').value;
+      const note = document.getElementById('incNote').value.trim();
+      if (!amount || amount <= 0) return showToast('اكتب مبلغ صحيح');
+
+      const w = state.wallets.find(x => x.id === walletId);
+      if (w) w.balance += amount;
+
+      if (dest.startsWith('env:')) {
+        const env = state.envelopes.find(e => e.id === dest.slice(4));
+        if (env) env.budget += amount;
+      } else if (dest.startsWith('sav:')) {
+        const sav = state.savings.find(s => s.id === dest.slice(4));
+        if (sav) sav.current += amount;
+      }
+      state.extraIncome.push({ id: uid(), amount, walletId, dest, note, date: new Date().toISOString() });
+      saveState();
+      closeModal('incomeModal');
+      showToast(`تم إضافة دخل إضافي ${fmt(amount)} 💰`);
+    }
+
+    // ==================== INSTALLMENTS & DEBTS ====================
+    function openInstallmentModal() {
+      document.getElementById('instName').value = '';
+      document.getElementById('instAmount').value = '';
+      openModal('installmentModal');
+    }
+
+    function saveInstallment() {
+      const name = document.getElementById('instName').value.trim();
+      const amount = Number(document.getElementById('instAmount').value);
+      const paidCount = Number(document.getElementById('instPaid').value) || 0;
+      const totalCount = Number(document.getElementById('instTotal').value) || 12;
+      const dueDay = Number(document.getElementById('instDue').value) || 1;
+      if (!name || !amount) return showToast('اكتب اسم القسط والمبلغ');
+      state.installments.push({ id: uid(), name, amount, paidCount, totalCount, dueDay });
+      saveState();
+      closeModal('installmentModal');
+      showToast('تم إضافة القسط ✓');
+    }
+
+    function payInstallment(id) {
+      const inst = state.installments.find(i => i.id === id);
+      if (!inst || inst.paidCount >= inst.totalCount) return;
+      inst.paidCount += 1;
+      saveState();
+      showToast(`تم تسجيل القسط ${inst.paidCount} من ${inst.totalCount} ✓`);
+    }
+
+    function deleteInstallment(id) {
+      state.installments = state.installments.filter(i => i.id !== id);
+      saveState();
+    }
+
+    function openDebtModal() {
+      document.getElementById('debtPerson').value = '';
+      document.getElementById('debtAmount').value = '';
+      document.getElementById('debtNote').value = '';
+      openModal('debtModal');
+    }
+
+    function saveDebt() {
+      const type = document.getElementById('debtType').value;
+      const person = document.getElementById('debtPerson').value.trim();
+      const amount = Number(document.getElementById('debtAmount').value);
+      const note = document.getElementById('debtNote').value.trim();
+      if (!person || !amount) return showToast('اكتب الاسم والمبلغ');
+      state.debts.push({ id: uid(), type, person, amount, note });
+      saveState();
+      closeModal('debtModal');
+      showToast('تم التسجيل ✓');
+    }
+
+    function settleDebt(id) {
+      state.debts = state.debts.filter(d => d.id !== id);
+      saveState();
+      showToast('تمت التسوية ✓');
+    }
+
+    // ==================== CLOSE MONTH, SETTINGS, BACKUP, DEMO ====================
+    function confirmCloseMonth() {
+      if (!confirm('تقفيل الشهر الحالي؟ هيتم حفظ ملخصه في الأرشيف وتصفير مصاريف الشهر وأظرفه مع الاحتفاظ بالثوابت والمحافظ والأقساط والحصالة.')) return;
+      const m = getMetrics();
+      const byCat = {};
+      state.expenses.forEach(e => { byCat[e.categoryId] = (byCat[e.categoryId] || 0) + e.amount; });
+      const topEntry = Object.entries(byCat).sort((a, b) => b[1] - a[1])[0];
+      const topCatObj = topEntry ? state.categories.find(c => c.id === topEntry[0]) : null;
+
+      state.archive.unshift({
+        id: uid(),
+        label: m.cycle.label,
+        income: m.totalIncome,
+        fixedTotal: m.fixedTotal,
+        spentTotal: m.allSpent,
+        savedTotal: state.savings.reduce((s, g) => s + g.current, 0),
+        topCat: topCatObj ? topCatObj.name : '—',
+        date: new Date().toISOString()
+      });
+
+      state.expenses = [];
+      state.extraIncome = [];
+      state.envelopes = [];
+      state.fixed.forEach(f => f.paid = false);
+      saveState();
+      showToast('تم تقفيل الشهر وبدء شهر جديد بنضافة 📦✨');
+    }
+
+    function openSettingsModal() {
+      document.getElementById('setSalary').value = state.settings.salary || '';
+      document.getElementById('setStartDay').value = state.settings.startDay || 1;
+      openModal('settingsModal');
+    }
+
+    function saveSettings() {
+      state.settings.salary = Number(document.getElementById('setSalary').value) || 0;
+      state.settings.startDay = Math.min(28, Math.max(1, Number(document.getElementById('setStartDay').value) || 1));
+      saveState();
+      closeModal('settingsModal');
+      showToast('تم حفظ الإعدادات ✓');
+    }
+
+    function addCustomCategory() {
+      const icon = document.getElementById('newCatIcon').value.trim() || '🏷️';
+      const name = document.getElementById('newCatName').value.trim();
+      if (!name) return showToast('اكتب اسم البند');
+      state.categories.push({ id: 'cat_' + uid(), name, icon });
+      document.getElementById('newCatName').value = '';
+      saveState();
+      showToast(`تم إضافة بند "${name}" ✓`);
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `masarify-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      showToast('تم تحميل النسخة الاحتياطية 💾');
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.settings || !parsed.wallets) throw new Error();
+          state = Object.assign(defaultState(), parsed);
+          saveState();
+          closeModal('settingsModal');
+          showToast('تم استرجاع النسخة الاحتياطية بنجاح ✓');
+        } catch {
+          showToast('ملف النسخة الاحتياطية غير صالح');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportCSV() {
+      const rows = [['التاريخ', 'المبلغ', 'البند/الظرف', 'المحفظة', 'ملاحظة']];
+      state.expenses.forEach(e => {
+        const cat = state.categories.find(c => c.id === e.categoryId);
+        const env = e.envelopeId ? state.envelopes.find(x => x.id === e.envelopeId) : null;
+        const wal = state.wallets.find(w => w.id === e.walletId);
+        rows.push([
+          e.date.slice(0, 10),
+          e.amount,
+          env ? `ظرف: ${env.name}` : (cat ? cat.name : ''),
+          wal ? wal.name : '',
+          (e.note || '').replace(/,/g, ' ')
+        ]);
+      });
+      const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `masarify-${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+      showToast('تم تصدير ملف Excel (CSV) 📄');
+    }
+
+    function loadDemoData() {
+      const now = new Date();
+      const dayAgo = (n) => new Date(now.getTime() - n * 86400000).toISOString();
+      state = defaultState();
+      state.settings.salary = 22000;
+      state.settings.startDay = 1;
+      state.settings.streak = 6;
+      state.settings.lastLogDate = now.toISOString().slice(0, 10);
+
+      state.wallets = [
+        { id: 'cash', name: 'كاش', icon: '💵', balance: 2450 },
+        { id: 'visa', name: 'فيزا / بنك', icon: '💳', balance: 8300 },
+        { id: 'instapay', name: 'إنستاباي', icon: '⚡', balance: 3100 },
+        { id: 'vfcash', name: 'فودافون كاش', icon: '📲', balance: 850 }
+      ];
+      state.fixed = [
+        { id: 'f1', name: 'إيجار الشقة', amount: 5500, dueDay: 1, walletId: 'instapay', paid: true },
+        { id: 'f2', name: 'نت وموبايل', amount: 650, dueDay: Math.min(28, now.getDate() + 1), walletId: 'vfcash', paid: false },
+        { id: 'f3', name: 'كهرباء وغاز', amount: 750, dueDay: 10, walletId: 'cash', paid: false }
+      ];
+      state.envelopes = [
+        { id: 'e1', name: 'سفرية إسكندرية', budget: 2500, spent: 750, details: 'مواصلات رايح جاي: 750\nمصاريف هناك: 1250\nاحتياطي: 500', closed: false },
+        { id: 'e2', name: 'لبس شتوي', budget: 2000, spent: 0, details: 'جاكيت + بنطلون جبردين', closed: false }
+      ];
+      state.savings = [
+        { id: 's1', name: 'صندوق طوارئ', target: 30000, current: 14500 },
+        { id: 's2', name: 'تجديد البيت', target: 15000, current: 4200 }
+      ];
+      state.installments = [
+        { id: 'i1', name: 'جمعية المكتب', amount: 2000, paidCount: 5, totalCount: 10, dueDay: Math.min(28, now.getDate() + 2) }
+      ];
+      state.debts = [
+        { id: 'd1', type: 'owed_to_me', person: 'أحمد', amount: 350, note: 'حساب خروجة' }
+      ];
+      state.expenses = [
+        { id: 'x1', amount: 140, categoryId: 'transport', envelopeId: null, walletId: 'cash', note: 'أوبر للمكتب', date: dayAgo(0) },
+        { id: 'x2', amount: 680, categoryId: 'groceries', envelopeId: null, walletId: 'visa', note: 'طلبات البيت سوبر ماركت', date: dayAgo(1) },
+        { id: 'x3', amount: 750, categoryId: 'misc', envelopeId: 'e1', walletId: 'visa', note: 'تذاكر Blue Bus', date: dayAgo(2) },
+        { id: 'x4', amount: 95, categoryId: 'food', envelopeId: null, walletId: 'cash', note: 'قهوة وفطار', date: dayAgo(2) },
+        { id: 'x5', amount: 220, categoryId: 'health', envelopeId: null, walletId: 'visa', note: 'صيدلية', date: dayAgo(3) }
+      ];
+      saveState();
+      showToast('تم تحميل البيانات التجريبية ✨');
+    }
+
+    function resetAllData() {
+      if (!confirm('متأكد إنك عاوز تمسح كل البيانات وتبدأ من الصفر؟')) return;
+      state = defaultState();
+      saveState();
+      closeModal('settingsModal');
+      showToast('تم تصفير البرنامج');
+    }
+
+    // ==================== HELPERS ====================
+    let toastTimer = null;
+    function showToast(msg, showUndo = false) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastUndoBtn').style.display = showUndo ? 'inline-block' : 'none';
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), showUndo ? 5000 : 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    // ==================== SERVICE WORKER & INIT ====================
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    renderAll();
+    checkUrlParams();
+  </script>
+</body>
+</html>
