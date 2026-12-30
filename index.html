@@ -508,7 +508,7 @@
         </div>
         <div class="grid-3">
           <div class="snap-box">
-            <div class="snap-label">1. ثوابت الشهر</div>
+            <div class="snap-label">1. ثوابت وأقساط</div>
             <div class="snap-val num-blur" id="layerFixed">0 ج.م</div>
           </div>
           <div class="snap-box">
@@ -1288,10 +1288,19 @@
     }
 
     // ==================== CALCULATIONS ====================
+    function isNonDailyTx(t) {
+      if (!t || t.kind !== 'expense') return false;
+      if (t.isNonDaily) return true;
+      const cat = t.cat || '';
+      return cat === 'البيت والفواتير' || cat === 'التزامات وأقساط' || cat.startsWith('ظرف: ');
+    }
+
     function getCycleStats(c) {
       const txs = c.transactions || [];
       const extraInc = txs.filter(t => t.kind === 'income').reduce((s, t) => s + Number(t.amount || 0), 0);
       const totalSpent = txs.filter(t => t.kind === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const nonDailySpent = txs.filter(t => isNonDailyTx(t)).reduce((s, t) => s + Number(t.amount || 0), 0);
+      const dailySpent = totalSpent - nonDailySpent;
       const totalIncome = (Number(c.salary) || 0) + extraInc;
       const totalDays = Math.max(1, Number(c.days) || 30);
       const start = new Date(c.startDate || todayISO());
@@ -1299,11 +1308,30 @@
       const daysPassed = Math.min(totalDays, Math.max(1, Math.floor((now - start) / 86400000) + 1));
       const daysLeft = Math.max(1, totalDays - daysPassed + 1);
       const remaining = totalIncome - totalSpent;
-      const todayAllow = Math.max(0, remaining / daysLeft);
+
+      // Reserve unpaid fixed commitments, unpaid active installments, and remaining envelope budgets
+      // so paying them later never drops the daily allowance!
+      let stillReserved = 0;
+      if (c.id === state.currentCycle.id) {
+        const unpaidFixed = (state.fixedCommitments || [])
+          .filter(f => f.paidCycleId !== c.id)
+          .reduce((s, f) => s + Number(f.amount || 0), 0);
+        const unpaidInst = (state.installments || [])
+          .filter(i => i.paidCycleId !== c.id && !(Number(i.total) > 0 && Number(i.paid) >= Number(i.total)))
+          .reduce((s, i) => s + Number(i.amount || 0), 0);
+        const remEnvelopes = (state.envelopes || []).reduce((s, e) => {
+          const eSpent = txs.filter(t => t.kind === 'expense' && t.cat === 'ظرف: ' + e.name).reduce((x, t) => x + Number(t.amount || 0), 0);
+          return s + Math.max(0, Number(e.budget || 0) - eSpent);
+        }, 0);
+        stillReserved = unpaidFixed + unpaidInst + remEnvelopes;
+      }
+
+      const dailyRemaining = Math.max(0, remaining - stillReserved);
+      const todayAllow = Math.max(0, dailyRemaining / daysLeft);
       const weekLeft = Math.max(0, todayAllow * Math.min(7, daysLeft));
       const spentPct = totalIncome > 0 ? Math.min(100, Math.round((totalSpent / totalIncome) * 100)) : 0;
       const timePct = Math.min(100, Math.round((daysPassed / totalDays) * 100));
-      return { totalIncome, totalSpent, remaining, totalDays, daysPassed, daysLeft, todayAllow, weekLeft, spentPct, timePct };
+      return { totalIncome, totalSpent, nonDailySpent, dailySpent, remaining, stillReserved, dailyRemaining, totalDays, daysPassed, daysLeft, todayAllow, weekLeft, spentPct, timePct };
     }
 
     function adjustWalletBalance(walletId, delta) {
@@ -1338,12 +1366,12 @@
       document.getElementById('heroCyclePill').textContent = `📅 ${c.name} • باقي ${st.daysLeft} يوم`;
       document.getElementById('heroStreakPill').textContent = `🔥 التزام ${(state.streak && state.streak.count) || 0} يوم`;
       document.getElementById('dashTodayAllow').textContent = fmt(st.todayAllow);
-      const todaySpent = (c.transactions || []).filter(t => t.kind === 'expense' && t.date === todayISO()).reduce((s, t) => s + Number(t.amount || 0), 0);
+      const todayDailySpent = (c.transactions || []).filter(t => t.kind === 'expense' && t.date === todayISO() && !isNonDailyTx(t)).reduce((s, t) => s + Number(t.amount || 0), 0);
       const tsEl = document.getElementById('dashTodaySpent');
       if (tsEl) {
-        tsEl.innerHTML = todaySpent > st.todayAllow && st.todayAllow > 0
-          ? `صرفت النهاردة: <span class="num-blur" style="color:#fef08a">${fmt(todaySpent)}</span> (عدّيت الحد اليومي ⚠️)`
-          : `صرفت النهاردة: <span class="num-blur">${fmt(todaySpent)}</span>`;
+        tsEl.innerHTML = todayDailySpent > st.todayAllow && st.todayAllow > 0
+          ? `صرفك اليومي النهاردة: <span class="num-blur" style="color:#fef08a">${fmt(todayDailySpent)}</span> (عدّيت الحد اليومي ⚠️)`
+          : `صرفك اليومي النهاردة: <span class="num-blur">${fmt(todayDailySpent)}</span>`;
       }
       document.getElementById('dashMonthLeft').textContent = fmt(st.remaining);
       document.getElementById('dashWeekLeft').textContent = fmt(st.weekLeft);
@@ -1535,10 +1563,11 @@
     function renderPlans() {
       const st = getCycleStats(state.currentCycle);
       const sumFixed = (state.fixedCommitments || []).reduce((s, x) => s + Number(x.amount || 0), 0);
+      const sumActiveInst = (state.installments || []).filter(i => !(Number(i.total) > 0 && Number(i.paid) >= Number(i.total))).reduce((s, x) => s + Number(x.amount || 0), 0);
       const sumEnv = (state.envelopes || []).reduce((s, x) => s + Number(x.budget || 0), 0);
-      const netDaily = Math.max(0, st.totalIncome - sumFixed - sumEnv);
+      const netDaily = Math.max(0, st.totalIncome - (sumFixed + sumActiveInst) - sumEnv);
       document.getElementById('layerTotalIncome').textContent = fmt(st.totalIncome);
-      document.getElementById('layerFixed').textContent = fmt(sumFixed);
+      document.getElementById('layerFixed').textContent = fmt(sumFixed + sumActiveInst);
       document.getElementById('layerEnvelopes').textContent = fmt(sumEnv);
       document.getElementById('layerNetDaily').textContent = fmt(netDaily);
 
@@ -1654,7 +1683,7 @@
       f.paidCycleId = state.currentCycle.id;
       const wId = (state.wallets[0] && state.wallets[0].id) || '';
       const txId = uid();
-      state.currentCycle.transactions.unshift({ id: txId, kind: 'expense', amount: f.amount, cat: 'البيت والفواتير', walletId: wId, title: `التزام: ${f.name}`, date: todayISO() });
+      state.currentCycle.transactions.unshift({ id: txId, kind: 'expense', amount: f.amount, cat: 'البيت والفواتير', walletId: wId, title: `التزام: ${f.name}`, date: todayISO(), isNonDaily: true });
       adjustWalletBalance(wId, -f.amount);
       updateStreak(); lastUndoTxId = txId; saveState();
       showToast(`تم دفع وخصم ${f.name} (${fmt(f.amount)}) ✓`, true);
@@ -1876,7 +1905,7 @@
       const wId = (state.wallets[0] && state.wallets[0].id) || '';
       const txId = uid();
       i.lastPaidTxId = txId;
-      state.currentCycle.transactions.unshift({ id: txId, kind: 'expense', amount: i.amount, cat: 'التزامات وأقساط', walletId: wId, title: `قسط: ${i.name}`, date: todayISO() });
+      state.currentCycle.transactions.unshift({ id: txId, kind: 'expense', amount: i.amount, cat: 'التزامات وأقساط', walletId: wId, title: `قسط: ${i.name}`, date: todayISO(), isNonDaily: true });
       adjustWalletBalance(wId, -i.amount);
       updateStreak(); lastUndoTxId = txId; saveState();
       showToast(`تم دفع وخصم قسط ${i.name} (${fmt(i.amount)}) ✓`, true);
@@ -1996,7 +2025,7 @@
       if (autoFixed && state.fixedCommitments.length) {
         state.fixedCommitments.forEach(f => {
           f.paidCycleId = newCid;
-          initTx.push({ id: uid(), kind: 'expense', amount: Number(f.amount), cat: 'البيت والفواتير', walletId: wId, title: `التزام: ${f.name}`, date: startDate });
+          initTx.push({ id: uid(), kind: 'expense', amount: Number(f.amount), cat: 'البيت والفواتير', walletId: wId, title: `التزام: ${f.name}`, date: startDate, isNonDaily: true });
         });
       }
 
@@ -2144,7 +2173,7 @@
     function shareDailySummaryWA() {
       const c = state.currentCycle;
       const st = getCycleStats(c);
-      const todaySpent = (c.transactions || []).filter(t => t.kind === 'expense' && t.date === todayISO()).reduce((s, t) => s + Number(t.amount || 0), 0);
+      const todaySpent = (c.transactions || []).filter(t => t.kind === 'expense' && t.date === todayISO() && !isNonDailyTx(t)).reduce((s, t) => s + Number(t.amount || 0), 0);
       const msg = `💳 *ملخص مصاريفي (${todayISO()})*
 • مصروف النهاردة: ${fmt(todaySpent)}
 • متاح تصرف النهاردة: ${fmt(st.todayAllow)}
