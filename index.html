@@ -614,7 +614,7 @@
       <div id="wallet-sub-inst" style="display:none">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📅 الأقساط والجمعيات</div>
+            <div class="card-title">📅 الأقساط والجمعيات <span class="badge b-green" id="instCheckBadge" style="margin-right:4px;">0/0</span></div>
             <button class="btn btn-primary btn-sm" onclick="openInstModal()">+ قسط</button>
           </div>
           <div id="instList"></div>
@@ -1438,6 +1438,12 @@
         adjustWalletBalance(t.walletId, t.kind === 'expense' ? t.amount : -t.amount);
         state.currentCycle.transactions = state.currentCycle.transactions.filter(x => x.id !== lastUndoTxId);
       }
+      const inst = (state.installments || []).find(x => x.lastPaidTxId === lastUndoTxId);
+      if (inst) {
+        inst.paid = Math.max(0, (Number(inst.paid) || 0) - 1);
+        inst.paidCycleId = null;
+        inst.lastPaidTxId = null;
+      }
       lastUndoTxId = null;
       saveState();
       showToast('تم التراجع ↩️');
@@ -1750,19 +1756,33 @@
             </div>`).join('')
         : '<div class="empty-state">مفيش ديون مسجلة 🎉</div>';
 
+      const curCid = state.currentCycle.id;
+      const instPaidCnt = state.installments.filter(i => i.paidCycleId === curCid || (Number(i.paid) >= Number(i.total) && Number(i.total) > 0)).length;
+      const iBadge = document.getElementById('instCheckBadge');
+      if (iBadge) iBadge.textContent = `${instPaidCnt}/${state.installments.length}`;
+
       document.getElementById('instList').innerHTML = state.installments.length
-        ? state.installments.map(i => `
+        ? state.installments.map(i => {
+            const isDoneAll = Number(i.total) > 0 && Number(i.paid) >= Number(i.total);
+            const isPaidThisMonth = i.paidCycleId === curCid;
+            const statusBadge = isDoneAll
+              ? '<span class="badge b-primary">مكتمل 🎉</span>'
+              : (isPaidThisMonth ? '<span class="badge b-green">اتدفع ✓</span>' : '<span class="badge b-amber">لسه</span>');
+            return `
             <div class="list-item">
               <div class="item-info">
-                <div class="item-title">📅 ${escapeHtml(i.name)}</div>
-                <div class="item-sub"><strong class="num-blur">${fmt(i.amount)}</strong> • مدفوع ${i.paid} من ${i.total}</div>
+                <div class="item-title" style="${(isPaidThisMonth || isDoneAll) ? 'text-decoration:line-through;opacity:0.6' : ''}">📅 ${escapeHtml(i.name)}</div>
+                <div class="item-sub"><strong class="num-blur">${fmt(i.amount)}</strong> • مدفوع ${i.paid} من ${i.total} • ${statusBadge}</div>
               </div>
               <div style="display:flex; gap:5px;">
-                <button class="btn btn-green btn-sm" onclick="payInst('${i.id}')">دفع قسط</button>
+                ${isPaidThisMonth
+                  ? `<button class="btn btn-outline btn-sm" onclick="undoInstPaid('${i.id}')">تراجع</button>`
+                  : (isDoneAll ? '' : `<button class="btn btn-green btn-sm" onclick="payInst('${i.id}')">دفع ✓</button>`)}
                 <button class="mini-btn" onclick="openInstModal('${i.id}')" title="تعديل">✏️</button>
                 <button class="mini-btn" onclick="deleteInst('${i.id}')" title="حذف">🗑️</button>
               </div>
-            </div>`).join('')
+            </div>`;
+          }).join('')
         : '<div class="empty-state">مفيش أقساط أو جمعيات مسجلة.</div>';
     }
 
@@ -1852,10 +1872,28 @@
     function payInst(id) {
       const i = state.installments.find(x => x.id === id); if (!i) return;
       i.paid = Math.min(i.total, (Number(i.paid) || 0) + 1);
+      i.paidCycleId = state.currentCycle.id;
       const wId = (state.wallets[0] && state.wallets[0].id) || '';
-      state.currentCycle.transactions.unshift({ id: uid(), kind: 'expense', amount: i.amount, cat: 'التزامات وأقساط', walletId: wId, title: `قسط: ${i.name}`, date: todayISO() });
+      const txId = uid();
+      i.lastPaidTxId = txId;
+      state.currentCycle.transactions.unshift({ id: txId, kind: 'expense', amount: i.amount, cat: 'التزامات وأقساط', walletId: wId, title: `قسط: ${i.name}`, date: todayISO() });
       adjustWalletBalance(wId, -i.amount);
-      updateStreak(); saveState(); showToast(`تم تسجيل قسط ${i.name} ✓`);
+      updateStreak(); lastUndoTxId = txId; saveState();
+      showToast(`تم دفع وخصم قسط ${i.name} (${fmt(i.amount)}) ✓`, true);
+    }
+    function undoInstPaid(id) {
+      const i = state.installments.find(x => x.id === id); if (!i) return;
+      i.paid = Math.max(0, (Number(i.paid) || 0) - 1);
+      i.paidCycleId = null;
+      if (i.lastPaidTxId) {
+        const t = state.currentCycle.transactions.find(x => x.id === i.lastPaidTxId);
+        if (t) {
+          adjustWalletBalance(t.walletId, t.amount);
+          state.currentCycle.transactions = state.currentCycle.transactions.filter(x => x.id !== i.lastPaidTxId);
+        }
+        i.lastPaidTxId = null;
+      }
+      saveState(); showToast('تم التراجع عن دفع القسط ↩️');
     }
     function deleteInst(id) { state.installments = state.installments.filter(x => x.id !== id); saveState(); }
 
