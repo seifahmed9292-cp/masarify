@@ -1021,7 +1021,9 @@
         { id: 'qb1', name: 'مواصلات', icon: '🚗', amount: 50, cat: 'مواصلات', walletId: 'w1' },
         { id: 'qb2', name: 'عيش', icon: '🥖', amount: 20, cat: 'أكل وشرب', walletId: 'w1' },
         { id: 'qb3', name: 'سوبر ماركت', icon: '🛒', amount: 150, cat: 'أكل وشرب', walletId: 'w1' },
-        { id: 'qb4', name: 'خضار وفاكهة', icon: '🥦', amount: 100, cat: 'أكل وشرب', walletId: 'w1' }
+        { id: 'qb4', name: 'خضار وفاكهة', icon: '🥦', amount: 100, cat: 'أكل وشرب', walletId: 'w1' },
+        { id: 'qb5', name: 'إيجار', icon: '🏠', amount: 0, cat: 'البيت والفواتير', walletId: 'w1' },
+        { id: 'qb6', name: 'فواتير', icon: '⚡', amount: 0, cat: 'البيت والفواتير', walletId: 'w1' }
       ],
       fixedCommitments: [], // {id, name, amount, day}
       envelopes: [],        // {id, name, budget}
@@ -1047,7 +1049,18 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
-        return Object.assign(defaultState(), JSON.parse(raw));
+        const st = Object.assign(defaultState(), JSON.parse(raw));
+        if (!st._addedRentBillsQb && Array.isArray(st.quickButtons)) {
+          if (!st.quickButtons.some(q => q.id === 'qb5' || q.name === 'إيجار')) {
+            st.quickButtons.push({ id: 'qb5', name: 'إيجار', icon: '🏠', amount: 0, cat: 'البيت والفواتير', walletId: 'w1' });
+          }
+          if (!st.quickButtons.some(q => q.id === 'qb6' || q.name === 'فواتير')) {
+            st.quickButtons.push({ id: 'qb6', name: 'فواتير', icon: '⚡', amount: 0, cat: 'البيت والفواتير', walletId: 'w1' });
+          }
+          st._addedRentBillsQb = true;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        }
+        return st;
       } catch { return defaultState(); }
     }
 
@@ -1329,7 +1342,7 @@
                 <span class="quick-btn-ico">${escapeHtml(q.icon || '⚡')}</span>
                 <span class="quick-btn-name">${escapeHtml(q.name)}</span>
               </div>
-              <span class="quick-btn-amt num-blur">${Math.round(Number(q.amount) || 0)} ج</span>
+              <span class="quick-btn-amt num-blur">${Number(q.amount) > 0 ? Math.round(Number(q.amount)) + ' ج' : 'اكتب المبلغ'}</span>
             </button>`).join('')
         : '<div class="empty-state" style="grid-column:1/-1">اضغط "✏️ تخصيص" لإضافة مصاريفك اليومية.</div>';
 
@@ -1352,7 +1365,13 @@
       const q = (state.quickButtons || []).find(x => x.id === id);
       if (!q) return;
       const amt = Number(q.amount) || 0;
-      if (amt <= 0) { openTxModal('expense'); document.getElementById('txTitle').value = q.name; return; }
+      if (amt <= 0) {
+        openTxModal('expense');
+        document.getElementById('txTitle').value = q.name;
+        if (q.cat) document.getElementById('txCat').value = q.cat;
+        if (q.walletId) document.getElementById('txWallet').value = q.walletId;
+        return;
+      }
       const txId = uid();
       const wId = q.walletId || (state.wallets[0] && state.wallets[0].id) || '';
       state.currentCycle.transactions.unshift({ id: txId, kind: 'expense', amount: amt, cat: q.cat || 'أخرى', walletId: wId, title: q.name, date: todayISO() });
