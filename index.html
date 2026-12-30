@@ -908,9 +908,10 @@
   <div class="modal-backdrop" id="debtModal">
     <div class="modal-sheet">
       <div class="modal-header">
-        <div class="modal-title">🤝 تسجيل دين (ليا / عليا)</div>
+        <div class="modal-title" id="debtModalTitle">🤝 تسجيل دين (ليا / عليا)</div>
         <button class="close-btn" onclick="closeModal('debtModal')">×</button>
       </div>
+      <input type="hidden" id="editDebtId" />
       <div class="grid-2">
         <div class="form-group">
           <label class="form-label">النوع</label>
@@ -930,9 +931,10 @@
   <div class="modal-backdrop" id="instModal">
     <div class="modal-sheet">
       <div class="modal-header">
-        <div class="modal-title">📅 إضافة قسط أو جمعية</div>
+        <div class="modal-title" id="instModalTitle">📅 إضافة قسط أو جمعية</div>
         <button class="close-btn" onclick="closeModal('instModal')">×</button>
       </div>
+      <input type="hidden" id="editInstId" />
       <div class="form-group"><label class="form-label">الاسم</label><input type="text" class="form-control" id="inName" placeholder="قسط موبايل، جمعية..." /></div>
       <div class="grid-3">
         <div class="form-group"><label class="form-label">القسط</label><input type="number" class="form-control" id="inAmt" /></div>
@@ -1658,9 +1660,10 @@
                 <div class="item-title">${escapeHtml(d.person)}</div>
                 <div class="item-sub"><span class="badge ${d.type === 'for_me' ? 'b-green' : 'b-danger'}">${d.type === 'for_me' ? 'ليا عنده' : 'عليا ليه'}</span></div>
               </div>
-              <div style="display:flex; align-items:center; gap:6px;">
+              <div style="display:flex; align-items:center; gap:5px;">
                 <strong class="num-blur">${fmt(d.amount)}</strong>
-                <button class="btn btn-outline btn-sm" onclick="deleteDebt('${d.id}')">تم السداد ✓</button>
+                <button class="btn btn-outline btn-sm" onclick="deleteDebt('${d.id}')">سداد ✓</button>
+                <button class="mini-btn" onclick="openDebtModal('${d.id}')" title="تعديل">✏️</button>
               </div>
             </div>`).join('')
         : '<div class="empty-state">مفيش ديون مسجلة 🎉</div>';
@@ -1674,7 +1677,8 @@
               </div>
               <div style="display:flex; gap:5px;">
                 <button class="btn btn-green btn-sm" onclick="payInst('${i.id}')">دفع قسط</button>
-                <button class="mini-btn" onclick="deleteInst('${i.id}')">🗑️</button>
+                <button class="mini-btn" onclick="openInstModal('${i.id}')" title="تعديل">✏️</button>
+                <button class="mini-btn" onclick="deleteInst('${i.id}')" title="حذف">🗑️</button>
               </div>
             </div>`).join('')
         : '<div class="empty-state">مفيش أقساط أو جمعيات مسجلة.</div>';
@@ -1709,26 +1713,59 @@
       closeModal('transferModal'); saveState(); showToast('تم التحويل بين المحافظ 🔄');
     }
 
-    function openDebtModal() { document.getElementById('dbAmt').value = ''; document.getElementById('dbPerson').value = ''; openModal('debtModal'); }
+    function openDebtModal(id = null) {
+      const d = id ? state.debts.find(x => x.id === id) : null;
+      document.getElementById('debtModalTitle').textContent = d ? '✏️ تعديل دين' : '🤝 تسجيل دين (ليا / عليا)';
+      document.getElementById('editDebtId').value = d ? d.id : '';
+      document.getElementById('dbType').value = d ? d.type : 'for_me';
+      document.getElementById('dbAmt').value = d ? d.amount : '';
+      document.getElementById('dbPerson').value = d ? d.person : '';
+      openModal('debtModal');
+    }
     function saveDebt() {
+      const id = document.getElementById('editDebtId').value;
       const type = document.getElementById('dbType').value;
       const amount = Number(document.getElementById('dbAmt').value) || 0;
       const person = document.getElementById('dbPerson').value.trim();
       if (!person || amount <= 0) return showToast('اكتب الاسم والمبلغ');
-      state.debts.unshift({ id: uid(), type, amount, person });
-      closeModal('debtModal'); saveState(); showToast('تم التسجيل ✓');
+      if (id) {
+        const d = state.debts.find(x => x.id === id);
+        if (d) Object.assign(d, { type, amount, person });
+        showToast('تم تعديل الدين ✓');
+      } else {
+        state.debts.unshift({ id: uid(), type, amount, person });
+        showToast('تم التسجيل ✓');
+      }
+      closeModal('debtModal'); saveState();
     }
     function deleteDebt(id) { state.debts = state.debts.filter(x => x.id !== id); saveState(); showToast('تمت التسوية ✓'); }
 
-    function openInstModal() { document.getElementById('inName').value = ''; document.getElementById('inAmt').value = ''; openModal('instModal'); }
+    function openInstModal(id = null) {
+      const i = id ? state.installments.find(x => x.id === id) : null;
+      document.getElementById('instModalTitle').textContent = i ? '✏️ تعديل قسط / جمعية' : '📅 إضافة قسط أو جمعية';
+      document.getElementById('editInstId').value = i ? i.id : '';
+      document.getElementById('inName').value = i ? i.name : '';
+      document.getElementById('inAmt').value = i ? i.amount : '';
+      document.getElementById('inPaid').value = i ? (i.paid ?? 0) : 0;
+      document.getElementById('inTotal').value = i ? (i.total ?? 12) : 12;
+      openModal('instModal');
+    }
     function saveInst() {
+      const id = document.getElementById('editInstId').value;
       const name = document.getElementById('inName').value.trim();
       const amount = Number(document.getElementById('inAmt').value) || 0;
       const paid = Number(document.getElementById('inPaid').value) || 0;
       const total = Number(document.getElementById('inTotal').value) || 12;
       if (!name || amount <= 0) return showToast('اكتب الاسم والقسط');
-      state.installments.push({ id: uid(), name, amount, paid, total });
-      closeModal('instModal'); saveState(); showToast('تمت الإضافة ✓');
+      if (id) {
+        const i = state.installments.find(x => x.id === id);
+        if (i) Object.assign(i, { name, amount, paid, total });
+        showToast('تم تعديل القسط ✓');
+      } else {
+        state.installments.push({ id: uid(), name, amount, paid, total });
+        showToast('تمت الإضافة ✓');
+      }
+      closeModal('instModal'); saveState();
     }
     function payInst(id) {
       const i = state.installments.find(x => x.id === id); if (!i) return;
