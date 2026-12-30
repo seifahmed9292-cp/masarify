@@ -432,6 +432,7 @@
           <div>
             <div class="hero-label">متاح تصرف النهاردة</div>
             <div class="hero-amount num-blur" id="dashTodayAllow">0 ج.م</div>
+            <div style="font-size:11.5px; opacity:0.92; font-weight:700; margin-top:2px;" id="dashTodaySpent">صرفت النهاردة: 0 ج.م</div>
           </div>
           <button class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="openNewCycleModal()">🚀 شهر جديد</button>
         </div>
@@ -532,7 +533,7 @@
       <div id="plan-sub-fixed">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📌 الالتزامات الشهرية الثابتة</div>
+            <div class="card-title">📌 الالتزامات الشهرية <span class="badge b-green" id="fixedCheckBadge" style="margin-right:4px;">0/0</span></div>
             <button class="btn btn-primary btn-sm" onclick="openFixedModal()">+ إضافة</button>
           </div>
           <div id="fixedList"></div>
@@ -623,6 +624,15 @@
 
     <!-- ==================== VIEW 4: REPORTS & ARCHIVE ==================== -->
     <section id="view-reports" class="view">
+      <!-- Smart Comparison Card -->
+      <div class="card" id="monthCompareCard" style="background:var(--primary-soft); border-color:var(--primary);">
+        <div class="card-header" style="margin-bottom:6px;">
+          <div class="card-title">🧠 مقارنة ذكية بالشهر اللي فات</div>
+          <button class="btn btn-outline btn-sm" onclick="shareDailySummaryWA()">📤 ملخص واتساب</button>
+        </div>
+        <div id="monthCompareBody" style="font-size:12.5px; font-weight:700; line-height:1.6;"></div>
+      </div>
+
       <div class="card">
         <div class="card-header">
           <div class="card-title">📈 توزيع مصاريف الشهر</div>
@@ -754,6 +764,22 @@
       <div class="form-group">
         <label class="form-label">ملاحظة / وصف</label>
         <input type="text" class="form-control" id="txTitle" placeholder="مثلاً: أوبر، طلبات، إيجار..." />
+      </div>
+      <div id="splitBillWrap" style="background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <input type="checkbox" id="txSplitToggle" style="width:17px; height:17px;" onchange="document.getElementById('splitBillFields').style.display=this.checked?'grid':'none'" />
+          <label for="txSplitToggle" style="font-size:12.5px; font-weight:800; cursor:pointer;">🤝 تقسيم الفاتورة (دفعت لحد معاك؟)</label>
+        </div>
+        <div id="splitBillFields" class="grid-2" style="display:none; margin-top:8px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">نصيبك أنت فقط (ج.م)</label>
+            <input type="number" class="form-control" id="txMyShare" placeholder="مثلاً 150" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">الباقي عند مين؟</label>
+            <input type="text" class="form-control" id="txSplitPerson" placeholder="اسم الشخص" />
+          </div>
+        </div>
       </div>
       <button class="btn btn-primary btn-block" onclick="saveTx()">حفظ</button>
     </div>
@@ -962,6 +988,21 @@
       </div>
 
       <div class="card" style="background:var(--surface-2); padding:12px; margin-bottom:12px;">
+        <div style="font-size:13px; font-weight:800; margin-bottom:4px;">🔔 تذكير يومي محلي (بدون تليجرام)</div>
+        <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:8px;">
+          إشعار محلي على موبايلك يفكّرك تسجّل مصاريف اليوم، ومعاك زرار سريع تبعت بيه ملخص اليوم لنفسك على واتساب.
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <input type="time" class="form-control" id="remTimeInput" value="22:00" />
+          <button class="btn btn-primary btn-sm" onclick="enableLocalReminder()">🔔 تفعيل التذكير</button>
+        </div>
+        <div class="grid-2">
+          <button class="btn btn-outline btn-sm" onclick="testLocalReminder()">🧪 تجربة إشعار</button>
+          <button class="btn btn-outline btn-sm" onclick="shareDailySummaryWA()">📤 ملخص واتساب</button>
+        </div>
+      </div>
+
+      <div class="card" style="background:var(--surface-2); padding:12px; margin-bottom:12px;">
         <div style="font-size:13px; font-weight:800; margin-bottom:6px;">🔐 الرقم السري (PIN 4 أرقام)</div>
         <div class="grid-2">
           <input type="password" inputmode="numeric" maxlength="4" class="form-control" id="newPinInput" placeholder="4 أرقام" />
@@ -1013,6 +1054,7 @@
       pin: null,
       bioCredId: null,
       streak: { count: 0, lastDate: null },
+      reminder: { enabled: false, time: '22:00', lastNotified: null },
       currentCycle: {
         id: uid(), name: 'الشهر الحالي', startDate: todayISO(), days: 30, salary: 0,
         transactions: [] // {id, kind, amount, cat, walletId, title, date}
@@ -1296,6 +1338,13 @@
       document.getElementById('heroCyclePill').textContent = `📅 ${c.name} • باقي ${st.daysLeft} يوم`;
       document.getElementById('heroStreakPill').textContent = `🔥 التزام ${(state.streak && state.streak.count) || 0} يوم`;
       document.getElementById('dashTodayAllow').textContent = fmt(st.todayAllow);
+      const todaySpent = (c.transactions || []).filter(t => t.kind === 'expense' && t.date === todayISO()).reduce((s, t) => s + Number(t.amount || 0), 0);
+      const tsEl = document.getElementById('dashTodaySpent');
+      if (tsEl) {
+        tsEl.innerHTML = todaySpent > st.todayAllow && st.todayAllow > 0
+          ? `صرفت النهاردة: <span class="num-blur" style="color:#fef08a">${fmt(todaySpent)}</span> (عدّيت الحد اليومي ⚠️)`
+          : `صرفت النهاردة: <span class="num-blur">${fmt(todaySpent)}</span>`;
+      }
       document.getElementById('dashMonthLeft').textContent = fmt(st.remaining);
       document.getElementById('dashWeekLeft').textContent = fmt(st.weekLeft);
       document.getElementById('dashMonthSpent').textContent = fmt(st.totalSpent);
@@ -1487,21 +1536,30 @@
       document.getElementById('layerEnvelopes').textContent = fmt(sumEnv);
       document.getElementById('layerNetDaily').textContent = fmt(netDaily);
 
-      // Fixed
+      // Fixed (Monthly Checklist)
+      const curCid = state.currentCycle.id;
+      const paidCnt = state.fixedCommitments.filter(f => f.paidCycleId === curCid).length;
+      const fBadge = document.getElementById('fixedCheckBadge');
+      if (fBadge) fBadge.textContent = `${paidCnt}/${state.fixedCommitments.length}`;
       document.getElementById('fixedList').innerHTML = state.fixedCommitments.length
-        ? state.fixedCommitments.map(f => `
+        ? state.fixedCommitments.map(f => {
+            const isPaid = f.paidCycleId === curCid;
+            return `
             <div class="list-item">
               <div class="item-info">
-                <div class="item-title">📌 ${escapeHtml(f.name)}</div>
-                <div class="item-sub"><strong class="num-blur">${fmt(f.amount)}</strong> • يوم ${f.day || 1} في الشهر</div>
+                <div class="item-title" style="${isPaid ? 'text-decoration:line-through;opacity:0.6' : ''}">📌 ${escapeHtml(f.name)}</div>
+                <div class="item-sub"><strong class="num-blur">${fmt(f.amount)}</strong> • يوم ${f.day || 1} ${isPaid ? '• <span class="badge b-green">اتدفع ✓</span>' : '• <span class="badge b-amber">لسه</span>'}</div>
               </div>
               <div style="display:flex; gap:5px;">
-                <button class="btn btn-green btn-sm" onclick="deductFixedNow('${f.id}')" title="خصم الآن">خصم</button>
+                ${isPaid
+                  ? `<button class="btn btn-outline btn-sm" onclick="toggleFixedPaid('${f.id}')">تراجع</button>`
+                  : `<button class="btn btn-green btn-sm" onclick="deductFixedNow('${f.id}')">دفع ✓</button>`}
                 <button class="mini-btn" onclick="openFixedModal('${f.id}')">✏️</button>
                 <button class="mini-btn" onclick="deleteFixed('${f.id}')">🗑️</button>
               </div>
-            </div>`).join('')
-        : '<div class="empty-state">أضف التزاماتك الشهرية (إيجار، نت، فواتير...) عشان تتخصم بضغطة أول ما تقبض.</div>';
+            </div>`;
+          }).join('')
+        : '<div class="empty-state">أضف التزاماتك الشهرية (إيجار، نت، فواتير...) عشان تتابعها كـ Checklist أول كل شهر.</div>';
 
       // Envelopes
       document.getElementById('envelopesList').innerHTML = state.envelopes.length
@@ -1587,12 +1645,17 @@
     function deductFixedNow(id) {
       const f = state.fixedCommitments.find(x => x.id === id);
       if (!f) return;
+      f.paidCycleId = state.currentCycle.id;
       const wId = (state.wallets[0] && state.wallets[0].id) || '';
       const txId = uid();
       state.currentCycle.transactions.unshift({ id: txId, kind: 'expense', amount: f.amount, cat: 'البيت والفواتير', walletId: wId, title: `التزام: ${f.name}`, date: todayISO() });
       adjustWalletBalance(wId, -f.amount);
       updateStreak(); lastUndoTxId = txId; saveState();
-      showToast(`تم خصم ${f.name} (${fmt(f.amount)}) ✓`, true);
+      showToast(`تم دفع وخصم ${f.name} (${fmt(f.amount)}) ✓`, true);
+    }
+    function toggleFixedPaid(id) {
+      const f = state.fixedCommitments.find(x => x.id === id);
+      if (f) { f.paidCycleId = null; saveState(); showToast('تم إلغاء علامة الدفع'); }
     }
     function deleteFixed(id) { state.fixedCommitments = state.fixedCommitments.filter(x => x.id !== id); saveState(); }
 
@@ -1799,6 +1862,23 @@
     // ==================== REPORTS & ARCHIVE ====================
     function renderReports() {
       const txs = state.currentCycle.transactions || [];
+      // Smart Month Comparison
+      const cmpBody = document.getElementById('monthCompareBody');
+      if (cmpBody) {
+        const curSt = getCycleStats(state.currentCycle);
+        const prev = (state.archive || [])[0];
+        if (!prev) {
+          cmpBody.innerHTML = 'لسه مفيش شهر سابق في الأرشيف للمقارنة — أول ما تقفّل الشهر ده وتبدأ شهر جديد، هتظهرلك هنا مقارنة ذكية تلقائياً 📊';
+        } else {
+          const prevSt = prev.summary || getCycleStats(prev);
+          const diff = curSt.totalSpent - prevSt.totalSpent;
+          const pct = prevSt.totalSpent > 0 ? Math.round((Math.abs(diff) / prevSt.totalSpent) * 100) : 0;
+          const line1 = diff <= 0
+            ? `👏 ممتاز! صرفك الشهر ده أقل من "${escapeHtml(prev.name)}" بـ <span class="num-blur" style="color:var(--green)">${fmt(Math.abs(diff))}</span> (${pct}%).`
+            : `⚠️ خلي بالك: صرفك الشهر ده أعلى من "${escapeHtml(prev.name)}" بـ <span class="num-blur" style="color:var(--danger)">${fmt(diff)}</span> (+${pct}%).`;
+          cmpBody.innerHTML = line1;
+        }
+      }
       const byCat = {};
       let totalExp = 0;
       txs.filter(t => t.kind === 'expense').forEach(t => {
@@ -1874,13 +1954,15 @@
       if (carry && oldSt.remaining > 0) {
         initTx.push({ id: uid(), kind: 'income', amount: Math.round(oldSt.remaining), cat: 'ترحيل', walletId: wId, title: `مرحّل من ${old.name}`, date: startDate });
       }
+      const newCid = uid();
       if (autoFixed && state.fixedCommitments.length) {
         state.fixedCommitments.forEach(f => {
+          f.paidCycleId = newCid;
           initTx.push({ id: uid(), kind: 'expense', amount: Number(f.amount), cat: 'البيت والفواتير', walletId: wId, title: `التزام: ${f.name}`, date: startDate });
         });
       }
 
-      state.currentCycle = { id: uid(), name, startDate, days, salary, transactions: initTx };
+      state.currentCycle = { id: newCid, name, startDate, days, salary, transactions: initTx };
       closeModal('cycleModal'); saveState(); showToast(`تم بدء "${name}" بنجاح 🚀`);
     }
 
@@ -1913,6 +1995,12 @@
       if (t && t.cat) document.getElementById('txCat').value = t.cat;
       if (t && t.walletId) document.getElementById('txWallet').value = t.walletId;
       document.getElementById('txTitle').value = t ? t.title : '';
+      const splitWrap = document.getElementById('splitBillWrap');
+      if (splitWrap) splitWrap.style.display = (!t && k === 'expense') ? 'block' : 'none';
+      document.getElementById('txSplitToggle').checked = false;
+      document.getElementById('splitBillFields').style.display = 'none';
+      document.getElementById('txMyShare').value = '';
+      document.getElementById('txSplitPerson').value = '';
       openModal('txModal');
     }
 
@@ -1935,11 +2023,23 @@
         }
         closeModal('txModal'); saveState(); showToast('تم التعديل ✓');
       } else {
+        const isSplit = kind === 'expense' && document.getElementById('txSplitToggle').checked;
+        const myShare = Number(document.getElementById('txMyShare').value) || 0;
+        const splitPerson = document.getElementById('txSplitPerson').value.trim();
         const newId = uid();
-        state.currentCycle.transactions.unshift({ id: newId, kind, amount, date, cat, walletId, title });
-        adjustWalletBalance(walletId, kind === 'expense' ? -amount : amount);
-        updateStreak(); lastUndoTxId = newId;
-        closeModal('txModal'); saveState(); showToast('تم التسجيل ✓', true);
+        if (isSplit && myShare > 0 && myShare < amount && splitPerson) {
+          const otherShare = amount - myShare;
+          state.currentCycle.transactions.unshift({ id: newId, kind, amount: myShare, date, cat, walletId, title: `${title} (نصيبي)` });
+          state.debts.unshift({ id: uid(), type: 'for_me', amount: otherShare, person: `${splitPerson} (${title})` });
+          adjustWalletBalance(walletId, -amount);
+          updateStreak(); lastUndoTxId = newId;
+          closeModal('txModal'); saveState(); showToast(`تم تسجيل نصيبك (${fmt(myShare)}) وإضافة ${fmt(otherShare)} عند ${splitPerson} 🤝`, true);
+        } else {
+          state.currentCycle.transactions.unshift({ id: newId, kind, amount, date, cat, walletId, title });
+          adjustWalletBalance(walletId, kind === 'expense' ? -amount : amount);
+          updateStreak(); lastUndoTxId = newId;
+          closeModal('txModal'); saveState(); showToast('تم التسجيل ✓', true);
+        }
       }
     }
 
@@ -1955,7 +2055,64 @@
     function openSettingsModal() {
       document.getElementById('editCurName').value = state.currentCycle.name || '';
       document.getElementById('editCurSalary').value = state.currentCycle.salary || '';
+      if (state.reminder && state.reminder.time) document.getElementById('remTimeInput').value = state.reminder.time;
       openModal('settingsModal');
+    }
+
+    function enableLocalReminder() {
+      const t = document.getElementById('remTimeInput').value || '22:00';
+      if (!('Notification' in window)) return showToast('المتصفح لا يدعم الإشعارات المحلية');
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') {
+          state.reminder = { enabled: true, time: t, lastNotified: null };
+          saveState();
+          showToast(`تم تفعيل التذكير المحلي الساعة ${t} 🔔`);
+        } else {
+          showToast('تم رفض إذن الإشعارات من الموبايل');
+        }
+      });
+    }
+
+    function fireLocalNotification(title, body) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+        navigator.serviceWorker.ready.then(reg => reg.showNotification(title, { body, icon: 'icon-192.png', dir: 'rtl', lang: 'ar' })).catch(() => { try { new Notification(title, { body }); } catch {} });
+      } else {
+        try { new Notification(title, { body }); } catch {}
+      }
+    }
+
+    function testLocalReminder() {
+      const st = getCycleStats(state.currentCycle);
+      fireLocalNotification('مصاريفي 💳', `سجّلت مصاريف النهاردة؟ باقيلك ${fmt(st.remaining)} لباقي الشهر.`);
+      showToast('تم إرسال إشعار تجريبي 🔔');
+    }
+
+    function checkDailyReminder() {
+      const r = state.reminder;
+      if (!r || !r.enabled) return;
+      const today = todayISO();
+      if (r.lastNotified === today) return;
+      const nowHM = new Date().toTimeString().slice(0, 5);
+      if (nowHM >= (r.time || '22:00')) {
+        const st = getCycleStats(state.currentCycle);
+        fireLocalNotification('مصاريفي 💳 • تذكير اليوم', `سجّلت مصاريف النهاردة؟ باقيلك ${fmt(st.remaining)} لباقي الشهر.`);
+        state.reminder.lastNotified = today;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+    }
+    setInterval(checkDailyReminder, 60000);
+
+    function shareDailySummaryWA() {
+      const c = state.currentCycle;
+      const st = getCycleStats(c);
+      const todaySpent = (c.transactions || []).filter(t => t.kind === 'expense' && t.date === todayISO()).reduce((s, t) => s + Number(t.amount || 0), 0);
+      const msg = `💳 *ملخص مصاريفي (${todayISO()})*
+• مصروف النهاردة: ${fmt(todaySpent)}
+• متاح تصرف النهاردة: ${fmt(st.todayAllow)}
+• باقي للشهر (${c.name}): ${fmt(st.remaining)}
+• إجمالي مصروف الشهر: ${fmt(st.totalSpent)}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
     function exportBackup() {
       const a = document.createElement('a');
@@ -2001,7 +2158,11 @@
     } catch { applyTabUI('home', false); }
 
     renderAll();
+    checkDailyReminder();
     if (sessionStorage.getItem('masarify_unlocked') !== '1') lockApp();
+    if (new URLSearchParams(location.search).get('action') === 'add_expense') {
+      setTimeout(() => openTxModal('expense'), 300);
+    }
   </script>
 </body>
 </html>
