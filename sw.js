@@ -1,4 +1,4 @@
-const CACHE_NAME = 'masarify-pro-v1';
+const CACHE_NAME = 'masarify-pro-v2';
 const ASSETS = [
   './',
   './index.html',

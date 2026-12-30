@@ -737,6 +737,7 @@
     function unlockApp() {
       isLocked = false;
       pinBuffer = '';
+      sessionStorage.setItem('masarify_unlocked', '1');
       updatePinDots();
       document.getElementById('lockScreen').style.display = 'none';
     }
@@ -767,12 +768,7 @@
     }
     function removePin() { state.pin = null; saveState(); showToast('تم إلغاء الرقم السري'); }
 
-    // Re-lock when returning from background if security is enabled
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && !isLocked && (state.pin || state.bioCredId)) {
-        lockApp();
-      }
-    });
+    // Keep unlocked during refresh and while in background; only re-lock after full close (sessionStorage clears)
 
     // ==================== NAVIGATION & NATIVE BACK BUTTON ====================
     let currentTab = 'home';
@@ -1207,7 +1203,9 @@
     const savedTab = localStorage.getItem(TAB_KEY) || 'home';
     switchTab(savedTab, false, false);
     renderAll();
-    lockApp();
+    if (sessionStorage.getItem('masarify_unlocked') !== '1') {
+      lockApp();
+    }
   </script>
 </body>
 </html>
