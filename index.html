@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0ea5e9" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="مصاريفي" />
@@ -15,77 +15,94 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f0f7ff;
       --surface: #ffffff;
       --surface-2: #f8fafc;
       --text: #0f172a;
       --text-muted: #64748b;
       --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --primary-soft: rgba(37, 99, 235, 0.13);
-      --green: #059669;
-      --green-soft: rgba(5, 150, 105, 0.13);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.13);
-      --warning: #d97706;
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --primary-soft: rgba(14, 165, 233, 0.14);
+      --hero-grad: linear-gradient(135deg, #0284c7 0%, #6366f1 100%);
+      --accent-bar: linear-gradient(90deg, #34d399, #fbbf24);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.13);
+      --warning: #f59e0b;
       --warning-soft: rgba(245, 158, 11, 0.15);
-      --info: #0284c7;
-      --info-soft: rgba(14, 165, 233, 0.13);
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-      --radius: 18px;
+      --info: #3b82f6;
+      --info-soft: rgba(59, 130, 246, 0.13);
+      --shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+      --radius: 20px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
+    /* ==================== CHEERFUL COLOR THEMES ==================== */
+    body[data-theme="ocean"] {
+      --bg: #f0f7ff; --primary: #0ea5e9; --primary-dark: #0284c7; --primary-soft: rgba(14,165,233,0.14);
+      --hero-grad: linear-gradient(135deg, #0284c7 0%, #6366f1 100%);
+    }
+    body[data-theme="mint"] {
+      --bg: #ecfdf5; --primary: #10b981; --primary-dark: #059669; --primary-soft: rgba(16,185,129,0.14);
+      --hero-grad: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+    }
+    body[data-theme="sunset"] {
+      --bg: #fff7ed; --primary: #f97316; --primary-dark: #ea580c; --primary-soft: rgba(249,115,22,0.14);
+      --hero-grad: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+    }
+    body[data-theme="violet"] {
+      --bg: #f5f3ff; --primary: #8b5cf6; --primary-dark: #7c3aed; --primary-soft: rgba(139,92,246,0.14);
+      --hero-grad: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%);
+    }
+    body[data-theme="rose"] {
+      --bg: #fff1f2; --primary: #f43f5e; --primary-dark: #e11d48; --primary-soft: rgba(244,63,94,0.14);
+      --hero-grad: linear-gradient(135deg, #e11d48 0%, #f59e0b 100%);
+    }
+
     body.dark {
-      --bg: #070d19;
-      --surface: #111c32;
-      --surface-2: #0b1324;
+      --bg: #080f1e;
+      --surface: #121d33;
+      --surface-2: #0c1527;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --border: #1e2d4d;
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: calc(92px + var(--safe-bottom));
-      min-height: 100vh;
+      margin: 0; font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text);
+      padding-bottom: calc(96px + var(--safe-bottom)); min-height: 100vh;
+      transition: background 0.25s, color 0.25s;
     }
 
     body.privacy .num-blur { filter: blur(7px); user-select: none; }
 
-    /* ==================== LOCK SCREEN (BIOMETRIC + PIN) ==================== */
+    /* ==================== LOCK SCREEN ==================== */
     #lockScreen {
-      position: fixed; inset: 0; z-index: 150;
-      background: linear-gradient(155deg, #070d19 0%, #0f172a 55%, #1e3a8a 100%);
+      position: fixed; inset: 0; z-index: 200;
+      background: var(--hero-grad);
       display: none; flex-direction: column; align-items: center; justify-content: center;
       padding: 24px; color: #fff;
     }
-    .pin-dots { display: flex; gap: 14px; margin: 18px 0 22px; }
-    .pin-dot {
-      width: 16px; height: 16px; border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.45); transition: all 0.15s;
-    }
-    .pin-dot.filled { background: #3b82f6; border-color: #3b82f6; transform: scale(1.15); }
-    .pin-pad { display: grid; grid-template-columns: repeat(3, 70px); gap: 13px; direction: ltr; }
+    .pin-dots { display: flex; gap: 14px; margin: 18px 0 20px; }
+    .pin-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.5); transition: all 0.15s; }
+    .pin-dot.filled { background: #fff; border-color: #fff; transform: scale(1.15); }
+    .pin-pad { display: grid; grid-template-columns: repeat(3, 68px); gap: 13px; direction: ltr; }
     .pin-key {
-      width: 70px; height: 70px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.08); color: #fff;
-      font-family: inherit; font-size: 23px; font-weight: 800;
-      cursor: pointer; display: grid; place-items: center;
+      width: 68px; height: 68px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12); color: #fff; font-family: inherit;
+      font-size: 22px; font-weight: 800; cursor: pointer; display: grid; place-items: center;
     }
-    .pin-key:active { background: rgba(59, 130, 246, 0.38); transform: scale(0.95); }
-    .pin-err { color: #fca5a5; font-size: 13px; font-weight: 700; min-height: 20px; margin-bottom: 6px; }
+    .pin-key:active { background: rgba(255,255,255,0.3); transform: scale(0.95); }
+    .pin-err { color: #fef08a; font-size: 13px; font-weight: 700; min-height: 20px; margin-bottom: 6px; }
     .bio-btn {
-      margin-top: 18px; padding: 10px 20px; border-radius: 99px;
-      border: 1px solid rgba(255,255,255,0.28); background: rgba(16, 185, 129, 0.22);
-      color: #6ee7b7; font-family: inherit; font-size: 14px; font-weight: 800;
+      margin-top: 18px; padding: 10px 22px; border-radius: 99px;
+      border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.18);
+      color: #fff; font-family: inherit; font-size: 14px; font-weight: 800;
       cursor: pointer; display: none; align-items: center; gap: 8px;
     }
 
@@ -98,19 +115,17 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 40px; height: 40px; border-radius: 13px;
-      background: linear-gradient(135deg, #0f172a, #1d4ed8);
-      color: #fbbf24; display: grid; place-items: center;
-      font-size: 20px; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+      width: 40px; height: 40px; border-radius: 14px;
+      background: var(--hero-grad); color: #fff; display: grid; place-items: center;
+      font-size: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
     .brand-title { font-size: 17px; font-weight: 900; line-height: 1.15; }
     .brand-sub { font-size: 11px; color: var(--text-muted); }
     .topbar-actions { display: flex; gap: 6px; }
     .icon-btn {
-      width: 36px; height: 36px; border-radius: 11px;
+      width: 36px; height: 36px; border-radius: 12px;
       border: 1px solid var(--border); background: var(--surface);
-      color: var(--text); display: grid; place-items: center;
-      font-size: 16px; cursor: pointer;
+      color: var(--text); display: grid; place-items: center; font-size: 16px; cursor: pointer;
     }
 
     /* Cards */
@@ -124,47 +139,89 @@
 
     /* Hero Card */
     .hero-card {
-      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
-      color: #fff; border: none; position: relative; overflow: hidden;
+      background: var(--hero-grad); color: #fff; border: none; position: relative; overflow: hidden;
     }
     .hero-card::before {
       content: ''; position: absolute; bottom: 0; left: 0; right: 0;
-      height: 4px; background: linear-gradient(90deg, #10b981, #fbbf24);
+      height: 4px; background: var(--accent-bar);
     }
-    .cycle-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255,255,255,0.14); padding: 4px 10px;
-      border-radius: 99px; font-size: 11.5px; font-weight: 700; margin-bottom: 8px;
+    .hero-top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,0.18); padding: 4px 10px;
+      border-radius: 99px; font-size: 11.5px; font-weight: 700;
     }
-    .hero-label { font-size: 12px; opacity: 0.85; font-weight: 600; }
-    .hero-amount { font-size: 30px; font-weight: 900; line-height: 1.25; margin: 2px 0; }
+    .hero-label { font-size: 12px; opacity: 0.9; font-weight: 600; }
+    .hero-amount { font-size: 31px; font-weight: 900; line-height: 1.2; margin: 2px 0; }
     .hero-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.16);
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.2);
     }
-    .hero-stat-label { font-size: 11px; opacity: 0.8; }
+    .hero-stat-label { font-size: 11px; opacity: 0.85; }
     .hero-stat-val { font-size: 13.5px; font-weight: 800; }
 
-    /* Progress */
-    .prog-track { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; border: 1px solid var(--border); margin-top: 8px; }
-    .prog-fill { height: 100%; border-radius: 99px; transition: width 0.35s; }
+    /* Pace Bar */
+    .pace-track { height: 10px; background: var(--surface-2); border-radius: 99px; overflow: hidden; border: 1px solid var(--border); position: relative; margin: 6px 0; }
+    .pace-fill { height: 100%; border-radius: 99px; transition: width 0.35s; }
+    .pace-marker { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--text); opacity: 0.65; }
 
-    /* Badges */
-    .badge {
-      font-size: 11px; font-weight: 700; padding: 3px 9px;
-      border-radius: 99px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    /* Quick Buttons */
+    .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .quick-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 10px 11px; border-radius: 14px; border: 1.5px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-family: inherit;
+      cursor: pointer; text-align: right; transition: transform 0.12s, border-color 0.15s;
     }
-    .b-blue { background: var(--primary-soft); color: var(--primary-dark); }
-    body.dark .b-blue { color: #60a5fa; }
+    .quick-btn:active { transform: scale(0.96); border-color: var(--primary); }
+    .quick-btn-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .quick-btn-ico { font-size: 18px; flex-shrink: 0; }
+    .quick-btn-name { font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .quick-btn-amt { font-size: 11.5px; font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
+    body.dark .quick-btn-amt { color: var(--primary); }
+
+    /* Smart Bar */
+    .smart-bar {
+      display: flex; gap: 6px; align-items: center;
+      background: var(--surface-2); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 5px;
+    }
+    .smart-bar input {
+      flex: 1; border: none; background: transparent; color: var(--text);
+      font-family: inherit; font-size: 13px; padding: 6px; outline: none; min-width: 0;
+    }
+    .smart-btn {
+      width: 34px; height: 34px; border-radius: 10px; border: none;
+      display: grid; place-items: center; font-size: 15px; cursor: pointer; flex-shrink: 0;
+    }
+    .smart-btn.mic { background: var(--danger-soft); color: var(--danger); }
+    .smart-btn.mic.recording { background: var(--danger); color: #fff; animation: pulse 1s infinite; }
+    .smart-btn.sms { background: var(--warning-soft); color: var(--warning); }
+    .smart-btn.go { background: var(--primary); color: #fff; }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+
+    /* Sub Tabs */
+    .seg-tabs {
+      display: flex; background: var(--surface-2); padding: 4px;
+      border-radius: 13px; border: 1px solid var(--border); margin-bottom: 12px; gap: 3px;
+    }
+    .seg-tab {
+      flex: 1; padding: 7px 4px; border: none; background: transparent;
+      color: var(--text-muted); font-family: inherit; font-size: 12px; font-weight: 800;
+      border-radius: 9px; cursor: pointer; white-space: nowrap;
+    }
+    .seg-tab.active { background: var(--surface); color: var(--primary-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    body.dark .seg-tab.active { color: var(--primary); }
+
+    /* Badges & Priority */
+    .badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .b-primary { background: var(--primary-soft); color: var(--primary-dark); }
+    body.dark .b-primary { color: var(--primary); }
     .b-green { background: var(--green-soft); color: var(--green); }
-    body.dark .b-green { color: #34d399; }
     .b-danger { background: var(--danger-soft); color: var(--danger); }
     .b-amber { background: var(--warning-soft); color: var(--warning); }
-    body.dark .b-amber { color: #fbbf24; }
     .b-info { background: var(--info-soft); color: var(--info); }
-    body.dark .b-info { color: #38bdf8; }
 
-    /* Priority Selector */
     .prio-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
     .prio-opt {
       padding: 7px 4px; border-radius: 10px; border: 1.5px solid var(--border);
@@ -173,10 +230,16 @@
     }
     .prio-opt.active-high { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
     .prio-opt.active-med { background: var(--warning-soft); color: var(--warning); border-color: var(--warning); }
-    body.dark .prio-opt.active-med { color: #fbbf24; }
     .prio-opt.active-low { background: var(--info-soft); color: var(--info); border-color: var(--info); }
-    body.dark .prio-opt.active-low { color: #38bdf8; }
     .prio-btn { cursor: pointer; border: none; font-family: inherit; }
+
+    /* Theme Swatches */
+    .theme-swatches { display: flex; gap: 10px; justify-content: space-between; margin: 8px 0 4px; }
+    .swatch {
+      flex: 1; height: 42px; border-radius: 13px; border: 3px solid transparent;
+      cursor: pointer; display: grid; place-items: center; color: #fff; font-size: 16px; font-weight: 900;
+    }
+    .swatch.active { border-color: var(--text); transform: scale(1.06); }
 
     /* Buttons */
     .btn {
@@ -202,15 +265,16 @@
     }
     .form-control:focus { border-color: var(--primary); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
-    /* List Items */
+    /* Lists */
     .list-item {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--border);
+      gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border);
     }
     .list-item:last-child { border-bottom: none; padding-bottom: 0; }
     .item-info { min-width: 0; flex: 1; }
-    .item-title { font-size: 14px; font-weight: 800; }
+    .item-title { font-size: 13.5px; font-weight: 800; }
     .item-sub { font-size: 11.5px; color: var(--text-muted); }
     .mini-btn {
       width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
@@ -218,8 +282,18 @@
       display: grid; place-items: center; font-size: 13px; flex-shrink: 0;
     }
 
-    /* Filter Chips */
-    .chips-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
+    .prog-track { height: 7px; background: var(--surface-2); border-radius: 99px; overflow: hidden; border: 1px solid var(--border); margin-top: 5px; }
+    .prog-fill { height: 100%; border-radius: 99px; transition: width 0.35s; }
+
+    /* Donut */
+    .donut-wrap { display: flex; align-items: center; gap: 14px; }
+    .donut-legend { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .legend-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+    .legend-left { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+    /* Chips */
+    .chips-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
     .chips-row::-webkit-scrollbar { display: none; }
     .chip {
       padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border);
@@ -228,7 +302,7 @@
     }
     .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Bottom Nav */
+    /* Bottom Nav (5 items with center FAB) */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: var(--surface); border-top: 1px solid var(--border);
@@ -237,22 +311,29 @@
     }
     .bottom-nav-inner {
       width: 100%; max-width: 580px;
-      display: grid; grid-template-columns: repeat(4, 1fr); align-items: center;
+      display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
     }
     .nav-btn {
       border: none; background: transparent; color: var(--text-muted);
-      font-family: inherit; font-size: 11px; font-weight: 700;
+      font-family: inherit; font-size: 10.5px; font-weight: 700;
       display: flex; flex-direction: column; align-items: center; gap: 2px;
       padding: 4px 2px; cursor: pointer;
     }
-    .nav-btn .nav-ico { font-size: 20px; line-height: 1.1; }
+    .nav-btn .nav-ico { font-size: 19px; line-height: 1.1; }
     .nav-btn.active { color: var(--primary); }
+    .fab-btn {
+      width: 48px; height: 48px; border-radius: 16px; border: none;
+      background: var(--hero-grad); color: #fff; font-size: 26px; font-weight: 900;
+      margin: -18px auto 0; display: grid; place-items: center; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+    }
+    .fab-btn:active { transform: scale(0.93); }
 
     /* Views & Modals */
     .view { display: none; }
     .view.active { display: block; }
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(7, 13, 25, 0.68);
+      position: fixed; inset: 0; background: rgba(7, 13, 25, 0.65);
       backdrop-filter: blur(3px); z-index: 60;
       display: none; align-items: flex-end; justify-content: center;
     }
@@ -266,35 +347,38 @@
     @keyframes slideUp { from { transform: translateY(35px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-title { font-size: 16px; font-weight: 800; }
-    .close-btn {
-      width: 32px; height: 32px; border-radius: 50%; border: none;
-      background: var(--surface-2); color: var(--text); font-size: 18px; cursor: pointer;
-    }
+    .close-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--surface-2); color: var(--text); font-size: 18px; cursor: pointer; }
 
     .snap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .snap-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px; padding: 11px; }
     .snap-label { font-size: 11px; color: var(--text-muted); font-weight: 600; }
-    .snap-val { font-size: 15px; font-weight: 800; margin-top: 2px; }
-    .empty-state { text-align: center; padding: 20px 10px; color: var(--text-muted); font-size: 13px; }
+    .snap-val { font-size: 14.5px; font-weight: 800; margin-top: 2px; }
+    .empty-state { text-align: center; padding: 18px 10px; color: var(--text-muted); font-size: 13px; }
 
     .toast {
-      position: fixed; bottom: calc(82px + var(--safe-bottom)); left: 50%;
+      position: fixed; bottom: calc(86px + var(--safe-bottom)); left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: #0f172a; color: #fff; padding: 10px 16px;
+      background: #0f172a; color: #fff; padding: 10px 14px;
       border-radius: 14px; font-size: 13px; font-weight: 700;
-      opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 160;
-      border-bottom: 3px solid #2563eb;
+      opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 180;
+      border-bottom: 3px solid var(--primary);
+      display: flex; align-items: center; gap: 10px; max-width: 92vw;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .toast-undo {
+      background: rgba(255,255,255,0.18); color: #fef08a; border: none;
+      border-radius: 8px; padding: 4px 9px; font-family: inherit;
+      font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
   </style>
 </head>
-<body>
+<body data-theme="ocean">
 
-  <!-- ==================== LOCK SCREEN (FINGERPRINT + PIN) ==================== -->
+  <!-- ==================== LOCK SCREEN ==================== -->
   <div id="lockScreen">
-    <div style="font-size:40px; margin-bottom:4px;">🔐</div>
-    <div style="font-size:20px; font-weight:900;">مصاريفي</div>
-    <div style="font-size:12.5px; opacity:0.8;" id="lockSub">أدخل الرقم السري أو استخدم البصمة</div>
+    <div style="font-size:42px; margin-bottom:4px;">🔐</div>
+    <div style="font-size:21px; font-weight:900;">مصاريفي</div>
+    <div style="font-size:12.5px; opacity:0.9;" id="lockSub">أدخل الرقم السري أو استخدم البصمة</div>
     <div class="pin-dots" id="pinDots">
       <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
     </div>
@@ -325,108 +409,243 @@
         <div class="brand-icon">💳</div>
         <div>
           <div class="brand-title">مصاريفي</div>
-          <div class="brand-sub" id="topCycleSub">دورة المرتب الحالية</div>
+          <div class="brand-sub" id="topCycleSub">الدورة الحالية</div>
         </div>
       </div>
       <div class="topbar-actions">
+        <button class="icon-btn" onclick="openModal('themeModal')" title="تغيير الألوان والثيم">🎨</button>
         <button class="icon-btn" id="privacyBtn" onclick="togglePrivacy()" title="إخفاء الأرقام">👁️</button>
-        <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="الوضع الليلي">🌙</button>
-        <button class="icon-btn" onclick="openSettingsModal()" title="الأمان والإعدادات">⚙️</button>
+        <button class="icon-btn" id="themeBtn" onclick="toggleDark()" title="الوضع الليلي">🌙</button>
+        <button class="icon-btn" onclick="openSettingsModal()" title="الإعدادات والأمان">⚙️</button>
       </div>
     </header>
 
-    <!-- ==================== VIEW 1: HOME (DASHBOARD) ==================== -->
+    <!-- ==================== VIEW 1: HOME ==================== -->
     <section id="view-home" class="view active">
+      <!-- Hero Card: Daily Allowance & Cycle -->
       <div class="card hero-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-          <div class="cycle-pill" id="heroCycleBadge">📅 دورة الشهر</div>
-          <button class="btn btn-sm" style="background:rgba(255,255,255,0.18); color:#fff; padding:4px 10px;" onclick="openNewCycleModal()">🚀 بدء شهر جديد</button>
+        <div class="hero-top-row">
+          <span class="hero-pill" id="heroCyclePill">📅 الشهر الحالي • باقي 30 يوم</span>
+          <span class="hero-pill" id="heroStreakPill">🔥 التزام 0 يوم</span>
         </div>
-        <div class="hero-label">المتبقي معاك حالياً</div>
-        <div class="hero-amount num-blur" id="dashRemaining">0 ج.م</div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:8px;">
+          <div>
+            <div class="hero-label">متاح تصرف النهاردة</div>
+            <div class="hero-amount num-blur" id="dashTodayAllow">0 ج.م</div>
+          </div>
+          <button class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="openNewCycleModal()">🚀 شهر جديد</button>
+        </div>
         <div class="hero-grid">
           <div>
-            <div class="hero-stat-label">المرتب والدخل</div>
-            <div class="hero-stat-val num-blur" id="dashIncome">0 ج.م</div>
+            <div class="hero-stat-label">باقي للشهر</div>
+            <div class="hero-stat-val num-blur" id="dashMonthLeft">0 ج.م</div>
           </div>
           <div>
-            <div class="hero-stat-label">إجمالي المصروف</div>
-            <div class="hero-stat-val num-blur" style="color:#fca5a5" id="dashSpent">0 ج.م</div>
+            <div class="hero-stat-label">باقي الأسبوع</div>
+            <div class="hero-stat-val num-blur" id="dashWeekLeft">0 ج.م</div>
           </div>
           <div>
-            <div class="hero-stat-label">المعدل اليومي</div>
-            <div class="hero-stat-val num-blur" id="dashDailyAvg">0 ج.م</div>
+            <div class="hero-stat-label">مصروف الشهر</div>
+            <div class="hero-stat-val num-blur" id="dashMonthSpent">0 ج.م</div>
           </div>
         </div>
       </div>
 
-      <!-- Quick Actions -->
-      <div class="grid-2" style="margin-bottom:13px;">
-        <button class="btn btn-primary" onclick="openTxModal('expense')">➖ تسجيل مصروف</button>
-        <button class="btn btn-green" onclick="openTxModal('income')">➕ إضافة دخل إضافي</button>
+      <!-- Time vs Money Pace Card -->
+      <div class="card" style="padding:12px 14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:800;">
+          <span>⏱️ الوقت مقابل الفلوس</span>
+          <span class="badge b-green" id="paceBadge">في الأمان</span>
+        </div>
+        <div class="pace-track">
+          <div class="pace-fill" id="paceSpentFill" style="width:0%; background:var(--primary);"></div>
+          <div class="pace-marker" id="paceTimeMarker" style="right:0%;"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-muted); font-weight:700;">
+          <span id="paceSpentTxt">صرفت 0%</span>
+          <span id="paceTimeTxt">عدّى 0% من الشهر</span>
+        </div>
       </div>
 
-      <!-- Cycle Progress & Breakdown -->
+      <!-- Quick 1-Tap Expense Buttons -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📊 استهلاك المرتب</div>
-          <span class="badge b-blue" id="dashPctBadge">0%</span>
+          <div class="card-title">⚡ تسجيل سريع بضغطة واحدة</div>
+          <button class="btn btn-outline btn-sm" onclick="openManageQuickModal()">✏️ تخصيص</button>
         </div>
-        <div class="prog-track">
-          <div class="prog-fill" id="dashProgBar" style="width:0%; background:var(--primary);"></div>
+        <div class="quick-grid" id="quickButtonsGrid"></div>
+      </div>
+
+      <!-- Smart Input Bar (Text / Voice / Bank SMS) -->
+      <div class="card" style="padding:12px 14px;">
+        <div style="font-size:12.5px; font-weight:800; margin-bottom:7px;">🎙️ تسجيل ذكي (كتابة مثل: 50 مواصلات، صوت، أو رسالة بنك)</div>
+        <div class="smart-bar">
+          <input type="text" id="smartQuickInput" placeholder="اكتب مثلاً: 85 أوبر..." onkeydown="if(event.key==='Enter') handleSmartInput()" />
+          <button class="smart-btn mic" id="voiceBtn" onclick="startVoiceExpense()" title="تسجيل بالصوت">🎤</button>
+          <button class="smart-btn sms" onclick="openModal('smsModal')" title="لصق رسالة بنك/فيزا">📋</button>
+          <button class="smart-btn go" onclick="handleSmartInput()" title="حفظ">✓</button>
         </div>
-        <div id="catBreakdown" style="margin-top:12px;"></div>
       </div>
 
       <!-- Recent Transactions -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">🧾 آخر الحركات</div>
-          <button class="btn btn-outline btn-sm" onclick="switchTab('tx')">السجل كامل</button>
+          <div class="card-title">🧾 آخر المصاريف</div>
+          <button class="btn btn-outline btn-sm" onclick="switchTab('reports')">عرض الكل</button>
         </div>
         <div id="homeRecentList"></div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: TRANSACTIONS ==================== -->
-    <section id="view-tx" class="view">
-      <div class="chips-row" id="txFilterChips">
-        <button class="chip active" onclick="setTxFilter('all', this)">الكل</button>
-        <button class="chip" onclick="setTxFilter('expense', this)">➖ مصاريف</button>
-        <button class="chip" onclick="setTxFilter('income', this)">➕ دخل إضافي</button>
-      </div>
+    <!-- ==================== VIEW 2: PLANS (3-LAYER + FIXED + ENVELOPES + PIGGY + PRIORITIES) ==================== -->
+    <section id="view-plans" class="view">
+      <!-- 3-Layer Salary Breakdown -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📜 حركات الدورة الحالية</div>
-          <button class="btn btn-primary btn-sm" onclick="openTxModal('expense')">+ جديد</button>
+          <div class="card-title">📊 تقسيمة المرتب (3 طبقات)</div>
+          <span class="badge b-primary num-blur" id="layerTotalIncome">0 ج.م</span>
         </div>
-        <div id="txFullList"></div>
+        <div class="grid-3">
+          <div class="snap-box">
+            <div class="snap-label">1. ثوابت الشهر</div>
+            <div class="snap-val num-blur" id="layerFixed">0 ج.م</div>
+          </div>
+          <div class="snap-box">
+            <div class="snap-label">2. أظرف الشهر</div>
+            <div class="snap-val num-blur" id="layerEnvelopes">0 ج.م</div>
+          </div>
+          <div class="snap-box">
+            <div class="snap-label">3. صافي اليومي</div>
+            <div class="snap-val num-blur" style="color:var(--green)" id="layerNetDaily">0 ج.م</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="seg-tabs">
+        <button class="seg-tab active" id="psub-fixed" onclick="switchPlanSub('fixed')">📌 الثوابت</button>
+        <button class="seg-tab" id="psub-env" onclick="switchPlanSub('env')">✉️ الأظرف</button>
+        <button class="seg-tab" id="psub-piggy" onclick="switchPlanSub('piggy')">🐷 الحصالة</button>
+        <button class="seg-tab" id="psub-prio" onclick="switchPlanSub('prio')">🎯 أولويات</button>
+      </div>
+
+      <!-- Fixed Monthly Commitments -->
+      <div id="plan-sub-fixed">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📌 الالتزامات الشهرية الثابتة</div>
+            <button class="btn btn-primary btn-sm" onclick="openFixedModal()">+ إضافة</button>
+          </div>
+          <div id="fixedList"></div>
+        </div>
+      </div>
+
+      <!-- Monthly Envelopes -->
+      <div id="plan-sub-env" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">✉️ أظرف الشهر الحالي</div>
+            <button class="btn btn-primary btn-sm" onclick="openEnvModal()">+ ظرف جديد</button>
+          </div>
+          <p style="font-size:11.5px; color:var(--text-muted); margin-top:0;">مصاريف استثنائية للشهر ده بس (لبس، سفر، مناسبة) بتتحجز من ميزانيتك.</p>
+          <div id="envelopesList"></div>
+        </div>
+      </div>
+
+      <!-- Piggy Bank -->
+      <div id="plan-sub-piggy" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🐷 أهداف التحويش (الحصالة)</div>
+            <button class="btn btn-green btn-sm" onclick="openPiggyModal()">+ هدف جديد</button>
+          </div>
+          <div id="piggyList"></div>
+        </div>
+      </div>
+
+      <!-- Priorities / Planned -->
+      <div id="plan-sub-prio" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🎯 مشتريات والتزامات بالأولوية</div>
+            <button class="btn btn-primary btn-sm" onclick="openPrioModal()">+ إضافة</button>
+          </div>
+          <div class="chips-row" id="prioFilterChips">
+            <button class="chip active" onclick="setPrioFilter('all', this)">الكل</button>
+            <button class="chip" onclick="setPrioFilter('high', this)">🔴 ضروري</button>
+            <button class="chip" onclick="setPrioFilter('med', this)">🟡 متوسط</button>
+            <button class="chip" onclick="setPrioFilter('low', this)">🔵 مؤجل</button>
+          </div>
+          <div id="prioList"></div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: PLANNED / PRIORITIES ==================== -->
-    <section id="view-plan" class="view">
+    <!-- ==================== VIEW 3: WALLETS, INSTALLMENTS & DEBTS ==================== -->
+    <section id="view-wallets" class="view">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">🎯 التزامات ومشتريات مخططة</div>
-          <button class="btn btn-primary btn-sm" onclick="openPlanModal()">+ إضافة</button>
+          <div class="card-title">💳 المحافظ وأماكن الفلوس</div>
+          <span class="badge b-green num-blur" id="walletsTotalBadge">0 ج.م</span>
         </div>
-        <div class="chips-row" id="planFilterChips">
-          <button class="chip active" onclick="setPlanFilter('all', this)">الكل</button>
-          <button class="chip" onclick="setPlanFilter('high', this)">🔴 ضروري دلوقتي</button>
-          <button class="chip" onclick="setPlanFilter('med', this)">🟡 متوسط</button>
-          <button class="chip" onclick="setPlanFilter('low', this)">🔵 مؤجل (براحتنا)</button>
+        <div id="walletsList"></div>
+        <div class="grid-3" style="margin-top:12px;">
+          <button class="btn btn-outline btn-sm" onclick="openWalletModal()">+ محفظة</button>
+          <button class="btn btn-outline btn-sm" onclick="openTransferModal()">🔄 تحويل</button>
+          <button class="btn btn-green btn-sm" onclick="openTxModal('income')">💰 دخل</button>
         </div>
-        <div id="planList"></div>
+      </div>
+
+      <div class="seg-tabs">
+        <button class="seg-tab active" id="wsub-debts" onclick="switchWalletSub('debts')">🤝 ليا / عليا</button>
+        <button class="seg-tab" id="wsub-inst" onclick="switchWalletSub('inst')">📅 الأقساط والجمعيات</button>
+      </div>
+
+      <div id="wallet-sub-debts">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🤝 الديون (ليا / عليا)</div>
+            <button class="btn btn-primary btn-sm" onclick="openDebtModal()">+ تسجيل</button>
+          </div>
+          <div id="debtsList"></div>
+        </div>
+      </div>
+
+      <div id="wallet-sub-inst" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📅 الأقساط والجمعيات</div>
+            <button class="btn btn-primary btn-sm" onclick="openInstModal()">+ قسط</button>
+          </div>
+          <div id="instList"></div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 4: ARCHIVE ==================== -->
-    <section id="view-archive" class="view">
+    <!-- ==================== VIEW 4: REPORTS & ARCHIVE ==================== -->
+    <section id="view-reports" class="view">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📈 توزيع مصاريف الشهر</div>
+          <button class="btn btn-outline btn-sm" onclick="openNewCycleModal()">📦 تقفيل الشهر</button>
+        </div>
+        <div class="donut-wrap">
+          <svg width="114" height="114" viewBox="0 0 120 120" id="reportDonutSvg"></svg>
+          <div class="donut-legend" id="reportDonutLegend"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔍 سجل الحركات والبحث</div>
+          <button class="btn btn-outline btn-sm" onclick="exportCSV()">📊 Excel</button>
+        </div>
+        <input type="text" class="form-control" id="txSearchInput" placeholder="ابحث بالوصف أو القسم..." oninput="renderReports()" style="margin-bottom:10px;" />
+        <div id="reportsTxList"></div>
+      </div>
+
       <div class="card">
         <div class="card-header">
           <div class="card-title">🗂️ أرشيف الشهور السابقة</div>
-          <button class="btn btn-outline btn-sm" onclick="openNewCycleModal()">🚀 بدء شهر جديد</button>
         </div>
         <div id="archiveList"></div>
       </div>
@@ -437,43 +656,67 @@
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-btn active" id="nav-home" onclick="switchTab('home')"><span class="nav-ico">🏠</span><span>الرئيسية</span></button>
-      <button class="nav-btn" id="nav-tx" onclick="switchTab('tx')"><span class="nav-ico">🧾</span><span>الحركات</span></button>
-      <button class="nav-btn" id="nav-plan" onclick="switchTab('plan')"><span class="nav-ico">🎯</span><span>الأولويات</span></button>
-      <button class="nav-btn" id="nav-archive" onclick="switchTab('archive')"><span class="nav-ico">🗂️</span><span>الأرشيف</span></button>
+      <button class="nav-btn" id="nav-plans" onclick="switchTab('plans')"><span class="nav-ico">🎯</span><span>الخطط</span></button>
+      <button class="fab-btn" onclick="openTxModal('expense')" title="تسجيل مصروف">+</button>
+      <button class="nav-btn" id="nav-wallets" onclick="switchTab('wallets')"><span class="nav-ico">💳</span><span>المحافظ</span></button>
+      <button class="nav-btn" id="nav-reports" onclick="switchTab('reports')"><span class="nav-ico">📊</span><span>التقارير</span></button>
     </div>
   </nav>
 
-  <div class="toast" id="toast">تم الحفظ</div>
+  <div class="toast" id="toast"><span id="toastMsg">تم الحفظ</span><button class="toast-undo" id="toastUndoBtn" style="display:none;" onclick="undoLastTx()">تراجع</button></div>
 
   <!-- ==================== MODALS ==================== -->
+
+  <!-- Theme Picker Modal -->
+  <div class="modal-backdrop" id="themeModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">🎨 اختار لون وثيم التطبيق</div>
+        <button class="close-btn" onclick="closeModal('themeModal')">×</button>
+      </div>
+      <div class="theme-swatches" id="themeSwatches">
+        <button class="swatch" data-t="ocean" style="background:linear-gradient(135deg,#0284c7,#6366f1)" onclick="setAppTheme('ocean')">🌊</button>
+        <button class="swatch" data-t="mint" style="background:linear-gradient(135deg,#059669,#0d9488)" onclick="setAppTheme('mint')">🌿</button>
+        <button class="swatch" data-t="sunset" style="background:linear-gradient(135deg,#f97316,#ec4899)" onclick="setAppTheme('sunset')">🌅</button>
+        <button class="swatch" data-t="violet" style="background:linear-gradient(135deg,#7c3aed,#3b82f6)" onclick="setAppTheme('violet')">🔮</button>
+        <button class="swatch" data-t="rose" style="background:linear-gradient(135deg,#e11d48,#f59e0b)" onclick="setAppTheme('rose')">🌸</button>
+      </div>
+      <button class="btn btn-outline btn-block" style="margin-top:12px;" onclick="toggleDark()">تبديل الوضع الليلي / النهاري 🌙☀️</button>
+    </div>
+  </div>
 
   <!-- Start New Cycle Modal -->
   <div class="modal-backdrop" id="cycleModal">
     <div class="modal-sheet">
       <div class="modal-header">
-        <div class="modal-title">🚀 بدء دورة مرتب / شهر جديد</div>
+        <div class="modal-title">🚀 بدء شهر / دورة مرتب جديدة</div>
         <button class="close-btn" onclick="closeModal('cycleModal')">×</button>
       </div>
-      <p style="font-size:12px; color:var(--text-muted); margin-top:0;">
-        تقدر تبدأ الشهر من أي يوم (مثلاً يوم 30/12 لما تقبض)، والشهر الحالي هيتحفظ تلقائياً في الأرشيف.
-      </p>
       <div class="form-group">
         <label class="form-label">اسم الشهر / الدورة</label>
         <input type="text" class="form-control" id="cName" placeholder="مثلاً: يناير 2027" />
       </div>
       <div class="grid-2">
         <div class="form-group">
-          <label class="form-label">تاريخ البداية الفعلي</label>
+          <label class="form-label">تاريخ بداية الشهر الفعلي</label>
           <input type="date" class="form-control" id="cStartDate" />
         </div>
         <div class="form-group">
-          <label class="form-label">المرتب اللي دخل (ج.م)</label>
-          <input type="number" class="form-control" id="cSalary" placeholder="مثلاً 25000" />
+          <label class="form-label">عدد أيام الدورة</label>
+          <input type="number" class="form-control" id="cDays" value="30" />
         </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">المرتب اللي دخل (ج.م)</label>
+        <input type="number" class="form-control" id="cSalary" placeholder="مثلاً 25000" />
+      </div>
+      <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+        <input type="checkbox" id="cAutoFixed" checked style="width:18px; height:18px;" />
+        <label for="cAutoFixed" style="font-size:12.5px; font-weight:700; cursor:pointer;">خصم الالتزامات الثابتة تلقائياً في مصاريف الشهر الجديد</label>
       </div>
       <div class="form-group" style="display:flex; align-items:center; gap:8px;">
         <input type="checkbox" id="cCarryOver" style="width:18px; height:18px;" />
-        <label for="cCarryOver" style="font-size:12.5px; font-weight:700; cursor:pointer;">ترحيل المبلغ المتبقي من الشهر الحالي للشهر الجديد</label>
+        <label for="cCarryOver" style="font-size:12.5px; font-weight:700; cursor:pointer;">ترحيل المتبقي من الشهر الحالي للشهر الجديد</label>
       </div>
       <button class="btn btn-primary btn-block" onclick="startNewCycle()">اعتماد وبدء الشهر الجديد</button>
     </div>
@@ -483,67 +726,220 @@
   <div class="modal-backdrop" id="txModal">
     <div class="modal-sheet">
       <div class="modal-header">
-        <div class="modal-title" id="txModalTitle">➖ تسجيل مصروف</div>
+        <div class="modal-title" id="txModalTitle">💸 تسجيل مصروف</div>
         <button class="close-btn" onclick="closeModal('txModal')">×</button>
       </div>
       <input type="hidden" id="editTxId" />
       <input type="hidden" id="txKind" value="expense" />
       <div class="grid-2">
         <div class="form-group">
-          <label class="form-label">المبلغ (ج.م)</label>
-          <input type="number" class="form-control" id="txAmount" placeholder="مثلاً 250" />
+          <label class="form-label">المبلغ (يدعم الجمع مثل 140+65)</label>
+          <input type="text" inputmode="decimal" class="form-control" id="txAmount" placeholder="مثلاً 150" />
         </div>
         <div class="form-group">
           <label class="form-label">التاريخ</label>
           <input type="date" class="form-control" id="txDate" />
         </div>
       </div>
-      <div class="form-group" id="txCatGroup">
-        <label class="form-label">القسم</label>
-        <select class="form-control" id="txCat">
-          <option value="أكل وشرب">🍔 أكل وشرب</option>
-          <option value="مواصلات">🚗 مواصلات (أوبر/ديدي)</option>
-          <option value="البيت والفواتير">🏠 البيت والفواتير</option>
-          <option value="بلال">👶 بلال</option>
-          <option value="التزامات وأقساط">💳 التزامات وأقساط</option>
-          <option value="ادخار واستثمار">💰 ادخار واستثمار</option>
-          <option value="شخصي وترفيه">☕ شخصي وترفيه</option>
-          <option value="أخرى">📦 أخرى</option>
-        </select>
+      <div class="grid-2">
+        <div class="form-group" id="txCatGroup">
+          <label class="form-label">البند أو الظرف</label>
+          <select class="form-control" id="txCat"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">المحفظة</label>
+          <select class="form-control" id="txWallet"></select>
+        </div>
       </div>
       <div class="form-group">
-        <label class="form-label">الوصف</label>
-        <input type="text" class="form-control" id="txTitle" placeholder="مثلاً: طلبات، أوبر، إيجار، بونص..." />
+        <label class="form-label">ملاحظة / وصف</label>
+        <input type="text" class="form-control" id="txTitle" placeholder="مثلاً: أوبر، طلبات، إيجار..." />
       </div>
       <button class="btn btn-primary btn-block" onclick="saveTx()">حفظ</button>
     </div>
   </div>
 
-  <!-- Add / Edit Planned Item Modal -->
-  <div class="modal-backdrop" id="planModal">
+  <!-- Bank SMS Parser Modal -->
+  <div class="modal-backdrop" id="smsModal">
     <div class="modal-sheet">
       <div class="modal-header">
-        <div class="modal-title" id="planModalTitle">🎯 إضافة التزام / مشتريات</div>
-        <button class="close-btn" onclick="closeModal('planModal')">×</button>
-      </div>
-      <input type="hidden" id="editPlanId" />
-      <div class="form-group">
-        <label class="form-label">البند</label>
-        <input type="text" class="form-control" id="pTitle" placeholder="مثلاً: تجديد باقة النت، كاميرا جديدة، هدية..." />
+        <div class="modal-title">📋 لصق رسالة البنك / الفيزا</div>
+        <button class="close-btn" onclick="closeModal('smsModal')">×</button>
       </div>
       <div class="form-group">
-        <label class="form-label">التكلفة المتوقعة (ج.م)</label>
-        <input type="number" class="form-control" id="pAmount" placeholder="مثلاً 1500" />
+        <label class="form-label">الصق رسالة الخصم هنا (عربي أو إنجليزي)</label>
+        <textarea class="form-control" id="smsText" rows="4" placeholder="مثلاً: تم خصم مبلغ 450.00 EGP لدى Talabat..."></textarea>
       </div>
-      <div class="form-group">
-        <label class="form-label">الأولوية</label>
-        <div class="prio-row" id="modalPrioRow">
-          <button type="button" class="prio-opt active-high" data-prio="high" onclick="setModalPrio('high')">🔴 ضروري دلوقتي</button>
-          <button type="button" class="prio-opt" data-prio="med" onclick="setModalPrio('med')">🟡 متوسط</button>
-          <button type="button" class="prio-opt" data-prio="low" onclick="setModalPrio('low')">🔵 مؤجل</button>
+      <button class="btn btn-primary btn-block" onclick="parseBankSMS()">تحليل الرسالة وتعبئة المصروف</button>
+    </div>
+  </div>
+
+  <!-- Manage Quick Buttons Modal -->
+  <div class="modal-backdrop" id="manageQuickModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">⚡ تخصيص زراير التسجيل السريع</div>
+        <button class="close-btn" onclick="closeModal('manageQuickModal')">×</button>
+      </div>
+      <button class="btn btn-primary btn-block" style="margin-bottom:12px;" onclick="openQuickBtnForm()">+ إضافة زرار سريع جديد</button>
+      <div id="manageQuickList"></div>
+    </div>
+  </div>
+
+  <!-- Quick Button Form Modal -->
+  <div class="modal-backdrop" id="quickBtnFormModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title" id="quickFormTitle">⚡ زرار سريع</div>
+        <button class="close-btn" onclick="closeModal('quickBtnFormModal')">×</button>
+      </div>
+      <input type="hidden" id="editQuickId" />
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">الاسم</label><input type="text" class="form-control" id="qbName" placeholder="مواصلات / عيش" /></div>
+        <div class="form-group"><label class="form-label">الأيقونة</label><input type="text" class="form-control" id="qbIcon" placeholder="🚗" maxlength="4" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">المبلغ التقريبي</label><input type="number" class="form-control" id="qbAmount" placeholder="50" /></div>
+        <div class="form-group"><label class="form-label">القسم</label><select class="form-control" id="qbCat"></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">يُخصم من محفظة</label><select class="form-control" id="qbWallet"></select></div>
+      <button class="btn btn-primary btn-block" onclick="saveQuickBtn()">حفظ الزرار</button>
+    </div>
+  </div>
+
+  <!-- Fixed Commitment Modal -->
+  <div class="modal-backdrop" id="fixedModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title" id="fixedModalTitle">📌 التزام ثابت شهري</div>
+        <button class="close-btn" onclick="closeModal('fixedModal')">×</button>
+      </div>
+      <input type="hidden" id="editFixedId" />
+      <div class="form-group"><label class="form-label">اسم الالتزام</label><input type="text" class="form-control" id="fxName" placeholder="إيجار، نت، كهرباء..." /></div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">المبلغ (ج.م)</label><input type="number" class="form-control" id="fxAmount" /></div>
+        <div class="form-group"><label class="form-label">يوم الاستحقاق</label><input type="number" class="form-control" id="fxDay" placeholder="1" min="1" max="31" /></div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveFixed()">حفظ الالتزام</button>
+    </div>
+  </div>
+
+  <!-- Envelope Modal -->
+  <div class="modal-backdrop" id="envModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">✉️ ظرف جديد للشهر الحالي</div>
+        <button class="close-btn" onclick="closeModal('envModal')">×</button>
+      </div>
+      <div class="form-group"><label class="form-label">اسم الظرف</label><input type="text" class="form-control" id="envName" placeholder="لبس، سفر، مناسبة..." /></div>
+      <div class="form-group"><label class="form-label">الميزانية المحجوزة (ج.م)</label><input type="number" class="form-control" id="envBudget" /></div>
+      <button class="btn btn-primary btn-block" onclick="saveEnv()">إنشاء الظرف</button>
+    </div>
+  </div>
+
+  <!-- Piggy Bank Modal -->
+  <div class="modal-backdrop" id="piggyModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">🐷 هدف تحويش جديد</div>
+        <button class="close-btn" onclick="closeModal('piggyModal')">×</button>
+      </div>
+      <div class="form-group"><label class="form-label">اسم الهدف</label><input type="text" class="form-control" id="pgName" placeholder="شقة، عربية، طوارئ..." /></div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">المبلغ المستهدف</label><input type="number" class="form-control" id="pgTarget" /></div>
+        <div class="form-group"><label class="form-label">الموجود حالياً</label><input type="number" class="form-control" id="pgCurrent" value="0" /></div>
+      </div>
+      <button class="btn btn-green btn-block" onclick="savePiggy()">حفظ الهدف</button>
+    </div>
+  </div>
+
+  <!-- Priority Planned Modal -->
+  <div class="modal-backdrop" id="prioModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title" id="prioModalTitle">🎯 إضافة بند بالأولوية</div>
+        <button class="close-btn" onclick="closeModal('prioModal')">×</button>
+      </div>
+      <input type="hidden" id="editPrioId" />
+      <div class="form-group"><label class="form-label">البند</label><input type="text" class="form-control" id="prTitle" placeholder="مشتريات أو التزام مخطط..." /></div>
+      <div class="form-group"><label class="form-label">التكلفة المتوقعة (ج.م)</label><input type="number" class="form-control" id="prAmount" /></div>
+      <div class="prio-row" id="modalPrioRow">
+        <button type="button" class="prio-opt active-high" data-prio="high" onclick="setModalPrio('high')">🔴 ضروري</button>
+        <button type="button" class="prio-opt" data-prio="med" onclick="setModalPrio('med')">🟡 متوسط</button>
+        <button type="button" class="prio-opt" data-prio="low" onclick="setModalPrio('low')">🔵 مؤجل</button>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="savePrio()">حفظ</button>
+    </div>
+  </div>
+
+  <!-- Wallet Modal -->
+  <div class="modal-backdrop" id="walletModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title" id="walletModalTitle">💳 إضافة / تعديل محفظة</div>
+        <button class="close-btn" onclick="closeModal('walletModal')">×</button>
+      </div>
+      <input type="hidden" id="editWalletId" />
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">اسم المحفظة</label><input type="text" class="form-control" id="wlName" placeholder="كاش، فيزا، انستاباي..." /></div>
+        <div class="form-group"><label class="form-label">الرصيد الحالي (ج.م)</label><input type="number" class="form-control" id="wlBal" /></div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveWallet()">حفظ المحفظة</button>
+    </div>
+  </div>
+
+  <!-- Transfer Modal -->
+  <div class="modal-backdrop" id="transferModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">🔄 تحويل بين المحافظ</div>
+        <button class="close-btn" onclick="closeModal('transferModal')">×</button>
+      </div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">من محفظة</label><select class="form-control" id="trFrom"></select></div>
+        <div class="form-group"><label class="form-label">إلى محفظة</label><select class="form-control" id="trTo"></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">المبلغ (ج.م)</label><input type="number" class="form-control" id="trAmt" /></div>
+      <button class="btn btn-primary btn-block" onclick="executeTransfer()">تنفيذ التحويل</button>
+    </div>
+  </div>
+
+  <!-- Debt Modal -->
+  <div class="modal-backdrop" id="debtModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">🤝 تسجيل دين (ليا / عليا)</div>
+        <button class="close-btn" onclick="closeModal('debtModal')">×</button>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">النوع</label>
+          <select class="form-control" id="dbType">
+            <option value="for_me">ليا عند حد</option>
+            <option value="on_me">عليا لحد</option>
+          </select>
         </div>
+        <div class="form-group"><label class="form-label">المبلغ (ج.م)</label><input type="number" class="form-control" id="dbAmt" /></div>
       </div>
-      <button class="btn btn-primary btn-block" onclick="savePlan()">حفظ البند</button>
+      <div class="form-group"><label class="form-label">اسم الشخص</label><input type="text" class="form-control" id="dbPerson" /></div>
+      <button class="btn btn-primary btn-block" onclick="saveDebt()">حفظ</button>
+    </div>
+  </div>
+
+  <!-- Installment Modal -->
+  <div class="modal-backdrop" id="instModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">📅 إضافة قسط أو جمعية</div>
+        <button class="close-btn" onclick="closeModal('instModal')">×</button>
+      </div>
+      <div class="form-group"><label class="form-label">الاسم</label><input type="text" class="form-control" id="inName" placeholder="قسط موبايل، جمعية..." /></div>
+      <div class="grid-3">
+        <div class="form-group"><label class="form-label">القسط</label><input type="number" class="form-control" id="inAmt" /></div>
+        <div class="form-group"><label class="form-label">المدفوع</label><input type="number" class="form-control" id="inPaid" value="0" /></div>
+        <div class="form-group"><label class="form-label">الإجمالي</label><input type="number" class="form-control" id="inTotal" value="12" /></div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveInst()">حفظ</button>
     </div>
   </div>
 
@@ -551,25 +947,20 @@
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-sheet">
       <div class="modal-header">
-        <div class="modal-title">⚙️ الأمان والإعدادات</div>
+        <div class="modal-title">⚙️ الإعدادات والأمان</div>
         <button class="close-btn" onclick="closeModal('settingsModal')">×</button>
       </div>
 
-      <!-- Biometric Fingerprint Card -->
       <div class="card" style="background:var(--surface-2); padding:12px; margin-bottom:12px;">
-        <div style="font-size:13px; font-weight:800; margin-bottom:4px;">👆 قفل البصمة (Fingerprint)</div>
-        <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:8px;">
-          بيشتغل ببصمة موبايلك مباشرة عبر WebAuthn (يفضل تفعيل رقم سري احتياطي معاه).
-        </div>
-        <div class="grid-2">
+        <div style="font-size:13px; font-weight:800; margin-bottom:4px;">👆 قفل البصمة (يُطلب فقط بعد غلق التطبيق تماماً)</div>
+        <div class="grid-2" style="margin-top:6px;">
           <button class="btn btn-green btn-sm" id="enableBioBtn" onclick="registerBiometric()">تفعيل البصمة</button>
           <button class="btn btn-danger btn-sm" id="disableBioBtn" onclick="disableBiometric()" style="display:none;">إلغاء البصمة</button>
         </div>
       </div>
 
-      <!-- PIN Card -->
       <div class="card" style="background:var(--surface-2); padding:12px; margin-bottom:12px;">
-        <div style="font-size:13px; font-weight:800; margin-bottom:6px;">🔐 الرقم السري (PIN من 4 أرقام)</div>
+        <div style="font-size:13px; font-weight:800; margin-bottom:6px;">🔐 الرقم السري (PIN 4 أرقام)</div>
         <div class="grid-2">
           <input type="password" inputmode="numeric" maxlength="4" class="form-control" id="newPinInput" placeholder="4 أرقام" />
           <button class="btn btn-primary btn-sm" onclick="savePin()">حفظ الرقم السري</button>
@@ -577,14 +968,13 @@
         <button class="btn btn-danger btn-sm btn-block" style="margin-top:8px; display:none;" id="removePinBtn" onclick="removePin()">إلغاء الرقم السري</button>
       </div>
 
-      <!-- Edit Current Cycle Salary -->
       <div class="card" style="background:var(--surface-2); padding:12px; margin-bottom:12px;">
         <div style="font-size:13px; font-weight:800; margin-bottom:6px;">📅 تعديل الدورة الحالية</div>
         <div class="grid-2" style="margin-bottom:8px;">
           <input type="text" class="form-control" id="editCurName" placeholder="اسم الشهر" />
           <input type="number" class="form-control" id="editCurSalary" placeholder="المرتب" />
         </div>
-        <button class="btn btn-outline btn-sm btn-block" onclick="updateCurrentCycleInfo()">تحديث بيانات الدورة الحالية</button>
+        <button class="btn btn-outline btn-sm btn-block" onclick="updateCurrentCycleInfo()">حفظ التعديل</button>
       </div>
 
       <div class="grid-2" style="margin-bottom:10px;">
@@ -597,47 +987,65 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'masarify_pro_v1';
-    const TAB_KEY = 'masarify_active_tab';
+    const STORAGE_KEY = 'masarify_ultra_v4';
+    const NAV_KEY = 'masarify_nav_state';
 
+    const DEFAULT_CATS = ['أكل وشرب', 'مواصلات', 'البيت والفواتير', 'بلال', 'التزامات وأقساط', 'ادخار واستثمار', 'شخصي وترفيه', 'أخرى'];
+    const CAT_COLORS = ['#0ea5e9', '#10b981', '#f59e0b', '#f43f5e', '#8b5cf6', '#ec4899', '#14b8a6', '#64748b'];
     const PRIO_META = {
       high: { label: '🔴 ضروري', cls: 'b-danger', rank: 0 },
       med:  { label: '🟡 متوسط', cls: 'b-amber', rank: 1 },
       low:  { label: '🔵 مؤجل',  cls: 'b-info', rank: 2 }
     };
-    function getPrio(p) { return PRIO_META[p] || PRIO_META.med; }
+    const THEME_COLORS = { ocean: '#0ea5e9', mint: '#10b981', sunset: '#f97316', violet: '#8b5cf6', rose: '#f43f5e' };
 
+    function getPrio(p) { return PRIO_META[p] || PRIO_META.med; }
     function todayISO() { return new Date().toISOString().slice(0, 10); }
     function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
     function fmt(n) { return Math.round(Number(n) || 0).toLocaleString('ar-EG') + ' ج.م'; }
 
     const defaultState = () => ({
       dark: false,
+      theme: 'ocean',
       privacy: false,
       pin: null,
       bioCredId: null,
+      streak: { count: 0, lastDate: null },
       currentCycle: {
-        id: uid(),
-        name: 'دورة الشهر الحالي',
-        startDate: todayISO(),
-        salary: 0,
-        transactions: [] // {id, kind:'expense'|'income', amount, cat, title, date}
+        id: uid(), name: 'الشهر الحالي', startDate: todayISO(), days: 30, salary: 0,
+        transactions: [] // {id, kind, amount, cat, walletId, title, date}
       },
-      planned: [], // {id, title, amount, prio}
-      archive: []  // past cycles
+      quickButtons: [
+        { id: 'qb1', name: 'مواصلات', icon: '🚗', amount: 50, cat: 'مواصلات', walletId: 'w1' },
+        { id: 'qb2', name: 'عيش', icon: '🥖', amount: 20, cat: 'أكل وشرب', walletId: 'w1' },
+        { id: 'qb3', name: 'سوبر ماركت', icon: '🛒', amount: 150, cat: 'أكل وشرب', walletId: 'w1' },
+        { id: 'qb4', name: 'خضار وفاكهة', icon: '🥦', amount: 100, cat: 'أكل وشرب', walletId: 'w1' }
+      ],
+      fixedCommitments: [], // {id, name, amount, day}
+      envelopes: [],        // {id, name, budget}
+      piggyBanks: [],       // {id, name, target, current}
+      planned: [],          // {id, title, amount, prio}
+      wallets: [
+        { id: 'w1', name: 'كاش 💵', balance: 0 },
+        { id: 'w2', name: 'بنك / انستاباي 🏦', balance: 0 }
+      ],
+      debts: [],            // {id, type:'for_me'|'on_me', person, amount}
+      installments: [],     // {id, name, amount, paid, total}
+      archive: []
     });
 
     let state = loadState();
-    let txFilter = 'all';
-    let planFilter = 'all';
+    let prioFilter = 'all';
     let modalPrio = 'high';
     let pinBuffer = '';
     let isLocked = false;
+    let lastUndoTxId = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
+        if (!raw) return defaultState();
+        return Object.assign(defaultState(), JSON.parse(raw));
       } catch { return defaultState(); }
     }
 
@@ -646,97 +1054,54 @@
       renderAll();
     }
 
-    // ==================== SECURITY: BIOMETRIC (WebAuthn) + PIN ====================
-    function b64ToBuf(b64) {
-      const bin = atob(b64);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return bytes.buffer;
-    }
-    function bufToB64(buf) {
-      let bin = '';
-      new Uint8Array(buf).forEach(b => bin += String.fromCharCode(b));
-      return btoa(bin);
-    }
+    // ==================== SECURITY (SESSION-BASED) ====================
+    function b64ToBuf(b64) { const bin = atob(b64); const b = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) b[i]=bin.charCodeAt(i); return b.buffer; }
+    function bufToB64(buf) { let bin = ''; new Uint8Array(buf).forEach(b => bin += String.fromCharCode(b)); return btoa(bin); }
 
     async function registerBiometric() {
-      if (!window.PublicKeyCredential || !navigator.credentials) {
-        return showToast('المتصفح أو الجهاز لا يدعم البصمة');
-      }
+      if (!window.PublicKeyCredential || !navigator.credentials) return showToast('الجهاز لا يدعم البصمة');
       try {
-        const challenge = new Uint8Array(32);
-        crypto.getRandomValues(challenge);
+        const challenge = new Uint8Array(32); crypto.getRandomValues(challenge);
         const cred = await navigator.credentials.create({
           publicKey: {
-            challenge,
-            rp: { name: 'مصاريفي' },
-            user: {
-              id: new TextEncoder().encode('masarify-owner-1'),
-              name: 'owner@masarify.local',
-              displayName: 'صاحب مصاريفي'
-            },
+            challenge, rp: { name: 'مصاريفي' },
+            user: { id: new TextEncoder().encode('masarify-owner'), name: 'owner@masarify', displayName: 'مصاريفي' },
             pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
-            authenticatorSelection: {
-              authenticatorAttachment: 'platform',
-              userVerification: 'required'
-            },
+            authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
             timeout: 60000
           }
         });
         state.bioCredId = bufToB64(cred.rawId);
         saveState();
-        showToast('تم تفعيل قفل البصمة بنجاح 👆✅');
-      } catch (e) {
-        showToast('لم يتم تفعيل البصمة (تأكد من فتح التطبيق عبر HTTPS)');
-      }
+        showToast('تم تفعيل البصمة بنجاح 👆✅');
+      } catch { showToast('لم يتم تفعيل البصمة'); }
     }
-
-    function disableBiometric() {
-      state.bioCredId = null;
-      saveState();
-      showToast('تم إلغاء قفل البصمة');
-    }
+    function disableBiometric() { state.bioCredId = null; saveState(); showToast('تم إلغاء البصمة'); }
 
     async function unlockWithBiometric() {
       if (!state.bioCredId || !navigator.credentials) return;
       try {
-        const challenge = new Uint8Array(32);
-        crypto.getRandomValues(challenge);
+        const challenge = new Uint8Array(32); crypto.getRandomValues(challenge);
         await navigator.credentials.get({
-          publicKey: {
-            challenge,
-            allowCredentials: [{ id: b64ToBuf(state.bioCredId), type: 'public-key' }],
-            userVerification: 'required',
-            timeout: 60000
-          }
+          publicKey: { challenge, allowCredentials: [{ id: b64ToBuf(state.bioCredId), type: 'public-key' }], userVerification: 'required', timeout: 60000 }
         });
         unlockApp();
-      } catch {
-        document.getElementById('pinErr').textContent = 'فشل التحقق بالبصمة — جرّب تاني أو استخدم الرقم السري';
-      }
+      } catch { document.getElementById('pinErr').textContent = 'جرّب البصمة تاني أو استخدم الرقم السري'; }
     }
 
     function lockApp() {
       if (!state.pin && !state.bioCredId) return;
-      isLocked = true;
-      pinBuffer = '';
-      updatePinDots();
+      isLocked = true; pinBuffer = ''; updatePinDots();
       document.getElementById('pinErr').textContent = '';
       document.getElementById('pinPadWrap').style.display = state.pin ? 'grid' : 'none';
       document.getElementById('pinDots').style.display = state.pin ? 'flex' : 'none';
       document.getElementById('bioUnlockBtn').style.display = state.bioCredId ? 'inline-flex' : 'none';
-      document.getElementById('lockSub').textContent = state.bioCredId && state.pin
-        ? 'استخدم البصمة أو الرقم السري'
-        : state.bioCredId ? 'اضغط لفتح التطبيق بالبصمة' : 'أدخل الرقم السري (4 أرقام)';
       document.getElementById('lockScreen').style.display = 'flex';
-      if (state.bioCredId) {
-        setTimeout(() => unlockWithBiometric(), 250);
-      }
+      if (state.bioCredId) setTimeout(() => unlockWithBiometric(), 250);
     }
 
     function unlockApp() {
-      isLocked = false;
-      pinBuffer = '';
+      isLocked = false; pinBuffer = '';
       sessionStorage.setItem('masarify_unlocked', '1');
       updatePinDots();
       document.getElementById('lockScreen').style.display = 'none';
@@ -744,370 +1109,669 @@
 
     function pinPress(d) {
       if (pinBuffer.length >= 4) return;
-      pinBuffer += d;
-      updatePinDots();
+      pinBuffer += d; updatePinDots();
       if (pinBuffer.length === 4) {
         if (pinBuffer === state.pin) unlockApp();
-        else {
-          document.getElementById('pinErr').textContent = 'الرقم السري غير صحيح';
-          setTimeout(() => { pinBuffer = ''; updatePinDots(); }, 350);
-        }
+        else { document.getElementById('pinErr').textContent = 'الرقم السري غير صحيح'; setTimeout(() => { pinBuffer = ''; updatePinDots(); }, 350); }
       }
     }
     function pinBackspace() { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); }
-    function updatePinDots() {
-      document.querySelectorAll('#pinDots .pin-dot').forEach((dot, i) => dot.classList.toggle('filled', i < pinBuffer.length));
-    }
+    function updatePinDots() { document.querySelectorAll('#pinDots .pin-dot').forEach((d,i)=>d.classList.toggle('filled', i<pinBuffer.length)); }
     function savePin() {
       const p = document.getElementById('newPinInput').value.trim();
       if (!/^\d{4}$/.test(p)) return showToast('اكتب 4 أرقام بالظبط');
-      state.pin = p;
-      document.getElementById('newPinInput').value = '';
-      saveState();
-      showToast('تم حفظ الرقم السري 🔐');
+      state.pin = p; document.getElementById('newPinInput').value = ''; saveState(); showToast('تم حفظ الرقم السري 🔐');
     }
     function removePin() { state.pin = null; saveState(); showToast('تم إلغاء الرقم السري'); }
 
-    // Keep unlocked during refresh and while in background; only re-lock after full close (sessionStorage clears)
-
-    // ==================== NAVIGATION & NATIVE BACK BUTTON ====================
+    // ==================== TRUE HISTORY NAVIGATION (BACK = PREVIOUS PAGE) ====================
     let currentTab = 'home';
+    let currentPlanSub = 'fixed';
+    let currentWalletSub = 'debts';
 
-    function switchTab(tab, pushHist = true, smooth = true) {
+    function applyTabUI(tab, smooth = true) {
       if (!document.getElementById('view-' + tab)) tab = 'home';
       currentTab = tab;
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('view-' + tab).classList.add('active');
-      document.getElementById('nav-' + tab).classList.add('active');
-      localStorage.setItem(TAB_KEY, tab);
-      if (pushHist && tab !== 'home') {
-        history.pushState({ tab }, '', '#' + tab);
-      }
+      const nb = document.getElementById('nav-' + tab);
+      if (nb) nb.classList.add('active');
+      saveNavState();
       if (smooth) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tab) {
+      if (tab === currentTab) return;
+      applyTabUI(tab, true);
+      history.pushState({ tab, planSub: currentPlanSub, walletSub: currentWalletSub }, '', '#' + tab);
+    }
+
+    function switchPlanSub(sub, push = true) {
+      currentPlanSub = sub;
+      ['fixed','env','piggy','prio'].forEach(s => {
+        document.getElementById('plan-sub-' + s).style.display = s === sub ? 'block' : 'none';
+        document.getElementById('psub-' + s).classList.toggle('active', s === sub);
+      });
+      saveNavState();
+      if (push) history.pushState({ tab: 'plans', planSub: sub, walletSub: currentWalletSub }, '', '#plans-' + sub);
+    }
+
+    function switchWalletSub(sub, push = true) {
+      currentWalletSub = sub;
+      ['debts','inst'].forEach(s => {
+        document.getElementById('wallet-sub-' + s).style.display = s === sub ? 'block' : 'none';
+        document.getElementById('wsub-' + s).classList.toggle('active', s === sub);
+      });
+      saveNavState();
+      if (push) history.pushState({ tab: 'wallets', planSub: currentPlanSub, walletSub: sub }, '', '#wallets-' + sub);
+    }
+
+    function saveNavState() {
+      localStorage.setItem(NAV_KEY, JSON.stringify({ tab: currentTab, planSub: currentPlanSub, walletSub: currentWalletSub }));
     }
 
     function openModal(id) {
       document.getElementById(id).classList.add('open');
-      history.pushState({ modal: id, tab: currentTab }, '', '#' + currentTab);
+      history.pushState({ modal: id, tab: currentTab, planSub: currentPlanSub, walletSub: currentWalletSub }, '', '#' + currentTab);
     }
 
     function closeModal(id, fromPop = false) {
       const el = document.getElementById(id);
       if (el && el.classList.contains('open')) {
         el.classList.remove('open');
-        if (!fromPop && history.state && history.state.modal === id) {
-          history.back();
-        }
+        if (!fromPop && history.state && history.state.modal === id) history.back();
       }
     }
 
-    window.addEventListener('popstate', () => {
+    window.addEventListener('popstate', (e) => {
       const openModals = document.querySelectorAll('.modal-backdrop.open');
       if (openModals.length > 0) {
         openModals.forEach(m => m.classList.remove('open'));
         return;
       }
-      if (currentTab !== 'home') {
-        switchTab('home', false, false);
+      if (e.state && e.state.tab) {
+        applyTabUI(e.state.tab, false);
+        if (e.state.planSub) switchPlanSub(e.state.planSub, false);
+        if (e.state.walletSub) switchWalletSub(e.state.walletSub, false);
       }
     });
 
-    // ==================== CALCULATIONS & RENDER ====================
-    function getCycleStats(cycle) {
-      const txs = cycle.transactions || [];
-      const extraIncome = txs.filter(t => t.kind === 'income').reduce((s, t) => s + Number(t.amount || 0), 0);
-      const totalSpent = txs.filter(t => t.kind === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
-      const totalIncome = (Number(cycle.salary) || 0) + extraIncome;
-      const remaining = totalIncome - totalSpent;
-      const start = new Date(cycle.startDate || todayISO());
-      const now = new Date();
-      const daysPassed = Math.max(1, Math.floor((now - start) / (1000 * 60 * 60 * 24)) + 1);
-      const dailyAvg = totalSpent / daysPassed;
-      const pct = totalIncome > 0 ? Math.min(100, Math.round((totalSpent / totalIncome) * 100)) : 0;
-      return { totalIncome, totalSpent, remaining, daysPassed, dailyAvg, pct };
+    // ==================== THEMES ====================
+    function setAppTheme(t) {
+      state.theme = t;
+      saveState();
+      showToast('تم تغيير الثيم 🎨');
+    }
+    function toggleDark() { state.dark = !state.dark; saveState(); }
+    function togglePrivacy() { state.privacy = !state.privacy; saveState(); }
+
+    // ==================== STREAK & MATH EVAL ====================
+    function updateStreak() {
+      const today = todayISO();
+      const s = state.streak || { count: 0, lastDate: null };
+      if (s.lastDate === today) return;
+      if (s.lastDate) {
+        const diff = Math.round((new Date(today) - new Date(s.lastDate)) / 86400000);
+        s.count = diff === 1 ? s.count + 1 : 1;
+      } else {
+        s.count = 1;
+      }
+      s.lastDate = today;
+      state.streak = s;
     }
 
+    function evalMathAmount(str) {
+      const clean = String(str || '').replace(/[^0-9+\-*/.()]/g, '');
+      if (!clean) return 0;
+      try {
+        const val = Function('"use strict"; return (' + clean + ')')();
+        return isFinite(val) ? Math.max(0, Number(val)) : 0;
+      } catch { return Number(str) || 0; }
+    }
+
+    // ==================== CALCULATIONS ====================
+    function getCycleStats(c) {
+      const txs = c.transactions || [];
+      const extraInc = txs.filter(t => t.kind === 'income').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const totalSpent = txs.filter(t => t.kind === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const totalIncome = (Number(c.salary) || 0) + extraInc;
+      const totalDays = Math.max(1, Number(c.days) || 30);
+      const start = new Date(c.startDate || todayISO());
+      const now = new Date();
+      const daysPassed = Math.min(totalDays, Math.max(1, Math.floor((now - start) / 86400000) + 1));
+      const daysLeft = Math.max(1, totalDays - daysPassed + 1);
+      const remaining = totalIncome - totalSpent;
+      const todayAllow = Math.max(0, remaining / daysLeft);
+      const weekLeft = Math.max(0, todayAllow * Math.min(7, daysLeft));
+      const spentPct = totalIncome > 0 ? Math.min(100, Math.round((totalSpent / totalIncome) * 100)) : 0;
+      const timePct = Math.min(100, Math.round((daysPassed / totalDays) * 100));
+      return { totalIncome, totalSpent, remaining, totalDays, daysPassed, daysLeft, todayAllow, weekLeft, spentPct, timePct };
+    }
+
+    function adjustWalletBalance(walletId, delta) {
+      const w = (state.wallets || []).find(x => x.id === walletId);
+      if (w) w.balance = (Number(w.balance) || 0) + delta;
+    }
+
+    // ==================== RENDER ALL ====================
     function renderAll() {
+      document.body.setAttribute('data-theme', state.theme || 'ocean');
       document.body.classList.toggle('dark', !!state.dark);
       document.body.classList.toggle('privacy', !!state.privacy);
+      document.getElementById('metaThemeColor').setAttribute('content', THEME_COLORS[state.theme] || '#0ea5e9');
       document.getElementById('themeBtn').textContent = state.dark ? '☀️' : '🌙';
       document.getElementById('privacyBtn').textContent = state.privacy ? '🙈' : '👁️';
       document.getElementById('removePinBtn').style.display = state.pin ? 'block' : 'none';
       document.getElementById('disableBioBtn').style.display = state.bioCredId ? 'inline-flex' : 'none';
       document.getElementById('enableBioBtn').textContent = state.bioCredId ? 'تحديث البصمة' : 'تفعيل البصمة';
+      document.querySelectorAll('#themeSwatches .swatch').forEach(s => s.classList.toggle('active', s.dataset.t === (state.theme || 'ocean')));
 
-      renderDashboard();
-      renderTxList();
-      renderPlanList();
-      renderArchive();
+      renderHome();
+      renderQuickButtons();
+      renderPlans();
+      renderWallets();
+      renderReports();
     }
 
-    function renderDashboard() {
+    function renderHome() {
       const c = state.currentCycle;
       const st = getCycleStats(c);
       document.getElementById('topCycleSub').textContent = `${c.name} • من ${c.startDate}`;
-      document.getElementById('heroCycleBadge').textContent = `📅 ${c.name} (من ${c.startDate} • يوم ${st.daysPassed})`;
-      document.getElementById('dashRemaining').textContent = fmt(st.remaining);
-      document.getElementById('dashIncome').textContent = fmt(st.totalIncome);
-      document.getElementById('dashSpent').textContent = fmt(st.totalSpent);
-      document.getElementById('dashDailyAvg').textContent = fmt(st.dailyAvg);
+      document.getElementById('heroCyclePill').textContent = `📅 ${c.name} • باقي ${st.daysLeft} يوم`;
+      document.getElementById('heroStreakPill').textContent = `🔥 التزام ${(state.streak && state.streak.count) || 0} يوم`;
+      document.getElementById('dashTodayAllow').textContent = fmt(st.todayAllow);
+      document.getElementById('dashMonthLeft').textContent = fmt(st.remaining);
+      document.getElementById('dashWeekLeft').textContent = fmt(st.weekLeft);
+      document.getElementById('dashMonthSpent').textContent = fmt(st.totalSpent);
 
-      document.getElementById('dashPctBadge').textContent = st.pct + '%';
-      const bar = document.getElementById('dashProgBar');
-      bar.style.width = st.pct + '%';
-      bar.style.background = st.pct >= 90 ? 'var(--danger)' : st.pct >= 70 ? 'var(--warning)' : 'var(--primary)';
+      // Pace bar
+      document.getElementById('paceSpentFill').style.width = st.spentPct + '%';
+      document.getElementById('paceTimeMarker').style.right = st.timePct + '%';
+      document.getElementById('paceSpentTxt').textContent = `صرفت ${st.spentPct}%`;
+      document.getElementById('paceTimeTxt').textContent = `عدّى ${st.timePct}% من الشهر`;
+      const pb = document.getElementById('paceBadge');
+      if (st.spentPct <= st.timePct + 5) { pb.textContent = 'في الأمان ✅'; pb.className = 'badge b-green'; }
+      else if (st.spentPct <= st.timePct + 18) { pb.textContent = 'خلي بالك ⚠️'; pb.className = 'badge b-amber'; }
+      else { pb.textContent = 'بتصرف أسرع 🔥'; pb.className = 'badge b-danger'; }
 
-      // Category breakdown
-      const byCat = {};
-      (c.transactions || []).filter(t => t.kind === 'expense').forEach(t => {
-        byCat[t.cat] = (byCat[t.cat] || 0) + Number(t.amount || 0);
-      });
-      const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
-      document.getElementById('catBreakdown').innerHTML = cats.length
-        ? cats.slice(0, 5).map(([cat, val]) => {
-            const p = st.totalSpent > 0 ? Math.round((val / st.totalSpent) * 100) : 0;
-            return `
-              <div style="margin-bottom:8px;">
-                <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;">
-                  <span>${escapeHtml(cat)}</span>
-                  <span class="num-blur">${fmt(val)} (${p}%)</span>
-                </div>
-                <div class="prog-track" style="height:6px; margin-top:3px;">
-                  <div class="prog-fill" style="width:${p}%; background:var(--primary);"></div>
-                </div>
-              </div>`;
-          }).join('')
-        : '<div class="empty-state" style="padding:8px;">ابدأ بتسجيل مرتبك ومصاريفك عشان يظهر التحليل هنا.</div>';
-
-      // Recent 5
       const recent = (c.transactions || []).slice(0, 5);
       document.getElementById('homeRecentList').innerHTML = recent.length
         ? recent.map(t => renderTxRow(t, false)).join('')
-        : '<div class="empty-state">مفيش حركات مسجلة في الدورة دي لسه.</div>';
+        : '<div class="empty-state">مفيش مصاريف مسجلة لسه — جرّب زراير التسجيل السريع فوق ⚡</div>';
     }
 
     function renderTxRow(t, showActions = true) {
       const isInc = t.kind === 'income';
+      const w = (state.wallets || []).find(x => x.id === t.walletId);
       return `
         <div class="list-item">
           <div class="item-info">
             <div class="item-title">${isInc ? '➕' : '➖'} ${escapeHtml(t.title)}</div>
-            <div class="item-sub">${t.date} ${!isInc ? '• <span class="badge b-blue">' + escapeHtml(t.cat) + '</span>' : '• <span class="badge b-green">دخل إضافي</span>'}</div>
+            <div class="item-sub">${t.date} • <span class="badge ${isInc ? 'b-green' : 'b-primary'}">${escapeHtml(isInc ? 'دخل' : t.cat)}</span> ${w ? '• ' + escapeHtml(w.name) : ''}</div>
           </div>
-          <div style="display:flex; align-items:center; gap:6px;">
+          <div style="display:flex; align-items:center; gap:5px;">
             <strong class="num-blur" style="color:${isInc ? 'var(--green)' : 'var(--danger)'}">${isInc ? '+' : '-'}${fmt(t.amount)}</strong>
-            ${showActions ? `<button class="mini-btn" onclick="openTxModal('${t.kind}', '${t.id}')" title="تعديل">✏️</button><button class="mini-btn" onclick="deleteTx('${t.id}')" title="حذف">🗑️</button>` : ''}
+            ${showActions ? `<button class="mini-btn" onclick="openTxModal('${t.kind}','${t.id}')">✏️</button><button class="mini-btn" onclick="deleteTx('${t.id}')">🗑️</button>` : ''}
           </div>
         </div>`;
     }
 
-    function setTxFilter(f, btn) {
-      txFilter = f;
-      document.querySelectorAll('#txFilterChips .chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      renderTxList();
+    // ==================== QUICK BUTTONS & SMART INPUT ====================
+    function renderQuickButtons() {
+      const list = state.quickButtons || [];
+      document.getElementById('quickButtonsGrid').innerHTML = list.length
+        ? list.map(q => `
+            <button class="quick-btn" onclick="triggerQuickBtn('${q.id}')">
+              <div class="quick-btn-left">
+                <span class="quick-btn-ico">${escapeHtml(q.icon || '⚡')}</span>
+                <span class="quick-btn-name">${escapeHtml(q.name)}</span>
+              </div>
+              <span class="quick-btn-amt num-blur">${Math.round(Number(q.amount) || 0)} ج</span>
+            </button>`).join('')
+        : '<div class="empty-state" style="grid-column:1/-1">اضغط "✏️ تخصيص" لإضافة مصاريفك اليومية.</div>';
+
+      document.getElementById('manageQuickList').innerHTML = list.length
+        ? list.map(q => `
+            <div class="list-item">
+              <div class="item-info">
+                <div class="item-title">${escapeHtml(q.icon || '⚡')} ${escapeHtml(q.name)}</div>
+                <div class="item-sub"><strong class="num-blur">${fmt(q.amount)}</strong> • ${escapeHtml(q.cat)}</div>
+              </div>
+              <div style="display:flex; gap:5px;">
+                <button class="mini-btn" onclick="openQuickBtnForm('${q.id}')">✏️</button>
+                <button class="mini-btn" onclick="deleteQuickBtn('${q.id}')">🗑️</button>
+              </div>
+            </div>`).join('')
+        : '<div class="empty-state">مفيش زراير سريعة.</div>';
     }
 
-    function renderTxList() {
-      const list = (state.currentCycle.transactions || []).filter(t => txFilter === 'all' || t.kind === txFilter);
-      document.getElementById('txFullList').innerHTML = list.length
-        ? list.map(t => renderTxRow(t, true)).join('')
-        : '<div class="empty-state">مفيش حركات في الفلتر ده.</div>';
+    function triggerQuickBtn(id) {
+      const q = (state.quickButtons || []).find(x => x.id === id);
+      if (!q) return;
+      const amt = Number(q.amount) || 0;
+      if (amt <= 0) { openTxModal('expense'); document.getElementById('txTitle').value = q.name; return; }
+      const txId = uid();
+      const wId = q.walletId || (state.wallets[0] && state.wallets[0].id) || '';
+      state.currentCycle.transactions.unshift({ id: txId, kind: 'expense', amount: amt, cat: q.cat || 'أخرى', walletId: wId, title: q.name, date: todayISO() });
+      adjustWalletBalance(wId, -amt);
+      updateStreak();
+      lastUndoTxId = txId;
+      saveState();
+      showToast(`تم تسجيل ${q.name} (${fmt(amt)}) ✓`, true);
     }
 
-    // ==================== CYCLES ====================
-    function openNewCycleModal() {
-      document.getElementById('cName').value = '';
-      document.getElementById('cStartDate').value = todayISO();
-      document.getElementById('cSalary').value = state.currentCycle.salary || '';
-      document.getElementById('cCarryOver').checked = false;
-      openModal('cycleModal');
-    }
-
-    function startNewCycle() {
-      const name = document.getElementById('cName').value.trim() || `دورة ${todayISO()}`;
-      const startDate = document.getElementById('cStartDate').value || todayISO();
-      let salary = Number(document.getElementById('cSalary').value) || 0;
-      const carry = document.getElementById('cCarryOver').checked;
-
-      const oldCycle = state.currentCycle;
-      const oldStats = getCycleStats(oldCycle);
-      if ((oldCycle.transactions && oldCycle.transactions.length > 0) || oldCycle.salary > 0) {
-        state.archive.unshift({
-          ...oldCycle,
-          closedAt: todayISO(),
-          summary: oldStats
-        });
+    function undoLastTx() {
+      if (!lastUndoTxId) return;
+      const t = state.currentCycle.transactions.find(x => x.id === lastUndoTxId);
+      if (t) {
+        adjustWalletBalance(t.walletId, t.kind === 'expense' ? t.amount : -t.amount);
+        state.currentCycle.transactions = state.currentCycle.transactions.filter(x => x.id !== lastUndoTxId);
       }
-
-      const initialTx = [];
-      if (carry && oldStats.remaining > 0) {
-        initialTx.push({
-          id: uid(), kind: 'income', amount: Math.round(oldStats.remaining),
-          cat: 'ترحيل', title: `رصيد مرحّل من ${oldCycle.name}`, date: startDate
-        });
-      }
-
-      state.currentCycle = { id: uid(), name, startDate, salary, transactions: initialTx };
-      closeModal('cycleModal');
+      lastUndoTxId = null;
       saveState();
-      showToast(`تم بدء دورة "${name}" بنجاح 🚀`);
+      showToast('تم التراجع ↩️');
     }
 
-    function updateCurrentCycleInfo() {
-      const name = document.getElementById('editCurName').value.trim();
-      const sal = Number(document.getElementById('editCurSalary').value) || 0;
-      if (name) state.currentCycle.name = name;
-      state.currentCycle.salary = sal;
+    function handleSmartInput() {
+      const inp = document.getElementById('smartQuickInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const m = txt.match(/(\d+(?:\.\d+)?)/);
+      if (!m) return showToast('اكتب المبلغ مع الوصف (مثلاً: 50 مواصلات)');
+      const amt = Number(m[1]);
+      const title = txt.replace(m[0], '').trim() || 'مصروف سريع';
+      const wId = (state.wallets[0] && state.wallets[0].id) || '';
+      const txId = uid();
+      state.currentCycle.transactions.unshift({ id: txId, kind: 'expense', amount: amt, cat: guessCat(title), walletId: wId, title, date: todayISO() });
+      adjustWalletBalance(wId, -amt);
+      updateStreak();
+      inp.value = '';
+      lastUndoTxId = txId;
       saveState();
-      showToast('تم تحديث بيانات الدورة الحالية ✓');
+      showToast(`تم تسجيل ${title} (${fmt(amt)}) ✓`, true);
     }
 
-    // ==================== TRANSACTIONS CRUD ====================
-    function openTxModal(kind, id = null) {
-      const t = id ? state.currentCycle.transactions.find(x => x.id === id) : null;
-      const k = t ? t.kind : kind;
-      document.getElementById('editTxId').value = t ? t.id : '';
-      document.getElementById('txKind').value = k;
-      document.getElementById('txModalTitle').textContent = t
-        ? (k === 'income' ? '✏️ تعديل دخل' : '✏️ تعديل مصروف')
-        : (k === 'income' ? '➕ إضافة دخل إضافي' : '➖ تسجيل مصروف');
-      document.getElementById('txCatGroup').style.display = k === 'expense' ? 'block' : 'none';
-      document.getElementById('txAmount').value = t ? t.amount : '';
-      document.getElementById('txDate').value = t ? t.date : todayISO();
-      document.getElementById('txCat').value = t ? t.cat : 'أكل وشرب';
-      document.getElementById('txTitle').value = t ? t.title : '';
-      openModal('txModal');
+    function guessCat(txt) {
+      if (/أوبر|اوبر|ديدي|مواصلات|بنزين|مترو/.test(txt)) return 'مواصلات';
+      if (/عيش|أكل|اكل|مطعم|طلبات|سوبر|خضار|قهوة/.test(txt)) return 'أكل وشرب';
+      if (/بلال|بامبرز|دواء|صيدلية/.test(txt)) return 'بلال';
+      if (/نت|كهرباء|غاز|ميه|إيجار|ايجار/.test(txt)) return 'البيت والفواتير';
+      return 'أخرى';
     }
 
-    function saveTx() {
-      const id = document.getElementById('editTxId').value;
-      const kind = document.getElementById('txKind').value;
-      const amount = Number(document.getElementById('txAmount').value);
-      const date = document.getElementById('txDate').value || todayISO();
-      const cat = document.getElementById('txCat').value;
-      const title = document.getElementById('txTitle').value.trim() || (kind === 'income' ? 'دخل إضافي' : cat);
-      if (!amount || amount <= 0) return showToast('اكتب مبلغ صحيح');
-
-      if (id) {
-        const t = state.currentCycle.transactions.find(x => x.id === id);
-        if (t) Object.assign(t, { kind, amount, date, cat, title });
-        showToast('تم تعديل الحركة ✓');
-      } else {
-        state.currentCycle.transactions.unshift({ id: uid(), kind, amount, date, cat, title });
-        showToast(kind === 'income' ? 'تمت إضافة الدخل ✓' : 'تم تسجيل المصروف ✓');
-      }
-      closeModal('txModal');
-      saveState();
+    function startVoiceExpense() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast('المتصفح لا يدعم الصوت');
+      const btn = document.getElementById('voiceBtn');
+      const rec = new SR(); rec.lang = 'ar-EG';
+      btn.classList.add('recording'); showToast('اتكلم دلوقتي... 🎤');
+      rec.onresult = (e) => {
+        btn.classList.remove('recording');
+        document.getElementById('smartQuickInput').value = e.results[0][0].transcript;
+        handleSmartInput();
+      };
+      rec.onerror = () => { btn.classList.remove('recording'); showToast('حاول تاني'); };
+      rec.onend = () => btn.classList.remove('recording');
+      rec.start();
     }
 
-    function deleteTx(id) {
-      if (!confirm('حذف هذه الحركة؟')) return;
-      state.currentCycle.transactions = state.currentCycle.transactions.filter(x => x.id !== id);
-      saveState();
-      showToast('تم الحذف');
+    function parseBankSMS() {
+      const txt = document.getElementById('smsText').value.trim();
+      if (!txt) return showToast('الصق رسالة البنك الأول');
+      const m = txt.match(/(\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:EGP|LE|جنيه|ج\.م)/i) || txt.match(/(\d+(?:\.\d+)?)/);
+      const amt = m ? Number(m[1].replace(/,/g, '')) : 0;
+      closeModal('smsModal');
+      openTxModal('expense');
+      if (amt > 0) document.getElementById('txAmount').value = amt;
+      document.getElementById('txTitle').value = 'خصم بنك/فيزا';
+      document.getElementById('smsText').value = '';
     }
 
-    // ==================== PLANNED / PRIORITIES ====================
-    function setPlanFilter(f, btn) {
-      planFilter = f;
-      document.querySelectorAll('#planFilterChips .chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      renderPlanList();
+    function openManageQuickModal() { renderQuickButtons(); openModal('manageQuickModal'); }
+    function openQuickBtnForm(id = null) {
+      populateSelects();
+      const q = id ? (state.quickButtons || []).find(x => x.id === id) : null;
+      document.getElementById('quickFormTitle').textContent = q ? '✏️ تعديل زرار سريع' : '⚡ إضافة زرار سريع';
+      document.getElementById('editQuickId').value = q ? q.id : '';
+      document.getElementById('qbName').value = q ? q.name : '';
+      document.getElementById('qbIcon').value = q ? (q.icon || '⚡') : '⚡';
+      document.getElementById('qbAmount').value = q ? q.amount : '';
+      document.getElementById('qbCat').value = q ? q.cat : 'أكل وشرب';
+      if (q && q.walletId) document.getElementById('qbWallet').value = q.walletId;
+      openModal('quickBtnFormModal');
     }
-
-    function setModalPrio(p) {
-      modalPrio = p;
-      document.querySelectorAll('#modalPrioRow .prio-opt').forEach(b => {
-        b.classList.remove('active-high', 'active-med', 'active-low');
-        if (b.dataset.prio === p) b.classList.add('active-' + p);
-      });
+    function saveQuickBtn() {
+      const id = document.getElementById('editQuickId').value;
+      const name = document.getElementById('qbName').value.trim();
+      const icon = document.getElementById('qbIcon').value.trim() || '⚡';
+      const amount = Number(document.getElementById('qbAmount').value) || 0;
+      const cat = document.getElementById('qbCat').value;
+      const walletId = document.getElementById('qbWallet').value;
+      if (!name) return showToast('اكتب اسم الزرار');
+      if (id) { const q = state.quickButtons.find(x => x.id === id); if (q) Object.assign(q, { name, icon, amount, cat, walletId }); }
+      else state.quickButtons.push({ id: uid(), name, icon, amount, cat, walletId });
+      closeModal('quickBtnFormModal'); saveState(); showToast('تم الحفظ ✓');
     }
+    function deleteQuickBtn(id) { state.quickButtons = state.quickButtons.filter(x => x.id !== id); saveState(); }
 
-    function openPlanModal(id = null) {
-      const p = id ? state.planned.find(x => x.id === id) : null;
-      document.getElementById('planModalTitle').textContent = p ? '✏️ تعديل بند' : '🎯 إضافة التزام / مشتريات';
-      document.getElementById('editPlanId').value = p ? p.id : '';
-      document.getElementById('pTitle').value = p ? p.title : '';
-      document.getElementById('pAmount').value = p ? p.amount : '';
-      setModalPrio(p ? p.prio : 'high');
-      openModal('planModal');
-    }
+    // ==================== PLANS (3-LAYER, FIXED, ENVELOPES, PIGGY, PRIORITIES) ====================
+    function renderPlans() {
+      const st = getCycleStats(state.currentCycle);
+      const sumFixed = (state.fixedCommitments || []).reduce((s, x) => s + Number(x.amount || 0), 0);
+      const sumEnv = (state.envelopes || []).reduce((s, x) => s + Number(x.budget || 0), 0);
+      const netDaily = Math.max(0, st.totalIncome - sumFixed - sumEnv);
+      document.getElementById('layerTotalIncome').textContent = fmt(st.totalIncome);
+      document.getElementById('layerFixed').textContent = fmt(sumFixed);
+      document.getElementById('layerEnvelopes').textContent = fmt(sumEnv);
+      document.getElementById('layerNetDaily').textContent = fmt(netDaily);
 
-    function savePlan() {
-      const id = document.getElementById('editPlanId').value;
-      const title = document.getElementById('pTitle').value.trim();
-      const amount = Number(document.getElementById('pAmount').value) || 0;
-      if (!title) return showToast('اكتب اسم البند');
-      if (id) {
-        const p = state.planned.find(x => x.id === id);
-        if (p) Object.assign(p, { title, amount, prio: modalPrio });
-        showToast('تم التعديل ✓');
-      } else {
-        state.planned.unshift({ id: uid(), title, amount, prio: modalPrio });
-        showToast('تمت الإضافة ✓');
-      }
-      closeModal('planModal');
-      saveState();
-    }
+      // Fixed
+      document.getElementById('fixedList').innerHTML = state.fixedCommitments.length
+        ? state.fixedCommitments.map(f => `
+            <div class="list-item">
+              <div class="item-info">
+                <div class="item-title">📌 ${escapeHtml(f.name)}</div>
+                <div class="item-sub"><strong class="num-blur">${fmt(f.amount)}</strong> • يوم ${f.day || 1} في الشهر</div>
+              </div>
+              <div style="display:flex; gap:5px;">
+                <button class="btn btn-green btn-sm" onclick="deductFixedNow('${f.id}')" title="خصم الآن">خصم</button>
+                <button class="mini-btn" onclick="openFixedModal('${f.id}')">✏️</button>
+                <button class="mini-btn" onclick="deleteFixed('${f.id}')">🗑️</button>
+              </div>
+            </div>`).join('')
+        : '<div class="empty-state">أضف التزاماتك الشهرية (إيجار، نت، فواتير...) عشان تتخصم بضغطة أول ما تقبض.</div>';
 
-    function cyclePlanPrio(id) {
-      const p = state.planned.find(x => x.id === id);
-      if (!p) return;
-      const order = ['high', 'med', 'low'];
-      p.prio = order[(order.indexOf(p.prio || 'med') + 1) % 3];
-      saveState();
-    }
+      // Envelopes
+      document.getElementById('envelopesList').innerHTML = state.envelopes.length
+        ? state.envelopes.map(e => {
+            const spent = (state.currentCycle.transactions || []).filter(t => t.kind === 'expense' && t.cat === 'ظرف: ' + e.name).reduce((s, t) => s + Number(t.amount || 0), 0);
+            const pct = e.budget > 0 ? Math.min(100, Math.round((spent / e.budget) * 100)) : 0;
+            return `
+              <div class="list-item" style="display:block;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong>✉️ ${escapeHtml(e.name)}</strong>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span class="num-blur" style="font-size:12px; font-weight:700;">${fmt(spent)} / ${fmt(e.budget)}</span>
+                    <button class="mini-btn" onclick="deleteEnv('${e.id}')">🗑️</button>
+                  </div>
+                </div>
+                <div class="prog-track"><div class="prog-fill" style="width:${pct}%; background:var(--primary);"></div></div>
+              </div>`;
+          }).join('')
+        : '<div class="empty-state">مفيش أظرف للشهر ده.</div>';
 
-    function convertPlanToExpense(id) {
-      const p = state.planned.find(x => x.id === id);
-      if (!p) return;
-      if (p.amount > 0) {
-        state.currentCycle.transactions.unshift({
-          id: uid(), kind: 'expense', amount: p.amount,
-          cat: 'التزامات وأقساط', title: p.title, date: todayISO()
-        });
-      }
-      state.planned = state.planned.filter(x => x.id !== id);
-      saveState();
-      showToast('تم تحويله لمصروف فعلي في الشهر الحالي ✓');
-    }
+      // Piggy Bank
+      document.getElementById('piggyList').innerHTML = state.piggyBanks.length
+        ? state.piggyBanks.map(p => {
+            const pct = p.target > 0 ? Math.min(100, Math.round((p.current / p.target) * 100)) : 0;
+            return `
+              <div class="list-item" style="display:block;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong>🐷 ${escapeHtml(p.name)} (${pct}%)</strong>
+                  <div style="display:flex; gap:5px;">
+                    <button class="btn btn-green btn-sm" onclick="addPiggyAmount('${p.id}')">+ تحويش</button>
+                    <button class="mini-btn" onclick="deletePiggy('${p.id}')">🗑️</button>
+                  </div>
+                </div>
+                <div class="item-sub num-blur">${fmt(p.current)} من ${fmt(p.target)}</div>
+                <div class="prog-track"><div class="prog-fill" style="width:${pct}%; background:var(--green);"></div></div>
+              </div>`;
+          }).join('')
+        : '<div class="empty-state">أضف هدف تحويش في الحصالة 🐷</div>';
 
-    function deletePlan(id) {
-      state.planned = state.planned.filter(x => x.id !== id);
-      saveState();
-    }
-
-    function renderPlanList() {
-      const list = state.planned
-        .filter(p => planFilter === 'all' || p.prio === planFilter)
-        .sort((a, b) => getPrio(a.prio).rank - getPrio(b.prio).rank);
-
-      document.getElementById('planList').innerHTML = list.length
-        ? list.map(p => {
+      // Priorities
+      const pList = (state.planned || []).filter(p => prioFilter === 'all' || p.prio === prioFilter).sort((a,b) => getPrio(a.prio).rank - getPrio(b.prio).rank);
+      document.getElementById('prioList').innerHTML = pList.length
+        ? pList.map(p => {
             const pm = getPrio(p.prio);
             return `
               <div class="list-item">
                 <div class="item-info">
                   <div class="item-title">${escapeHtml(p.title)}</div>
-                  <div class="item-sub" style="display:flex; align-items:center; gap:6px; margin-top:3px;">
-                    <button class="badge ${pm.cls} prio-btn" onclick="cyclePlanPrio('${p.id}')">${pm.label}</button>
+                  <div class="item-sub" style="display:flex; align-items:center; gap:6px; margin-top:2px;">
+                    <button class="badge ${pm.cls} prio-btn" onclick="cyclePrio('${p.id}')">${pm.label}</button>
                     ${p.amount > 0 ? `<strong class="num-blur">${fmt(p.amount)}</strong>` : ''}
                   </div>
                 </div>
                 <div style="display:flex; gap:5px;">
-                  <button class="btn btn-green btn-sm" onclick="convertPlanToExpense('${p.id}')" title="تم الصرف">✓</button>
-                  <button class="mini-btn" onclick="openPlanModal('${p.id}')">✏️</button>
-                  <button class="mini-btn" onclick="deletePlan('${p.id}')">🗑️</button>
+                  <button class="btn btn-green btn-sm" onclick="convertPrioToExpense('${p.id}')" title="تم الصرف">✓</button>
+                  <button class="mini-btn" onclick="openPrioModal('${p.id}')">✏️</button>
+                  <button class="mini-btn" onclick="deletePrio('${p.id}')">🗑️</button>
                 </div>
               </div>`;
           }).join('')
-        : '<div class="empty-state">مفيش التزامات أو مشتريات مخططة هنا.</div>';
+        : '<div class="empty-state">مفيش بنود في الأولوية دي.</div>';
     }
 
-    // ==================== ARCHIVE ====================
-    function renderArchive() {
+    function openFixedModal(id = null) {
+      const f = id ? state.fixedCommitments.find(x => x.id === id) : null;
+      document.getElementById('fixedModalTitle').textContent = f ? '✏️ تعديل التزام ثابت' : '📌 التزام ثابت شهري';
+      document.getElementById('editFixedId').value = f ? f.id : '';
+      document.getElementById('fxName').value = f ? f.name : '';
+      document.getElementById('fxAmount').value = f ? f.amount : '';
+      document.getElementById('fxDay').value = f ? (f.day || 1) : 1;
+      openModal('fixedModal');
+    }
+    function saveFixed() {
+      const id = document.getElementById('editFixedId').value;
+      const name = document.getElementById('fxName').value.trim();
+      const amount = Number(document.getElementById('fxAmount').value) || 0;
+      const day = Number(document.getElementById('fxDay').value) || 1;
+      if (!name || amount <= 0) return showToast('اكتب الاسم والمبلغ');
+      if (id) { const f = state.fixedCommitments.find(x => x.id === id); if (f) Object.assign(f, { name, amount, day }); }
+      else state.fixedCommitments.push({ id: uid(), name, amount, day });
+      closeModal('fixedModal'); saveState(); showToast('تم الحفظ ✓');
+    }
+    function deductFixedNow(id) {
+      const f = state.fixedCommitments.find(x => x.id === id);
+      if (!f) return;
+      const wId = (state.wallets[0] && state.wallets[0].id) || '';
+      const txId = uid();
+      state.currentCycle.transactions.unshift({ id: txId, kind: 'expense', amount: f.amount, cat: 'البيت والفواتير', walletId: wId, title: `التزام: ${f.name}`, date: todayISO() });
+      adjustWalletBalance(wId, -f.amount);
+      updateStreak(); lastUndoTxId = txId; saveState();
+      showToast(`تم خصم ${f.name} (${fmt(f.amount)}) ✓`, true);
+    }
+    function deleteFixed(id) { state.fixedCommitments = state.fixedCommitments.filter(x => x.id !== id); saveState(); }
+
+    function openEnvModal() { document.getElementById('envName').value = ''; document.getElementById('envBudget').value = ''; openModal('envModal'); }
+    function saveEnv() {
+      const name = document.getElementById('envName').value.trim();
+      const budget = Number(document.getElementById('envBudget').value) || 0;
+      if (!name || budget <= 0) return showToast('اكتب اسم وميزانية الظرف');
+      state.envelopes.push({ id: uid(), name, budget });
+      closeModal('envModal'); saveState(); showToast('تم إنشاء الظرف ✉️');
+    }
+    function deleteEnv(id) { state.envelopes = state.envelopes.filter(x => x.id !== id); saveState(); }
+
+    function openPiggyModal() { document.getElementById('pgName').value = ''; document.getElementById('pgTarget').value = ''; document.getElementById('pgCurrent').value = '0'; openModal('piggyModal'); }
+    function savePiggy() {
+      const name = document.getElementById('pgName').value.trim();
+      const target = Number(document.getElementById('pgTarget').value) || 0;
+      const current = Number(document.getElementById('pgCurrent').value) || 0;
+      if (!name || target <= 0) return showToast('اكتب اسم الهدف والمبلغ');
+      state.piggyBanks.push({ id: uid(), name, target, current });
+      closeModal('piggyModal'); saveState(); showToast('تم إضافة الهدف 🐷');
+    }
+    function addPiggyAmount(id) {
+      const p = state.piggyBanks.find(x => x.id === id);
+      if (!p) return;
+      const v = Number(prompt(`كام هتحوّش لـ "${p.name}"؟`, '500'));
+      if (v > 0) { p.current = (Number(p.current) || 0) + v; saveState(); showToast(`تمت إضافة ${fmt(v)} للحصالة 🐷`); }
+    }
+    function deletePiggy(id) { state.piggyBanks = state.piggyBanks.filter(x => x.id !== id); saveState(); }
+
+    function setPrioFilter(f, btn) { prioFilter = f; document.querySelectorAll('#prioFilterChips .chip').forEach(c => c.classList.remove('active')); btn.classList.add('active'); renderPlans(); }
+    function setModalPrio(p) { modalPrio = p; document.querySelectorAll('#modalPrioRow .prio-opt').forEach(b => { b.classList.remove('active-high','active-med','active-low'); if (b.dataset.prio === p) b.classList.add('active-' + p); }); }
+    function openPrioModal(id = null) {
+      const p = id ? state.planned.find(x => x.id === id) : null;
+      document.getElementById('prioModalTitle').textContent = p ? '✏️ تعديل بند' : '🎯 إضافة بند بالأولوية';
+      document.getElementById('editPrioId').value = p ? p.id : '';
+      document.getElementById('prTitle').value = p ? p.title : '';
+      document.getElementById('prAmount').value = p ? p.amount : '';
+      setModalPrio(p ? p.prio : 'high');
+      openModal('prioModal');
+    }
+    function savePrio() {
+      const id = document.getElementById('editPrioId').value;
+      const title = document.getElementById('prTitle').value.trim();
+      const amount = Number(document.getElementById('prAmount').value) || 0;
+      if (!title) return showToast('اكتب اسم البند');
+      if (id) { const p = state.planned.find(x => x.id === id); if (p) Object.assign(p, { title, amount, prio: modalPrio }); }
+      else state.planned.unshift({ id: uid(), title, amount, prio: modalPrio });
+      closeModal('prioModal'); saveState(); showToast('تم الحفظ ✓');
+    }
+    function cyclePrio(id) { const p = state.planned.find(x => x.id === id); if (!p) return; const o = ['high','med','low']; p.prio = o[(o.indexOf(p.prio||'med')+1)%3]; saveState(); }
+    function convertPrioToExpense(id) {
+      const p = state.planned.find(x => x.id === id); if (!p) return;
+      if (p.amount > 0) {
+        const wId = (state.wallets[0] && state.wallets[0].id) || '';
+        state.currentCycle.transactions.unshift({ id: uid(), kind: 'expense', amount: p.amount, cat: 'التزامات وأقساط', walletId: wId, title: p.title, date: todayISO() });
+        adjustWalletBalance(wId, -p.amount);
+        updateStreak();
+      }
+      state.planned = state.planned.filter(x => x.id !== id);
+      saveState(); showToast('تم تحويله لمصروف فعلي ✓');
+    }
+    function deletePrio(id) { state.planned = state.planned.filter(x => x.id !== id); saveState(); }
+
+    // ==================== WALLETS, DEBTS & INSTALLMENTS ====================
+    function renderWallets() {
+      const tot = (state.wallets || []).reduce((s, w) => s + Number(w.balance || 0), 0);
+      document.getElementById('walletsTotalBadge').textContent = fmt(tot);
+      document.getElementById('walletsList').innerHTML = (state.wallets || []).map(w => `
+        <div class="list-item">
+          <div class="item-info">
+            <div class="item-title">${escapeHtml(w.name)}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <strong class="num-blur" style="color:var(--primary-dark)">${fmt(w.balance)}</strong>
+            <button class="mini-btn" onclick="openWalletModal('${w.id}')" title="تعديل / مطابقة">✏️</button>
+          </div>
+        </div>`).join('');
+
+      document.getElementById('debtsList').innerHTML = state.debts.length
+        ? state.debts.map(d => `
+            <div class="list-item">
+              <div class="item-info">
+                <div class="item-title">${escapeHtml(d.person)}</div>
+                <div class="item-sub"><span class="badge ${d.type === 'for_me' ? 'b-green' : 'b-danger'}">${d.type === 'for_me' ? 'ليا عنده' : 'عليا ليه'}</span></div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <strong class="num-blur">${fmt(d.amount)}</strong>
+                <button class="btn btn-outline btn-sm" onclick="deleteDebt('${d.id}')">تم السداد ✓</button>
+              </div>
+            </div>`).join('')
+        : '<div class="empty-state">مفيش ديون مسجلة 🎉</div>';
+
+      document.getElementById('instList').innerHTML = state.installments.length
+        ? state.installments.map(i => `
+            <div class="list-item">
+              <div class="item-info">
+                <div class="item-title">📅 ${escapeHtml(i.name)}</div>
+                <div class="item-sub"><strong class="num-blur">${fmt(i.amount)}</strong> • مدفوع ${i.paid} من ${i.total}</div>
+              </div>
+              <div style="display:flex; gap:5px;">
+                <button class="btn btn-green btn-sm" onclick="payInst('${i.id}')">دفع قسط</button>
+                <button class="mini-btn" onclick="deleteInst('${i.id}')">🗑️</button>
+              </div>
+            </div>`).join('')
+        : '<div class="empty-state">مفيش أقساط أو جمعيات مسجلة.</div>';
+    }
+
+    function openWalletModal(id = null) {
+      const w = id ? state.wallets.find(x => x.id === id) : null;
+      document.getElementById('walletModalTitle').textContent = w ? '⚖️ مطابقة / تعديل محفظة' : '💳 إضافة محفظة جديدة';
+      document.getElementById('editWalletId').value = w ? w.id : '';
+      document.getElementById('wlName').value = w ? w.name : '';
+      document.getElementById('wlBal').value = w ? w.balance : '';
+      openModal('walletModal');
+    }
+    function saveWallet() {
+      const id = document.getElementById('editWalletId').value;
+      const name = document.getElementById('wlName').value.trim();
+      const balance = Number(document.getElementById('wlBal').value) || 0;
+      if (!name) return showToast('اكتب اسم المحفظة');
+      if (id) { const w = state.wallets.find(x => x.id === id); if (w) Object.assign(w, { name, balance }); }
+      else state.wallets.push({ id: uid(), name, balance });
+      closeModal('walletModal'); saveState(); showToast('تم الحفظ ✓');
+    }
+
+    function openTransferModal() { populateSelects(); document.getElementById('trAmt').value = ''; openModal('transferModal'); }
+    function executeTransfer() {
+      const from = document.getElementById('trFrom').value;
+      const to = document.getElementById('trTo').value;
+      const amt = Number(document.getElementById('trAmt').value) || 0;
+      if (from === to || amt <= 0) return showToast('تأكد من المحافظ والمبلغ');
+      adjustWalletBalance(from, -amt);
+      adjustWalletBalance(to, amt);
+      closeModal('transferModal'); saveState(); showToast('تم التحويل بين المحافظ 🔄');
+    }
+
+    function openDebtModal() { document.getElementById('dbAmt').value = ''; document.getElementById('dbPerson').value = ''; openModal('debtModal'); }
+    function saveDebt() {
+      const type = document.getElementById('dbType').value;
+      const amount = Number(document.getElementById('dbAmt').value) || 0;
+      const person = document.getElementById('dbPerson').value.trim();
+      if (!person || amount <= 0) return showToast('اكتب الاسم والمبلغ');
+      state.debts.unshift({ id: uid(), type, amount, person });
+      closeModal('debtModal'); saveState(); showToast('تم التسجيل ✓');
+    }
+    function deleteDebt(id) { state.debts = state.debts.filter(x => x.id !== id); saveState(); showToast('تمت التسوية ✓'); }
+
+    function openInstModal() { document.getElementById('inName').value = ''; document.getElementById('inAmt').value = ''; openModal('instModal'); }
+    function saveInst() {
+      const name = document.getElementById('inName').value.trim();
+      const amount = Number(document.getElementById('inAmt').value) || 0;
+      const paid = Number(document.getElementById('inPaid').value) || 0;
+      const total = Number(document.getElementById('inTotal').value) || 12;
+      if (!name || amount <= 0) return showToast('اكتب الاسم والقسط');
+      state.installments.push({ id: uid(), name, amount, paid, total });
+      closeModal('instModal'); saveState(); showToast('تمت الإضافة ✓');
+    }
+    function payInst(id) {
+      const i = state.installments.find(x => x.id === id); if (!i) return;
+      i.paid = Math.min(i.total, (Number(i.paid) || 0) + 1);
+      const wId = (state.wallets[0] && state.wallets[0].id) || '';
+      state.currentCycle.transactions.unshift({ id: uid(), kind: 'expense', amount: i.amount, cat: 'التزامات وأقساط', walletId: wId, title: `قسط: ${i.name}`, date: todayISO() });
+      adjustWalletBalance(wId, -i.amount);
+      updateStreak(); saveState(); showToast(`تم تسجيل قسط ${i.name} ✓`);
+    }
+    function deleteInst(id) { state.installments = state.installments.filter(x => x.id !== id); saveState(); }
+
+    // ==================== REPORTS & ARCHIVE ====================
+    function renderReports() {
+      const txs = state.currentCycle.transactions || [];
+      const byCat = {};
+      let totalExp = 0;
+      txs.filter(t => t.kind === 'expense').forEach(t => {
+        byCat[t.cat] = (byCat[t.cat] || 0) + Number(t.amount || 0);
+        totalExp += Number(t.amount || 0);
+      });
+
+      const entries = Object.entries(byCat).sort((a,b) => b[1] - a[1]);
+      const r = 42, circ = 2 * Math.PI * r;
+      let offset = 0;
+      let circles = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--border)" stroke-width="14"/>`;
+      let leg = '';
+      entries.slice(0, 6).forEach(([cat, val], idx) => {
+        const pct = totalExp > 0 ? (val / totalExp) * 100 : 0;
+        const col = CAT_COLORS[idx % CAT_COLORS.length];
+        const dash = (pct / 100) * circ;
+        circles += `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="14" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 60 60)"/>`;
+        offset += dash;
+        leg += `<div class="legend-row"><div class="legend-left"><span class="legend-dot" style="background:${col}"></span><span>${escapeHtml(cat)}</span></div><span class="num-blur" style="font-weight:800">${pct.toFixed(0)}%</span></div>`;
+      });
+      document.getElementById('reportDonutSvg').innerHTML = circles;
+      document.getElementById('reportDonutLegend').innerHTML = leg || '<div class="empty-state" style="padding:6px;">مفيش مصاريف لسه</div>';
+
+      const q = (document.getElementById('txSearchInput').value || '').trim().toLowerCase();
+      const filtered = txs.filter(t => !q || (t.title||'').toLowerCase().includes(q) || (t.cat||'').toLowerCase().includes(q));
+      document.getElementById('reportsTxList').innerHTML = filtered.length
+        ? filtered.map(t => renderTxRow(t, true)).join('')
+        : '<div class="empty-state">مفيش نتائج.</div>';
+
       document.getElementById('archiveList').innerHTML = state.archive.length
         ? state.archive.map(a => {
             const st = a.summary || getCycleStats(a);
@@ -1115,19 +1779,120 @@
               <div class="list-item">
                 <div class="item-info">
                   <div class="item-title">📅 ${escapeHtml(a.name)}</div>
-                  <div class="item-sub">من ${a.startDate} إلى ${a.closedAt || ''} • الدخل: <span class="num-blur">${fmt(st.totalIncome)}</span></div>
-                  <div class="item-sub">المصروف: <strong class="num-blur" style="color:var(--danger)">${fmt(st.totalSpent)}</strong> • المتبقي: <strong class="num-blur" style="color:var(--green)">${fmt(st.remaining)}</strong></div>
+                  <div class="item-sub">من ${a.startDate} إلى ${a.closedAt || ''} • المصروف: <strong class="num-blur" style="color:var(--danger)">${fmt(st.totalSpent)}</strong> • المتبقي: <strong class="num-blur" style="color:var(--green)">${fmt(st.remaining)}</strong></div>
                 </div>
                 <button class="mini-btn" onclick="deleteArchive('${a.id}')">🗑️</button>
               </div>`;
           }).join('')
-        : '<div class="empty-state">لسه مفيش شهور مؤرشفة — لما تبدأ شهر جديد، الشهر القديم هيتحفظ هنا أوتوماتيك.</div>';
+        : '<div class="empty-state">مفيش شهور مؤرشفة لسه.</div>';
+    }
+    function deleteArchive(id) { if (!confirm('حذف من الأرشيف؟')) return; state.archive = state.archive.filter(x => x.id !== id); saveState(); }
+
+    // ==================== CYCLES & TRANSACTIONS CRUD ====================
+    function openNewCycleModal() {
+      document.getElementById('cName').value = '';
+      document.getElementById('cStartDate').value = todayISO();
+      document.getElementById('cDays').value = 30;
+      document.getElementById('cSalary').value = state.currentCycle.salary || '';
+      document.getElementById('cAutoFixed').checked = state.fixedCommitments.length > 0;
+      document.getElementById('cCarryOver').checked = false;
+      openModal('cycleModal');
     }
 
-    function deleteArchive(id) {
-      if (!confirm('حذف هذا الشهر من الأرشيف؟')) return;
-      state.archive = state.archive.filter(x => x.id !== id);
-      saveState();
+    function startNewCycle() {
+      const name = document.getElementById('cName').value.trim() || `دورة ${todayISO()}`;
+      const startDate = document.getElementById('cStartDate').value || todayISO();
+      const days = Number(document.getElementById('cDays').value) || 30;
+      const salary = Number(document.getElementById('cSalary').value) || 0;
+      const autoFixed = document.getElementById('cAutoFixed').checked;
+      const carry = document.getElementById('cCarryOver').checked;
+
+      const old = state.currentCycle;
+      const oldSt = getCycleStats(old);
+      if ((old.transactions && old.transactions.length) || old.salary > 0) {
+        state.archive.unshift({ ...old, closedAt: todayISO(), summary: oldSt });
+      }
+
+      const initTx = [];
+      const wId = (state.wallets[0] && state.wallets[0].id) || '';
+      if (carry && oldSt.remaining > 0) {
+        initTx.push({ id: uid(), kind: 'income', amount: Math.round(oldSt.remaining), cat: 'ترحيل', walletId: wId, title: `مرحّل من ${old.name}`, date: startDate });
+      }
+      if (autoFixed && state.fixedCommitments.length) {
+        state.fixedCommitments.forEach(f => {
+          initTx.push({ id: uid(), kind: 'expense', amount: Number(f.amount), cat: 'البيت والفواتير', walletId: wId, title: `التزام: ${f.name}`, date: startDate });
+        });
+      }
+
+      state.currentCycle = { id: uid(), name, startDate, days, salary, transactions: initTx };
+      closeModal('cycleModal'); saveState(); showToast(`تم بدء "${name}" بنجاح 🚀`);
+    }
+
+    function updateCurrentCycleInfo() {
+      const n = document.getElementById('editCurName').value.trim();
+      const s = Number(document.getElementById('editCurSalary').value) || 0;
+      if (n) state.currentCycle.name = n;
+      state.currentCycle.salary = s;
+      saveState(); showToast('تم التحديث ✓');
+    }
+
+    function populateSelects() {
+      const cats = [...DEFAULT_CATS, ...(state.envelopes || []).map(e => 'ظرف: ' + e.name)];
+      const catOpts = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      const wOpts = (state.wallets || []).map(w => `<option value="${w.id}">${escapeHtml(w.name)}</option>`).join('');
+      ['txCat', 'qbCat'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = catOpts; });
+      ['txWallet', 'qbWallet', 'trFrom', 'trTo'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = wOpts; });
+    }
+
+    function openTxModal(kind, id = null) {
+      populateSelects();
+      const t = id ? state.currentCycle.transactions.find(x => x.id === id) : null;
+      const k = t ? t.kind : kind;
+      document.getElementById('editTxId').value = t ? t.id : '';
+      document.getElementById('txKind').value = k;
+      document.getElementById('txModalTitle').textContent = t ? '✏️ تعديل حركة' : (k === 'income' ? '💰 إضافة دخل إضافي' : '💸 تسجيل مصروف');
+      document.getElementById('txCatGroup').style.display = k === 'expense' ? 'block' : 'none';
+      document.getElementById('txAmount').value = t ? t.amount : '';
+      document.getElementById('txDate').value = t ? t.date : todayISO();
+      if (t && t.cat) document.getElementById('txCat').value = t.cat;
+      if (t && t.walletId) document.getElementById('txWallet').value = t.walletId;
+      document.getElementById('txTitle').value = t ? t.title : '';
+      openModal('txModal');
+    }
+
+    function saveTx() {
+      const id = document.getElementById('editTxId').value;
+      const kind = document.getElementById('txKind').value;
+      const amount = evalMathAmount(document.getElementById('txAmount').value);
+      const date = document.getElementById('txDate').value || todayISO();
+      const cat = document.getElementById('txCat').value;
+      const walletId = document.getElementById('txWallet').value;
+      const title = document.getElementById('txTitle').value.trim() || (kind === 'income' ? 'دخل إضافي' : cat);
+      if (!amount || amount <= 0) return showToast('اكتب مبلغ صحيح');
+
+      if (id) {
+        const t = state.currentCycle.transactions.find(x => x.id === id);
+        if (t) {
+          adjustWalletBalance(t.walletId, t.kind === 'expense' ? t.amount : -t.amount);
+          Object.assign(t, { kind, amount, date, cat, walletId, title });
+          adjustWalletBalance(walletId, kind === 'expense' ? -amount : amount);
+        }
+        closeModal('txModal'); saveState(); showToast('تم التعديل ✓');
+      } else {
+        const newId = uid();
+        state.currentCycle.transactions.unshift({ id: newId, kind, amount, date, cat, walletId, title });
+        adjustWalletBalance(walletId, kind === 'expense' ? -amount : amount);
+        updateStreak(); lastUndoTxId = newId;
+        closeModal('txModal'); saveState(); showToast('تم التسجيل ✓', true);
+      }
+    }
+
+    function deleteTx(id) {
+      if (!confirm('حذف هذه الحركة؟')) return;
+      const t = state.currentCycle.transactions.find(x => x.id === id);
+      if (t) adjustWalletBalance(t.walletId, t.kind === 'expense' ? t.amount : -t.amount);
+      state.currentCycle.transactions = state.currentCycle.transactions.filter(x => x.id !== id);
+      saveState(); showToast('تم الحذف');
     }
 
     // ==================== SETTINGS, BACKUP, CSV ====================
@@ -1136,76 +1901,51 @@
       document.getElementById('editCurSalary').value = state.currentCycle.salary || '';
       openModal('settingsModal');
     }
-
     function exportBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `masarify-backup-${todayISO()}.json`;
-      a.click();
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = `masarify-backup-${todayISO()}.json`; a.click();
       showToast('تم حفظ النسخة الاحتياطية 💾');
     }
-
     function importBackup(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          state = Object.assign(defaultState(), JSON.parse(reader.result));
-          saveState();
-          closeModal('settingsModal');
-          showToast('تم الاسترجاع بنجاح ✓');
-        } catch { showToast('ملف غير صالح'); }
-      };
-      reader.readAsText(file);
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { try { state = Object.assign(defaultState(), JSON.parse(r.result)); saveState(); closeModal('settingsModal'); showToast('تم الاسترجاع ✓'); } catch { showToast('ملف غير صالح'); } };
+      r.readAsText(f);
     }
-
     function exportCSV() {
       let csv = '\uFEFFالتاريخ,النوع,القسم,الوصف,المبلغ\n';
-      (state.currentCycle.transactions || []).forEach(t => {
-        csv += `${t.date},"${t.kind === 'income' ? 'دخل' : 'مصروف'}","${t.cat}","${t.title}",${t.amount}\n`;
-      });
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      (state.currentCycle.transactions || []).forEach(t => { csv += `${t.date},"${t.kind==='income'?'دخل':'مصروف'}","${t.cat}","${t.title}",${t.amount}\n`; });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `masarify-${todayISO()}.csv`;
-      a.click();
-      showToast('تم تصدير شيت الإكسيل 📊');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `masarify-${todayISO()}.csv`; a.click();
+      showToast('تم تصدير Excel 📊');
     }
 
-    // ==================== HELPERS ====================
-    function toggleTheme() { state.dark = !state.dark; saveState(); }
-    function togglePrivacy() { state.privacy = !state.privacy; saveState(); }
-
-    document.querySelectorAll('.modal-backdrop').forEach(bd => {
-      bd.addEventListener('click', (e) => { if (e.target === bd) closeModal(bd.id); });
-    });
-
+    document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', (e) => { if (e.target === bd) closeModal(bd.id); }));
     let toastTimer = null;
-    function showToast(msg) {
+    function showToast(msg, withUndo = false) {
       const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastUndoBtn').style.display = withUndo ? 'inline-block' : 'none';
+      t.classList.add('show'); clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.classList.remove('show'); if (withUndo) lastUndoTxId = null; }, withUndo ? 4000 : 2500);
     }
+    function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
 
-    function escapeHtml(s) {
-      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-    }
+    // Restore last tab/sub-tab on Refresh & seed initial history state
+    try {
+      const nav = JSON.parse(localStorage.getItem(NAV_KEY) || '{}');
+      if (nav.planSub) switchPlanSub(nav.planSub, false);
+      if (nav.walletSub) switchWalletSub(nav.walletSub, false);
+      applyTabUI(nav.tab || 'home', false);
+      history.replaceState({ tab: currentTab, planSub: currentPlanSub, walletSub: currentWalletSub }, '', '#' + currentTab);
+    } catch { applyTabUI('home', false); }
 
-    // Restore last tab on refresh
-    const savedTab = localStorage.getItem(TAB_KEY) || 'home';
-    switchTab(savedTab, false, false);
     renderAll();
-    if (sessionStorage.getItem('masarify_unlocked') !== '1') {
-      lockApp();
-    }
+    if (sessionStorage.getItem('masarify_unlocked') !== '1') lockApp();
   </script>
 </body>
 </html>

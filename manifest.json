@@ -1,26 +1,16 @@
 {
-  "name": "مصاريفي - إدارة المصروف والمرتب",
+  "name": "مصاريفي - إدارة المرتب والمصاريف",
   "short_name": "مصاريفي",
-  "description": "تطبيق شخصي لإدارة دورة المرتب، المصاريف اليومية، الالتزامات بالأولوية، مع حماية بالبصمة والرقم السري",
+  "description": "تطبيق شخصي متكامل لإدارة دورة المرتب، المحافظ، الالتزامات الثابتة، الأظرف، الحصالة، الديون، والتقارير المفصلة",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#0ea5e9",
+  "theme_color": "#0ea5e9",
   "dir": "rtl",
   "lang": "ar",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }
